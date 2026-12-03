@@ -162,16 +162,15 @@ def main():
         c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
           ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
           (btts_day_key, str(btts_attempts), utc_now()))
+        c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+          ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
+          ("btts_last_league", candidate["league"], utc_now()))
         c.commit()
         try:
           detail=api.get(f"sports/{candidate['sport_key']}/events/{candidate['event_id']}/odds",{"regions":REGIONS,"markets":"btts","oddsFormat":"decimal","dateFormat":"iso"})
           if isinstance(detail,dict):
             report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
           report["btts_calls"]+=1
-          c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
-            ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
-            ("btts_last_league", candidate["league"], utc_now()))
-          c.commit()
         except APIError as ex:
           report["warnings"].append(f"BTTS {candidate['league']}: {ex}")
       # Final scores are queried weekly: daysFrom=3 costs 2 credits per league.
