@@ -41,8 +41,10 @@ class DatabaseIntegrityTests(unittest.TestCase):
         self.assertEqual(count, 2)
 
     def test_database_rejects_odds_at_or_below_one(self):
-        with self.assertRaises(sqlite3.IntegrityError):
-            insert_odds(self.conn, [self.row(odd=1.0)])
+        inserted = insert_odds(self.conn, [self.row(odd=1.0)])
+        self.assertEqual(inserted, 0)
+        count = self.conn.execute("SELECT COUNT(*) FROM odds_snapshots").fetchone()[0]
+        self.assertEqual(count, 0)
 
     def test_fixture_foreign_key_is_enforced(self):
         with self.assertRaises(sqlite3.IntegrityError):
