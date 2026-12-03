@@ -9,7 +9,7 @@ Le secret GitHub requis est exactement `THE_ODDS_API_KEY`. Le collecteur interro
 - Région : `eu`.
 - 1X2 : marché soccer `h2h` (domicile, nul, extérieur).
 - BTTS : endpoint dédié à l'événement, une seule tentative après que le match a été archivé sans BTTS.
-- Résultats : endpoint scores, synchronisé au plus tous les 7 jours, uniquement si un score final correspondant est réellement renvoyé.
+- Résultats : endpoint scores (`daysFrom=3`), synchronisé tous les 3 jours au maximum. Si une ligue échoue ou si le quota est insuffisant, le point de synchronisation n'avance pas : le prochain passage réessaie.
 - Les en-têtes `x-requests-remaining`, `x-requests-used`, `x-requests-last` sont consignés.
 - Le forfait gratuit annoncé comporte 500 crédits/mois. Les endpoints sports/events sont gratuits ; les cotes dépendent du nombre de marchés et régions ; les scores avec `daysFrom` coûtent 2 crédits par sport. Les réponses vides ne consomment pas de crédits.
 - Le forfait gratuit ne donne pas accès à l'historique antérieur : l'archive commence à l'activation, sans faux backfill.
