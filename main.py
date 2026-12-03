@@ -47,6 +47,28 @@ def btts_refresh_due(last_snapshot, now, refresh_hours=24):
         # An unreadable timestamp must not silently suppress BTTS collection.
         return True
 
+def select_btts_candidates(candidates, limit):
+    """Select stale BTTS events fairly across leagues, then by earliest kickoff."""
+    if limit <= 0:
+        return []
+    grouped = {}
+    for candidate in candidates:
+        grouped.setdefault(candidate["league"], []).append(candidate)
+    for league in grouped:
+        grouped[league].sort(key=lambda item: item["kickoff"])
+    selected = []
+    leagues = sorted(grouped)
+    while len(selected) < limit:
+        added = False
+        for league in leagues:
+            if grouped[league] and len(selected) < limit:
+                selected.append(grouped[league].pop(0))
+                added = True
+        if not added:
+            break
+    return selected
+
+
 def save_scores_sync_state(c, now, complete):
     """Advance the score-sync checkpoint only after every league was checked."""
     if not complete:
@@ -102,7 +124,7 @@ def main():
       if report["unresolved_leagues"]:
         report["collection_complete"] = False
         report["warnings"].append("Ligues non résolues: " + ", ".join(report["unresolved_leagues"]))
-      for name,s in leagues.items():
+      btts_candidates = []\n      for name,s in leagues.items():
         if api.remaining is not None and api.remaining<=0:
           report["collection_complete"] = False
           report["warnings"].append("Quota épuisé avant la collecte de toutes les ligues.")
@@ -115,21 +137,32 @@ def main():
             "SELECT MAX(captured_at) AS captured_at FROM odds_snapshots WHERE fixture_id=? AND market_key='BTTS'",
             (fid,),
           ).fetchone()["captured_at"]
-          kickoff = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
-          if (kickoff > now and btts_attempts < btts_daily_cap
-              and btts_refresh_due(latest, now)
-              and (api.remaining is None or api.remaining > 0)):
-            btts_attempts += 1
-            c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
-              ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
-              (btts_day_key, str(btts_attempts), utc_now()))
-            c.commit()
-            try:
-              detail=api.get(f"sports/{s['key']}/events/{e['id']}/odds",{"regions":REGIONS,"markets":"btts","oddsFormat":"decimal","dateFormat":"iso"})
-              if isinstance(detail,dict): report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
-              report["btts_calls"]+=1
-            except APIError as ex: report["warnings"].append(f"BTTS {name}: {ex}")
+          try:
+            kickoff = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
+            if kickoff.tzinfo is None:
+              kickoff = kickoff.replace(tzinfo=timezone.utc)
+          except (KeyError, TypeError, ValueError):
+            kickoff = None
+          if (kickoff and kickoff > now and btts_refresh_due(latest, now)):
+            btts_candidates.append({"league": name, "sport_key": s["key"],
+                                    "event_id": e["id"], "kickoff": kickoff})
           c.commit()
+      # Spend the small BTTS budget fairly across all leagues, not in league-loop order.
+      btts_slots = max(0, min(btts_daily_cap - btts_attempts,
+                              api.remaining if api.remaining is not None else btts_daily_cap))
+      for candidate in select_btts_candidates(btts_candidates, btts_slots):
+        btts_attempts += 1
+        c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+          ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
+          (btts_day_key, str(btts_attempts), utc_now()))
+        c.commit()
+        try:
+          detail=api.get(f"sports/{candidate['sport_key']}/events/{candidate['event_id']}/odds",{"regions":REGIONS,"markets":"btts","oddsFormat":"decimal","dateFormat":"iso"})
+          if isinstance(detail,dict):
+            report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
+          report["btts_calls"]+=1
+        except APIError as ex:
+          report["warnings"].append(f"BTTS {candidate['league']}: {ex}")
       # Final scores are queried weekly: daysFrom=3 costs 2 credits per league.
       state=c.execute("SELECT state_value FROM sync_state WHERE state_key='scores_last_sync'").fetchone()
       # daysFrom=3 only covers a rolling 3-day window; sync at least every 3 days.
