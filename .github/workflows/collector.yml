@@ -24,6 +24,14 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Validate provider secret
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          if [ -z "$API_FOOTBALL_KEY" ]; then
+            echo "::error title=Secret manquant::Le collecteur actuel utilise encore API-Football. Ajoutez le secret API_FOOTBALL_KEY ou terminez d'abord la migration vers THE_ODDS_API_KEY."
+            exit 1
+          fi
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Collect odds and synchronize results
@@ -43,6 +51,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add data/football_odds.db reports/football_odds_statistics.csv || true
-          git diff --cached --quiet || git commit -m "chore: update football odds history"
-          git push
+          mkdir -p data reports
+          git add -A -- data reports
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update football odds history"
+            git push
+          else
+            echo "Aucun fichier de données modifié."
+          fi
