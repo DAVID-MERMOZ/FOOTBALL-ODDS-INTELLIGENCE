@@ -32,6 +32,21 @@ def collection_status(collection_complete, scores_sync_complete=True):
     """Return SUCCESS only when collection and score reconciliation are complete."""
     return "SUCCESS" if collection_complete and scores_sync_complete else "PARTIAL"
 
+
+def btts_refresh_due(last_snapshot, now, refresh_hours=24):
+    """Refresh missing BTTS immediately, then at most once per refresh interval."""
+    if not last_snapshot:
+        return True
+    try:
+        previous = datetime.fromisoformat(last_snapshot.replace("Z", "+00:00"))
+        if previous.tzinfo is None:
+            previous = previous.replace(tzinfo=timezone.utc)
+        current = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+        return (current - previous).total_seconds() >= refresh_hours * 3600
+    except (TypeError, ValueError):
+        # An unreadable timestamp must not silently suppress BTTS collection.
+        return True
+
 def save_scores_sync_state(c, now, complete):
     """Advance the score-sync checkpoint only after every league was checked."""
     if not complete:
@@ -77,6 +92,8 @@ def main():
     now=datetime.now(timezone.utc); c=connect(); ensure_columns(c); api=OddsAPI()
     log=c.execute("INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",(utc_now(),"the_odds_api","RUNNING","daily")).lastrowid
     report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[],"collection_complete":True}
+      btts_attempts = 0
+      btts_daily_cap = 2
     try:
       leagues=resolve_leagues(api.get("sports")); report["resolved"]={k:v["key"] for k,v in leagues.items()}
       report["unresolved_leagues"]=[k for k in LEAGUE_ALIASES if k not in leagues]
@@ -92,8 +109,15 @@ def main():
         report["events"]+=len(events)
         for e in events:
           fid=upsert_event(c,e,s); report["odds_rows"]+=insert_odds(c,parse_odds(e,utc_now()))
-          seen=c.execute("SELECT 1 FROM odds_snapshots WHERE fixture_id=? AND market_key='BTTS' LIMIT 1",(fid,)).fetchone()
-          if not seen and api.remaining is not None and api.remaining>0:
+          latest = c.execute(
+            "SELECT MAX(captured_at) AS captured_at FROM odds_snapshots WHERE fixture_id=? AND market_key='BTTS'",
+            (fid,),
+          ).fetchone()["captured_at"]
+          kickoff = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
+          if (kickoff > now and btts_attempts < btts_daily_cap
+              and btts_refresh_due(latest, now)
+              and (api.remaining is None or api.remaining > 0)):
+            btts_attempts += 1
             try:
               detail=api.get(f"sports/{s['key']}/events/{e['id']}/odds",{"regions":REGIONS,"markets":"btts","oddsFormat":"decimal","dateFormat":"iso"})
               if isinstance(detail,dict): report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
