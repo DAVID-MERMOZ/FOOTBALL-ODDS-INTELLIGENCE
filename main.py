@@ -72,12 +72,18 @@ def parse_odds(e,captured):
 def main():
     now=datetime.now(timezone.utc); c=connect(); ensure_columns(c); api=OddsAPI()
     log=c.execute("INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",(utc_now(),"the_odds_api","RUNNING","daily")).lastrowid
-    report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[]}
+    report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[],"collection_complete":True}
     try:
       leagues=resolve_leagues(api.get("sports")); report["resolved"]={k:v["key"] for k,v in leagues.items()}
       report["unresolved_leagues"]=[k for k in LEAGUE_ALIASES if k not in leagues]
+      if report["unresolved_leagues"]:
+        report["collection_complete"] = False
+        report["warnings"].append("Ligues non résolues: " + ", ".join(report["unresolved_leagues"]))
       for name,s in leagues.items():
-        if api.remaining is not None and api.remaining<=0: break
+        if api.remaining is not None and api.remaining<=0:
+          report["collection_complete"] = False
+          report["warnings"].append("Quota épuisé avant la collecte de toutes les ligues.")
+          break
         events=api.get(f"sports/{s['key']}/odds",{"regions":REGIONS,"markets":"h2h","oddsFormat":"decimal","dateFormat":"iso"})
         report["events"]+=len(events)
         for e in events:
@@ -119,8 +125,10 @@ def main():
       c.execute("""INSERT INTO api_usage(usage_date,request_count,last_remaining,updated_at) VALUES(?,?,?,?)
         ON CONFLICT(usage_date) DO UPDATE SET request_count=request_count+excluded.request_count,last_remaining=excluded.last_remaining,updated_at=excluded.updated_at""",(now.date().isoformat(),api.requests_made,api.remaining,utc_now()))
       report.update({"api_calls":api.requests_made,"credits_remaining":api.remaining,"credits_used_month":api.used,"last_call_cost":api.last_cost})
-      c.execute("UPDATE collection_log SET finished_at=?,requests_used=?,status='SUCCESS',details=? WHERE id=?",(utc_now(),api.requests_made,json.dumps(report,ensure_ascii=False),log)); c.commit()
-      print(json.dumps({"status":"SUCCESS",**report},ensure_ascii=False,indent=2)); return report
+      final_status = "SUCCESS" if report["collection_complete"] and report.get("scores_sync_complete", True) else "PARTIAL"
+      report["status"] = final_status
+      c.execute("UPDATE collection_log SET finished_at=?,requests_used=?,status=?,details=? WHERE id=?",(utc_now(),api.requests_made,final_status,json.dumps(report,ensure_ascii=False),log)); c.commit()
+      print(json.dumps(report,ensure_ascii=False,indent=2)); return report
     except Exception as ex:
       c.execute("UPDATE collection_log SET finished_at=?,requests_used=?,status='ERROR',details=? WHERE id=?",(utc_now(),api.requests_made,str(ex)[:1500],log)); c.commit(); raise
     finally: c.close()
