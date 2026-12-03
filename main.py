@@ -28,6 +28,17 @@ def resolve_leagues(sports):
             out[name] = exact_title[0]
         # Ambiguous or missing leagues are deliberately omitted, never guessed.
     return out
+def save_scores_sync_state(c, now, complete):
+    """Advance the score-sync checkpoint only after every league was checked."""
+    if not complete:
+        return False
+    c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at)
+      VALUES('scores_last_sync',?,?)
+      ON CONFLICT(state_key) DO UPDATE SET
+        state_value=excluded.state_value, updated_at=excluded.updated_at""",
+      (now.isoformat(), utc_now()))
+    return True
+
 def ensure_columns(c):
     for t,col in [("fixtures","provider_event_id"),("fixtures","provider_sport_key"),("fixtures","source_provider"),("odds_snapshots","source_provider")]:
         if col not in {r[1] for r in c.execute(f"PRAGMA table_info({t})")}:
@@ -84,8 +95,12 @@ def main():
       # daysFrom=3 only covers a rolling 3-day window; sync at least every 3 days.
       due=not state or (now-datetime.fromisoformat(state["state_value"])).total_seconds()>=3*86400
       if due:
+        scores_sync_complete = True
         for name,s in leagues.items():
-          if api.remaining is not None and api.remaining<2: break
+          if api.remaining is not None and api.remaining<2:
+            report["warnings"].append("Scores: crédits insuffisants; synchronisation à reprendre au prochain passage.")
+            scores_sync_complete = False
+            break
           try:
             for e in api.get(f"sports/{s['key']}/scores",{"daysFrom":3,"dateFormat":"iso"}):
               if not e.get("completed"): continue
@@ -96,8 +111,11 @@ def main():
               cur=c.execute("""UPDATE fixtures SET status_short='FT',status_long='Final',home_goals=?,away_goals=?,result_1x2=?,result_btts=?,result_verified_at=?,last_seen_at=?
                 WHERE fixture_id=? AND provider_event_id=?""",(h,a,r1,rb,utc_now(),utc_now(),fid,e["id"]))
               report["scores_verified"]+=cur.rowcount
-          except APIError as ex: report["warnings"].append(f"Scores {name}: {ex}")
-        c.execute("INSERT INTO sync_state(state_key,state_value,updated_at) VALUES('scores_last_sync',?,?) ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at",(now.isoformat(),utc_now()))
+          except APIError as ex:
+            report["warnings"].append(f"Scores {name}: {ex}")
+            scores_sync_complete = False
+        report["scores_sync_complete"] = scores_sync_complete
+        save_scores_sync_state(c, now, scores_sync_complete)
       c.execute("""INSERT INTO api_usage(usage_date,request_count,last_remaining,updated_at) VALUES(?,?,?,?)
         ON CONFLICT(usage_date) DO UPDATE SET request_count=request_count+excluded.request_count,last_remaining=excluded.last_remaining,updated_at=excluded.updated_at""",(now.date().isoformat(),api.requests_made,api.remaining,utc_now()))
       report.update({"api_calls":api.requests_made,"credits_remaining":api.remaining,"credits_used_month":api.used,"last_call_cost":api.last_cost})
