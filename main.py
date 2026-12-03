@@ -92,8 +92,10 @@ def main():
     now=datetime.now(timezone.utc); c=connect(); ensure_columns(c); api=OddsAPI()
     log=c.execute("INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",(utc_now(),"the_odds_api","RUNNING","daily")).lastrowid
     report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[],"collection_complete":True}
-    btts_attempts = 0
     btts_daily_cap = 2
+    btts_day_key = f"btts_attempts_{now.date().isoformat()}"
+    btts_state = c.execute("SELECT state_value FROM sync_state WHERE state_key=?", (btts_day_key,)).fetchone()
+    btts_attempts = int(btts_state["state_value"]) if btts_state else 0
     try:
       leagues=resolve_leagues(api.get("sports")); report["resolved"]={k:v["key"] for k,v in leagues.items()}
       report["unresolved_leagues"]=[k for k in LEAGUE_ALIASES if k not in leagues]
@@ -118,6 +120,10 @@ def main():
               and btts_refresh_due(latest, now)
               and (api.remaining is None or api.remaining > 0)):
             btts_attempts += 1
+            c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+              ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
+              (btts_day_key, str(btts_attempts), utc_now()))
+            c.commit()
             try:
               detail=api.get(f"sports/{s['key']}/events/{e['id']}/odds",{"regions":REGIONS,"markets":"btts","oddsFormat":"decimal","dateFormat":"iso"})
               if isinstance(detail,dict): report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
