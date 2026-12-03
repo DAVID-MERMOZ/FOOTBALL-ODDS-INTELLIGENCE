@@ -116,7 +116,7 @@ def parse_odds(e,captured):
 def main():
     now=datetime.now(timezone.utc); c=connect(); ensure_columns(c); api=OddsAPI()
     log=c.execute("INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",(utc_now(),"the_odds_api","RUNNING","daily")).lastrowid
-    report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[],"collection_complete":True,"btts_sync_complete":True}
+    report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[],"collection_complete":True,"btts_sync_complete":True,"btts_candidates":0,"btts_selected":0,"btts_state":"NOT_EVALUATED","scores_sync_state":"NOT_DUE"}
     btts_daily_cap = 2
     btts_day_key = f"btts_attempts_{now.date().isoformat()}"
     btts_state = c.execute("SELECT state_value FROM sync_state WHERE state_key=?", (btts_day_key,)).fetchone()
@@ -156,7 +156,19 @@ def main():
                               api.remaining if api.remaining is not None else btts_daily_cap))
       rotation_state = c.execute("SELECT state_value FROM sync_state WHERE state_key='btts_last_league'").fetchone()
       last_btts_league = rotation_state["state_value"] if rotation_state else None
+      report["btts_candidates"] = len(btts_candidates)
       selected_btts = select_btts_candidates(btts_candidates, btts_slots, last_btts_league)
+      report["btts_selected"] = len(selected_btts)
+      if selected_btts:
+        report["btts_state"] = "ATTEMPTED"
+      elif not btts_candidates:
+        report["btts_state"] = "NO_ELIGIBLE_FIXTURES"
+      elif btts_attempts >= btts_daily_cap:
+        report["btts_state"] = "SKIPPED_DAILY_CAP"
+      elif api.remaining is not None and api.remaining <= 0:
+        report["btts_state"] = "SKIPPED_QUOTA"
+      else:
+        report["btts_state"] = "NO_REQUEST_SELECTED"
       for candidate in selected_btts:
         btts_attempts += 1
         c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
@@ -171,14 +183,17 @@ def main():
           if isinstance(detail,dict):
             report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
           report["btts_calls"]+=1
+          report["btts_state"] = "COMPLETED"
         except APIError as ex:
           report["btts_sync_complete"] = False
+          report["btts_state"] = "FAILED"
           report["warnings"].append(f"BTTS {candidate['league']}: {ex}")
       # Final scores are queried weekly: daysFrom=3 costs 2 credits per league.
       state=c.execute("SELECT state_value FROM sync_state WHERE state_key='scores_last_sync'").fetchone()
       # daysFrom=3 only covers a rolling 3-day window; sync at least every 3 days.
       due=not state or (now-datetime.fromisoformat(state["state_value"])).total_seconds()>=3*86400
       if due:
+        report["scores_sync_state"] = "ATTEMPTED"
         scores_sync_complete = not bool(report["unresolved_leagues"])
         for name,s in leagues.items():
           if api.remaining is not None and api.remaining<2:
@@ -199,6 +214,7 @@ def main():
             report["warnings"].append(f"Scores {name}: {ex}")
             scores_sync_complete = False
         report["scores_sync_complete"] = scores_sync_complete
+        report["scores_sync_state"] = "COMPLETED" if scores_sync_complete else "INCOMPLETE"
         save_scores_sync_state(c, now, scores_sync_complete)
       c.execute("""INSERT INTO api_usage(usage_date,request_count,last_remaining,updated_at) VALUES(?,?,?,?)
         ON CONFLICT(usage_date) DO UPDATE SET request_count=request_count+excluded.request_count,last_remaining=excluded.last_remaining,updated_at=excluded.updated_at""",(now.date().isoformat(),api.requests_made,api.remaining,utc_now()))
