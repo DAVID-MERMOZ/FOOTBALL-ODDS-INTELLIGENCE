@@ -91,32 +91,23 @@ def run_pipeline(now=None):
 
         # Six league calls every three hours. The endpoint itself refreshes about every 3 hours.
         for league in LEAGUES:
-            requested_season = current_season()
-            season_candidates = [requested_season] + [s for s in (2024, 2023, 2022) if s < requested_season]
-            items, paging, season = [], {}, requested_season
-            season_errors = []
-            for candidate in season_candidates:
-                try:
-                    items, paging = client.get("odds", {
-                        "league": league["id"], "season": candidate, "page": 1
-                    })
-                    season = candidate
-                    if candidate != requested_season:
-                        warning = f"{league['name']}: saison {requested_season} inaccessible; repli API accepté sur {candidate} (données historiques, pas la saison actuelle)."
-                        paging_warnings.append(warning)
-                        print("WARNING " + warning)
-                    break
-                except APIError as exc:
-                    message = str(exc)
-                    if "Free plans do not have access to this season" in message:
-                        season_errors.append(f"{candidate}: accès refusé")
-                        continue
-                    raise
-            else:
-                warning = f"{league['name']}: aucune saison odds accessible parmi {season_candidates}; collecte des cotes ignorée. " + "; ".join(season_errors)
-                paging_warnings.append(warning)
-                print("WARNING " + warning)
-                continue
+            # Strict current-season mode: never fall back to older seasons.
+            season = current_season()
+            try:
+                items, paging = client.get("odds", {
+                    "league": league["id"], "season": season, "page": 1
+                })
+            except APIError as exc:
+                message = str(exc)
+                if "Free plans do not have access to this season" in message:
+                    warning = (
+                        f"{league['name']}: saison actuelle {season} refusée par API-Football "
+                        "(restriction du forfait). Aucune cote historique ne sera importée."
+                    )
+                    paging_warnings.append(warning)
+                    print("WARNING " + warning)
+                    continue
+                raise
             captured = utc_now()
             league_rows = 0
             league_fixtures = 0
