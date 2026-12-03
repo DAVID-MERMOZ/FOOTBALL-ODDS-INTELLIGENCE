@@ -117,7 +117,6 @@ def main():
     now=datetime.now(timezone.utc); c=connect(); ensure_columns(c); api=OddsAPI()
     log=c.execute("INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",(utc_now(),"the_odds_api","RUNNING","daily")).lastrowid
     report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[],"collection_complete":True,"btts_sync_complete":True,"btts_candidates":0,"btts_selected":0,"btts_state":"NOT_EVALUATED","scores_sync_state":"NOT_DUE"}
-    btts_daily_cap = 2
     btts_day_key = f"btts_attempts_{now.date().isoformat()}"
     btts_state = c.execute("SELECT state_value FROM sync_state WHERE state_key=?", (btts_day_key,)).fetchone()
     btts_attempts = int(btts_state["state_value"]) if btts_state else 0
@@ -152,8 +151,8 @@ def main():
                                     "event_id": e["id"], "kickoff": kickoff})
           c.commit()
       # Spend the small BTTS budget fairly across all leagues, not in league-loop order.
-      btts_slots = max(0, min(btts_daily_cap - btts_attempts,
-                              api.remaining if api.remaining is not None else btts_daily_cap))
+      # Full BTTS coverage: no artificial daily cap and no local quota-based truncation.
+      btts_slots = len(btts_candidates)
       rotation_state = c.execute("SELECT state_value FROM sync_state WHERE state_key='btts_last_league'").fetchone()
       last_btts_league = rotation_state["state_value"] if rotation_state else None
       report["btts_candidates"] = len(btts_candidates)
@@ -163,10 +162,6 @@ def main():
         report["btts_state"] = "ATTEMPTED"
       elif not btts_candidates:
         report["btts_state"] = "NO_ELIGIBLE_FIXTURES"
-      elif btts_attempts >= btts_daily_cap:
-        report["btts_state"] = "SKIPPED_DAILY_CAP"
-      elif api.remaining is not None and api.remaining <= 0:
-        report["btts_state"] = "SKIPPED_QUOTA"
       else:
         report["btts_state"] = "NO_REQUEST_SELECTED"
       for candidate in selected_btts:
@@ -180,8 +175,14 @@ def main():
         c.commit()
         try:
           detail=api.get(f"sports/{candidate['sport_key']}/events/{candidate['event_id']}/odds",{"regions":REGIONS,"markets":"btts","oddsFormat":"decimal","dateFormat":"iso"})
-          if isinstance(detail,dict):
-            report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
+          if not isinstance(detail,dict):
+            raise APIError("Réponse BTTS invalide: objet attendu.")
+          parsed_btts = parse_odds(detail,utc_now())
+          if not parsed_btts:
+            raise APIError("Aucune cote BTTS YES/NO exploitable; marché absent ou réponse vide.")
+          inserted = insert_odds(c,parsed_btts)
+          c.commit()
+          report["odds_rows"]+=inserted
           report["btts_calls"]+=1
           report["btts_state"] = "COMPLETED"
         except APIError as ex:
