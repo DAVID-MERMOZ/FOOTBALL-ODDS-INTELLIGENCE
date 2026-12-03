@@ -1,197 +1,96 @@
-"""Single-budget orchestrator for odds collection and result verification."""
-import json
-from datetime import datetime, timezone, timedelta
-from database import connect, upsert_fixture, insert_odds
-from api_client import APIFootball, APIError, utc_now
-from config import LEAGUES, current_season, REQUESTS_PER_DAY, DAILY_RESERVE
-from collector import parse_fixture, parse_odds_response
+"""Daily adaptive collection from The Odds API; no fabricated odds or scores."""
+import hashlib,json,re
+from datetime import datetime,timezone
+from database import connect,insert_odds
+from odds_api_client import OddsAPI,APIError,utc_now
+from config import LEAGUE_ALIASES,REGIONS
 
-FINAL = {"FT", "AET", "PEN"}
-
-
-def _utc_day(now):
-    return now.astimezone(timezone.utc).date().isoformat()
-
-
-def _daily_usage(conn, day):
-    row = conn.execute("SELECT request_count FROM api_usage WHERE usage_date=?", (day,)).fetchone()
-    return int(row["request_count"]) if row else 0
-
-
-def _save_usage(conn, client, day):
-    remaining = None
+def fixture_id(event_id): return -(int(hashlib.sha256(event_id.encode()).hexdigest()[:15],16)+1)
+def norm(s): return re.sub(r"[^a-z0-9]+"," ",(s or "").lower()).strip()
+def resolve_leagues(sports):
+    out={}
+    for name,aliases in LEAGUE_ALIASES.items():
+        matches=[s for s in sports if s.get("group","").lower()=="soccer" and s.get("active",True)
+                 and any(norm(a) in norm(s.get("title","")+" "+s.get("key","")) for a in aliases)]
+        exact=[s for s in matches if any(norm(a) in (norm(s.get("title","")),norm(s.get("key",""))) for a in aliases)]
+        choices=exact or matches
+        if len(choices)==1: out[name]=choices[0]
+        elif choices: out[name]=sorted(choices,key=lambda x:x["key"])[0]
+    return out
+def ensure_columns(c):
+    for t,col in [("fixtures","provider_event_id"),("fixtures","provider_sport_key"),("fixtures","source_provider"),("odds_snapshots","source_provider")]:
+        if col not in {r[1] for r in c.execute(f"PRAGMA table_info({t})")}:
+            c.execute(f"ALTER TABLE {t} ADD COLUMN {col} TEXT")
+    c.commit()
+def upsert_event(c,e,s):
+    fid=fixture_id(e["id"]); now=utc_now()
+    # Existing fixtures table remains intact; provider identity is stored separately.
+    c.execute("""INSERT INTO fixtures(fixture_id,league_id,league_name,country,season,home_team,away_team,kickoff_utc,status_short,status_long,last_seen_at,provider_event_id,provider_sport_key,source_provider)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(fixture_id) DO UPDATE SET last_seen_at=excluded.last_seen_at,
+    home_team=excluded.home_team,away_team=excluded.away_team,kickoff_utc=excluded.kickoff_utc""",
+    (fid,abs(hash(s["key"]))%2000000000,s.get("title",s["key"]),"",datetime.now(timezone.utc).year,e["home_team"],e["away_team"],e["commence_time"],"NS","Scheduled",now,e["id"],s["key"],"the_odds_api"))
+    return fid
+def parse_odds(e,captured):
+    rows=[]; fid=fixture_id(e["id"])
+    for b in e.get("bookmakers",[]):
+      for m in b.get("markets",[]):
+        key=m.get("key")
+        if key not in ("h2h","btts"): continue
+        mk="1X2" if key=="h2h" else "BTTS"
+        for o in m.get("outcomes",[]):
+          n=o.get("name","")
+          if key=="h2h":
+            sel="1" if n==e["home_team"] else ("2" if n==e["away_team"] else ("X" if n.lower()=="draw" else None))
+          else: sel=n.upper() if n.lower() in ("yes","no") else None
+          try: price=float(o["price"])
+          except (KeyError,TypeError,ValueError): continue
+          if sel and price>1:
+            rows.append((fid,None,b.get("title") or b.get("key","unknown"),mk,sel,price,captured,"PREMATCH",m.get("last_update"),key))
+    return rows
+def main():
+    now=datetime.now(timezone.utc); c=connect(); ensure_columns(c); api=OddsAPI()
+    log=c.execute("INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",(utc_now(),"the_odds_api","RUNNING","daily")).lastrowid
+    report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[]}
     try:
-        remaining = int(client.remaining) if client.remaining is not None else None
-    except (TypeError, ValueError):
-        pass
-    conn.execute("""
-      INSERT INTO api_usage(usage_date, request_count, last_remaining, updated_at)
-      VALUES(?,?,?,?)
-      ON CONFLICT(usage_date) DO UPDATE SET
-        request_count=request_count+excluded.request_count,
-        last_remaining=COALESCE(excluded.last_remaining, api_usage.last_remaining),
-        updated_at=excluded.updated_at
-    """, (day, client.requests_made, remaining, utc_now()))
-
-
-def _sync_fixtures(client, conn, now):
-    # One call per competition/day; includes recent matches to catch delayed final scores.
-    day = now.date()
-    start = (day - timedelta(days=7)).isoformat()
-    end = (day + timedelta(days=14)).isoformat()
-    season = current_season()
-    updated = 0
-    for league in LEAGUES:
-        items, paging = client.get("fixtures", {
-            "league": league["id"], "season": season,
-            "from": start, "to": end, "timezone": "UTC"
-        })
-        for item in items:
-            parsed = parse_fixture(item, league, season)
-            if parsed.get("fixture_id") and parsed.get("kickoff_utc"):
-                upsert_fixture(conn, parsed)
-                updated += 1
-        conn.commit()
-        print(f"FIXTURES {league['name']}: {len(items)} éléments; pages={paging.get('total', 1)}")
-    conn.execute("""INSERT INTO sync_state(state_key,state_value,updated_at)
-      VALUES('fixtures_last_sync',?,?) ON CONFLICT(state_key) DO UPDATE SET
-      state_value=excluded.state_value, updated_at=excluded.updated_at""", (_utc_day(now), utc_now()))
-    conn.commit()
-    return updated
-
-
-def _verify_recent_results(conn, now):
-    # Results come from the daily fixture sync. Only count verified final scores.
-    return conn.execute("""SELECT COUNT(*) FROM fixtures
-      WHERE status_short IN ('FT','AET','PEN') AND result_verified_at IS NOT NULL
-      AND kickoff_utc >= ?""", ((now - timedelta(days=7)).isoformat(),)).fetchone()[0]
-
-
-def run_pipeline(now=None):
-    now = now or datetime.now(timezone.utc)
-    if now.tzinfo is None:
-        now = now.replace(tzinfo=timezone.utc)
-    day = _utc_day(now)
-    conn = connect()
-    started = utc_now()
-    used_before = _daily_usage(conn, day)
-    daily_budget = max(0, REQUESTS_PER_DAY - DAILY_RESERVE - used_before)
-    log_id = conn.execute(
-        "INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",
-        (started, "orchestrated", "RUNNING", f"usage_before={used_before}; budget={daily_budget}")
-    ).lastrowid
-    client = None
-    try:
-        if daily_budget <= 0:
-            raise APIError("Budget quotidien local épuisé; exécution arrêtée avant tout appel API.")
-        client = APIFootball(max_requests=daily_budget)
-        odds_fixtures = 0
-        odds_rows = 0
-        paging_warnings = []
-
-        # Six league calls every three hours. The endpoint itself refreshes about every 3 hours.
-        for league in LEAGUES:
-            # Strict current-season mode: never fall back to older seasons.
-            season = current_season()
+      leagues=resolve_leagues(api.get("sports")); report["resolved"]={k:v["key"] for k,v in leagues.items()}
+      for name,s in leagues.items():
+        if api.remaining is not None and api.remaining<=0: break
+        events=api.get(f"sports/{s['key']}/odds",{"regions":REGIONS,"markets":"h2h","oddsFormat":"decimal","dateFormat":"iso"})
+        report["events"]+=len(events)
+        for e in events:
+          fid=upsert_event(c,e,s); report["odds_rows"]+=insert_odds(c,parse_odds(e,utc_now()))
+          seen=c.execute("SELECT 1 FROM odds_snapshots WHERE fixture_id=? AND market_key='BTTS' LIMIT 1",(fid,)).fetchone()
+          if not seen and api.remaining is not None and api.remaining>0:
             try:
-                items, paging = client.get("odds", {
-                    "league": league["id"], "season": season, "page": 1
-                })
-            except APIError as exc:
-                message = str(exc)
-                if "Free plans do not have access to this season" in message:
-                    warning = (
-                        f"{league['name']}: saison actuelle {season} refusée par API-Football "
-                        "(restriction du forfait). Aucune cote historique ne sera importée."
-                    )
-                    paging_warnings.append(warning)
-                    print("WARNING " + warning)
-                    continue
-                raise
-            captured = utc_now()
-            league_rows = 0
-            league_fixtures = 0
-            league_1x2 = False
-            league_btts = False
-            for item in items:
-                fx = item.get("fixture") or {}
-                teams = item.get("teams") or {}
-                if not fx.get("id") or not fx.get("date"):
-                    continue
-                meta = {
-                    "fixture_id": fx["id"], "league_id": league["id"],
-                    "league_name": league["name"], "country": league["country"],
-                    "season": season,
-                    "home_team": (teams.get("home") or {}).get("name", "Unknown"),
-                    "away_team": (teams.get("away") or {}).get("name", "Unknown"),
-                    "kickoff_utc": fx["date"]
-                }
-                first = conn.execute(
-                    "SELECT 1 FROM odds_snapshots WHERE fixture_id=? LIMIT 1", (meta["fixture_id"],)
-                ).fetchone() is None
-                # Do not overwrite an already known final fixture status with odds' NS placeholder.
-                existing = conn.execute("SELECT status_short,status_long,home_goals,away_goals,result_1x2,result_btts,result_verified_at FROM fixtures WHERE fixture_id=?", (meta["fixture_id"],)).fetchone()
-                fixture_record = {**meta, "last_seen_at": captured, "status_short": "NS"}
-                if existing:
-                    fixture_record.update(dict(existing))
-                    fixture_record.update(meta)
-                    fixture_record["last_seen_at"] = captured
-                else:
-                    fixture_record.update({"status_long": "Not Started"})
-                upsert_fixture(conn, fixture_record)
-                rows = parse_odds_response(item, meta, captured, first)
-                insert_odds(conn, rows)
-                league_rows += len(rows)
-                league_1x2 = league_1x2 or any(r[3] == "1X2" for r in rows)
-                league_btts = league_btts or any(r[3] == "BTTS" for r in rows)
-                odds_fixtures += 1
-                league_fixtures += 1
-            odds_rows += league_rows
-            conn.execute("""INSERT INTO league_coverage(league_id,season,odds_coverage,market_1x2,
-              market_btts,last_checked_at,details) VALUES(?,?,?,?,?,?,?)
-              ON CONFLICT(league_id,season) DO UPDATE SET
-              odds_coverage=MAX(odds_coverage,excluded.odds_coverage),
-              market_1x2=MAX(market_1x2,excluded.market_1x2),
-              market_btts=MAX(market_btts,excluded.market_btts),
-              last_checked_at=excluded.last_checked_at,
-              details=excluded.details""",
-              (league["id"], season, int(league_fixtures > 0), int(league_1x2), int(league_btts),
-               captured, json.dumps({"parsed_odds_rows": league_rows, "paging": paging}, ensure_ascii=False)))
-            if int(paging.get("total", 1) or 1) > 1:
-                paging_warnings.append(f"{league['name']}: {paging['total']} pages disponibles, seule la page 1 a été lue.")
-            conn.commit()
-            print(f"ODDS {league['name']}: {len(items)} matchs API, {league_rows} cotes reconnues.")
-
-        # Daily fixture refresh is coordinated in this same quota budget.
-        state = conn.execute("SELECT state_value FROM sync_state WHERE state_key='fixtures_last_sync'").fetchone()
-        last_sync = state["state_value"] if state else None
-        fixture_updates = 0
-        if last_sync != day and client.requests_made + len(LEAGUES) <= daily_budget:
-            fixture_updates = _sync_fixtures(client, conn, now)
-        elif last_sync != day:
-            print("Synchronisation calendrier différée : budget API insuffisant.")
-
-        verified = _verify_recent_results(conn, now)
-        _save_usage(conn, client, day)
-        details = {
-            "odds_fixtures": odds_fixtures, "odds_rows": odds_rows,
-            "fixture_rows_synced": fixture_updates, "recent_verified_results": verified,
-            "paging_warnings": paging_warnings, "provider_remaining": client.remaining
-        }
-        conn.execute("UPDATE collection_log SET finished_at=?,requests_used=?,status=?,details=? WHERE id=?",
-                     (utc_now(), client.requests_made, "SUCCESS", json.dumps(details, ensure_ascii=False), log_id))
-        conn.commit()
-        print(json.dumps({"status": "SUCCESS", "requests": client.requests_made, **details}, ensure_ascii=False, indent=2))
-        return details
-    except Exception as exc:
-        if client is not None:
-            _save_usage(conn, client, day)
-        conn.execute("UPDATE collection_log SET finished_at=?,requests_used=?,status=?,details=? WHERE id=?",
-                     (utc_now(), client.requests_made if client else 0, "ERROR", str(exc)[:1500], log_id))
-        conn.commit()
-        raise
-    finally:
-        conn.close()
-
-if __name__ == "__main__":
-    run_pipeline()
+              detail=api.get(f"sports/{s['key']}/events/{e['id']}/odds",{"regions":REGIONS,"markets":"btts","oddsFormat":"decimal","dateFormat":"iso"})
+              if isinstance(detail,dict): report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
+              report["btts_calls"]+=1
+            except APIError as ex: report["warnings"].append(f"BTTS {name}: {ex}")
+          c.commit()
+      # Final scores are queried weekly: daysFrom=3 costs 2 credits per league.
+      state=c.execute("SELECT state_value FROM sync_state WHERE state_key='scores_last_sync'").fetchone()
+      due=not state or (now-datetime.fromisoformat(state["state_value"])).total_seconds()>=7*86400
+      if due:
+        for name,s in leagues.items():
+          if api.remaining is not None and api.remaining<2: break
+          try:
+            for e in api.get(f"sports/{s['key']}/scores",{"daysFrom":3,"dateFormat":"iso"}):
+              if not e.get("completed"): continue
+              scores={x.get("name"):x.get("score") for x in (e.get("scores") or [])}
+              try: h=int(scores[e["home_team"]]); a=int(scores[e["away_team"]])
+              except (KeyError,TypeError,ValueError): continue
+              fid=fixture_id(e["id"]); r1="1" if h>a else ("X" if h==a else "2"); rb="YES" if h>0 and a>0 else "NO"
+              cur=c.execute("""UPDATE fixtures SET status_short='FT',status_long='Final',home_goals=?,away_goals=?,result_1x2=?,result_btts=?,result_verified_at=?,last_seen_at=?
+                WHERE fixture_id=? AND provider_event_id=?""",(h,a,r1,rb,utc_now(),utc_now(),fid,e["id"]))
+              report["scores_verified"]+=cur.rowcount
+          except APIError as ex: report["warnings"].append(f"Scores {name}: {ex}")
+        c.execute("INSERT INTO sync_state(state_key,state_value,updated_at) VALUES('scores_last_sync',?,?) ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at",(now.isoformat(),utc_now()))
+      c.execute("""INSERT INTO api_usage(usage_date,request_count,last_remaining,updated_at) VALUES(?,?,?,?)
+        ON CONFLICT(usage_date) DO UPDATE SET request_count=request_count+excluded.request_count,last_remaining=excluded.last_remaining,updated_at=excluded.updated_at""",(now.date().isoformat(),api.requests_made,api.remaining,utc_now()))
+      report.update({"api_calls":api.requests_made,"credits_remaining":api.remaining,"credits_used_month":api.used,"last_call_cost":api.last_cost})
+      c.execute("UPDATE collection_log SET finished_at=?,requests_used=?,status='SUCCESS',details=? WHERE id=?",(utc_now(),api.requests_made,json.dumps(report,ensure_ascii=False),log)); c.commit()
+      print(json.dumps({"status":"SUCCESS",**report},ensure_ascii=False,indent=2)); return report
+    except Exception as ex:
+      c.execute("UPDATE collection_log SET finished_at=?,requests_used=?,status='ERROR',details=? WHERE id=?",(utc_now(),api.requests_made,str(ex)[:1500],log)); c.commit(); raise
+    finally: c.close()
+if __name__=="__main__": main()
