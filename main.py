@@ -127,6 +127,13 @@ def main():
         report["collection_complete"] = False
         report["warnings"].append("Ligues non résolues: " + ", ".join(report["unresolved_leagues"]))
       btts_candidates = []
+      btts_candidate_ids = set()
+      btts_diagnostics = {
+        "events_endpoint_total": 0, "future_events": 0,
+        "past_or_live_events": 0, "invalid_kickoff": 0,
+        "fresh_btts": 0, "missing_or_stale_btts": 0,
+        "candidates_by_league": {}
+      }
       for name,s in leagues.items():
         if api.remaining is not None and api.remaining<=0:
           report["collection_complete"] = False
@@ -146,10 +153,63 @@ def main():
               kickoff = kickoff.replace(tzinfo=timezone.utc)
           except (KeyError, TypeError, ValueError):
             kickoff = None
-          if (kickoff and kickoff > now and btts_refresh_due(latest, now)):
-            btts_candidates.append({"league": name, "sport_key": s["key"],
-                                    "event_id": e["id"], "kickoff": kickoff})
+          if kickoff is None:
+            btts_diagnostics["invalid_kickoff"] += 1
+          elif kickoff > now:
+            btts_diagnostics["future_events"] += 1
+            if btts_refresh_due(latest, now):
+              item={"league": name, "sport_key": s["key"],
+                    "event_id": e["id"], "kickoff": kickoff}
+              btts_candidates.append(item)
+              btts_candidate_ids.add(e["id"])
+              btts_diagnostics["missing_or_stale_btts"] += 1
+            else:
+              btts_diagnostics["fresh_btts"] += 1
+          else:
+            btts_diagnostics["past_or_live_events"] += 1
           c.commit()
+
+        # IMPORTANT: /odds only lists fixtures already offered by bookmakers.
+        # The free /events endpoint provides the complete in-play + upcoming event list.
+        # Use it as the authoritative BTTS candidate source so fixtures without 1X2
+        # prices are not silently excluded from BTTS collection.
+        try:
+          event_list = api.get(f"sports/{s['key']}/events", {"dateFormat":"iso"})
+          if not isinstance(event_list, list):
+            raise APIError("Réponse /events invalide: liste attendue.")
+          btts_diagnostics["events_endpoint_total"] += len(event_list)
+          for e in event_list:
+            try:
+              kickoff=datetime.fromisoformat(e["commence_time"].replace("Z","+00:00"))
+              if kickoff.tzinfo is None: kickoff=kickoff.replace(tzinfo=timezone.utc)
+            except (KeyError,TypeError,ValueError):
+              btts_diagnostics["invalid_kickoff"] += 1
+              continue
+            if kickoff <= now:
+              btts_diagnostics["past_or_live_events"] += 1
+              continue
+            btts_diagnostics["future_events"] += 1
+            fid=upsert_event(c,e,s)
+            latest=c.execute(
+              "SELECT MAX(captured_at) AS captured_at FROM odds_snapshots WHERE fixture_id=? AND market_key='BTTS'",
+              (fid,)
+            ).fetchone()["captured_at"]
+            if not btts_refresh_due(latest,now):
+              btts_diagnostics["fresh_btts"] += 1
+              continue
+            if e["id"] not in btts_candidate_ids:
+              btts_candidates.append({"league":name,"sport_key":s["key"],
+                                      "event_id":e["id"],"kickoff":kickoff})
+              btts_candidate_ids.add(e["id"])
+              btts_diagnostics["missing_or_stale_btts"] += 1
+            c.commit()
+        except APIError as ex:
+          report["btts_sync_complete"] = False
+          report["warnings"].append(f"Liste événements BTTS {name}: {ex}")
+        btts_diagnostics["candidates_by_league"][name] = sum(
+          1 for item in btts_candidates if item["league"] == name
+        )
+      report["btts_diagnostics"] = btts_diagnostics
       # Spend the small BTTS budget fairly across all leagues, not in league-loop order.
       # Full BTTS coverage: no artificial daily cap and no local quota-based truncation.
       btts_slots = len(btts_candidates)
