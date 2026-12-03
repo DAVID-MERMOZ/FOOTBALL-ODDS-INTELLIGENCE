@@ -1,0 +1,28 @@
+name: Football Odds Intelligence - Tests
+on:
+  push:
+    paths:
+      - "**.py"
+      - "tests/**"
+      - "requirements.txt"
+      - ".github/workflows/tests.yml"
+  pull_request:
+    paths:
+      - "**.py"
+      - "tests/**"
+      - "requirements.txt"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run offline tests only (no API credits consumed)
+        run: python -m unittest discover -s tests -v
