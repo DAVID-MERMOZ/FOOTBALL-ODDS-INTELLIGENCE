@@ -25,6 +25,21 @@ class TestBttsCandidateSelection(unittest.TestCase):
         premier = next(item for item in selected if item["league"] == "Premier League")
         self.assertEqual(premier["event_id"], "epl-early")
 
+
+    def test_rotation_continues_after_last_serviced_league(self):
+        selected = select_btts_candidates(self.candidates, 2, "Premier League")
+        self.assertEqual(
+            [item["league"] for item in selected],
+            ["La Liga", "Serie A"],
+        )
+
+    def test_unknown_rotation_state_starts_deterministically(self):
+        selected = select_btts_candidates(self.candidates, 2, "Unknown League")
+        self.assertEqual(
+            [item["league"] for item in selected],
+            ["La Liga", "Premier League"],
+        )
+
     def test_zero_budget_selects_nothing(self):
         self.assertEqual(select_btts_candidates(self.candidates, 0), [])
 
