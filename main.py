@@ -8,14 +8,25 @@ from config import LEAGUE_ALIASES,REGIONS
 def fixture_id(event_id): return -(int(hashlib.sha256(event_id.encode()).hexdigest()[:15],16)+1)
 def norm(s): return re.sub(r"[^a-z0-9]+"," ",(s or "").lower()).strip()
 def resolve_leagues(sports):
-    out={}
-    for name,aliases in LEAGUE_ALIASES.items():
-        matches=[s for s in sports if s.get("group","").lower()=="soccer" and s.get("active",True)
-                 and any(norm(a) in norm(s.get("title","")+" "+s.get("key","")) for a in aliases)]
-        exact=[s for s in matches if any(norm(a) in (norm(s.get("title","")),norm(s.get("key",""))) for a in aliases)]
-        choices=exact or matches
-        if len(choices)==1: out[name]=choices[0]
-        elif choices: out[name]=sorted(choices,key=lambda x:x["key"])[0]
+    """Resolve only exact canonical sport keys or unique exact league titles."""
+    out = {}
+    for name, aliases in LEAGUE_ALIASES.items():
+        active = [
+            s for s in sports
+            if s.get("group", "").lower() == "soccer" and s.get("active", True)
+        ]
+        canonical_key = aliases[0]
+        exact_key = [s for s in active if s.get("key") == canonical_key]
+        if len(exact_key) == 1:
+            out[name] = exact_key[0]
+            continue
+        title_aliases = {norm(a) for a in aliases[1:]}
+        exact_title = [
+            s for s in active if norm(s.get("title", "")) in title_aliases
+        ]
+        if len(exact_title) == 1:
+            out[name] = exact_title[0]
+        # Ambiguous or missing leagues are deliberately omitted, never guessed.
     return out
 def ensure_columns(c):
     for t,col in [("fixtures","provider_event_id"),("fixtures","provider_sport_key"),("fixtures","source_provider"),("odds_snapshots","source_provider")]:
@@ -53,6 +64,7 @@ def main():
     report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[]}
     try:
       leagues=resolve_leagues(api.get("sports")); report["resolved"]={k:v["key"] for k,v in leagues.items()}
+      report["unresolved_leagues"]=[k for k in LEAGUE_ALIASES if k not in leagues]
       for name,s in leagues.items():
         if api.remaining is not None and api.remaining<=0: break
         events=api.get(f"sports/{s['key']}/odds",{"regions":REGIONS,"markets":"h2h","oddsFormat":"decimal","dateFormat":"iso"})
@@ -69,7 +81,8 @@ def main():
           c.commit()
       # Final scores are queried weekly: daysFrom=3 costs 2 credits per league.
       state=c.execute("SELECT state_value FROM sync_state WHERE state_key='scores_last_sync'").fetchone()
-      due=not state or (now-datetime.fromisoformat(state["state_value"])).total_seconds()>=7*86400
+      # daysFrom=3 only covers a rolling 3-day window; sync at least every 3 days.
+      due=not state or (now-datetime.fromisoformat(state["state_value"])).total_seconds()>=3*86400
       if due:
         for name,s in leagues.items():
           if api.remaining is not None and api.remaining<2: break
