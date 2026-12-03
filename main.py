@@ -47,8 +47,8 @@ def btts_refresh_due(last_snapshot, now, refresh_hours=24):
         # An unreadable timestamp must not silently suppress BTTS collection.
         return True
 
-def select_btts_candidates(candidates, limit):
-    """Select stale BTTS events fairly across leagues, then by earliest kickoff."""
+def select_btts_candidates(candidates, limit, start_after=None):
+    """Select stale BTTS events round-robin, continuing after the last serviced league."""
     if limit <= 0:
         return []
     grouped = {}
@@ -58,6 +58,9 @@ def select_btts_candidates(candidates, limit):
         grouped[league].sort(key=lambda item: item["kickoff"])
     selected = []
     leagues = sorted(grouped)
+    if start_after in leagues:
+        pivot = leagues.index(start_after) + 1
+        leagues = leagues[pivot:] + leagues[:pivot]
     while len(selected) < limit:
         added = False
         for league in leagues:
@@ -151,7 +154,10 @@ def main():
       # Spend the small BTTS budget fairly across all leagues, not in league-loop order.
       btts_slots = max(0, min(btts_daily_cap - btts_attempts,
                               api.remaining if api.remaining is not None else btts_daily_cap))
-      for candidate in select_btts_candidates(btts_candidates, btts_slots):
+      rotation_state = c.execute("SELECT state_value FROM sync_state WHERE state_key='btts_last_league'").fetchone()
+      last_btts_league = rotation_state["state_value"] if rotation_state else None
+      selected_btts = select_btts_candidates(btts_candidates, btts_slots, last_btts_league)
+      for candidate in selected_btts:
         btts_attempts += 1
         c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
           ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
@@ -162,6 +168,10 @@ def main():
           if isinstance(detail,dict):
             report["odds_rows"]+=insert_odds(c,parse_odds(detail,utc_now()))
           report["btts_calls"]+=1
+          c.execute("""INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+            ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
+            ("btts_last_league", candidate["league"], utc_now()))
+          c.commit()
         except APIError as ex:
           report["warnings"].append(f"BTTS {candidate['league']}: {ex}")
       # Final scores are queried weekly: daysFrom=3 costs 2 credits per league.
