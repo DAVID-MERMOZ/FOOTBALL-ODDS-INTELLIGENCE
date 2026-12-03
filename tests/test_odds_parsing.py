@@ -1,5 +1,6 @@
 import unittest
-from main import fixture_id, parse_odds
+from datetime import datetime, timezone
+from main import fixture_id, parse_odds, btts_refresh_due
 
 
 class OddsParsingTests(unittest.TestCase):
@@ -45,6 +46,12 @@ class OddsParsingTests(unittest.TestCase):
         btts = [r for r in rows if r[3] == "BTTS"]
         self.assertEqual({r[4] for r in btts}, {"YES", "NO"})
         self.assertEqual(len(btts), 2)
+
+    def test_btts_refresh_is_due_when_missing_or_older_than_24_hours(self):
+        now = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+        self.assertTrue(btts_refresh_due(None, now))
+        self.assertTrue(btts_refresh_due("2026-12-02T11:59:00Z", now))
+        self.assertFalse(btts_refresh_due("2026-12-02T12:01:00Z", now))
 
 
 if __name__ == "__main__":
