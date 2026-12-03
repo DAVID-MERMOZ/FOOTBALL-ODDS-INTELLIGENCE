@@ -281,6 +281,34 @@ def main():
         save_scores_sync_state(c, now, scores_sync_complete)
       c.execute("""INSERT INTO api_usage(usage_date,request_count,last_remaining,updated_at) VALUES(?,?,?,?)
         ON CONFLICT(usage_date) DO UPDATE SET request_count=request_count+excluded.request_count,last_remaining=excluded.last_remaining,updated_at=excluded.updated_at""",(now.date().isoformat(),api.requests_made,api.remaining,utc_now()))
+      # Auditable market-level coverage: count persisted BTTS selections separately.
+      btts_rows = c.execute("""
+        SELECT selection, COUNT(*) AS rows, COUNT(DISTINCT fixture_id) AS fixtures,
+               COUNT(DISTINCT bookmaker_name) AS bookmakers,
+               MAX(captured_at) AS latest_capture
+        FROM odds_snapshots
+        WHERE market_key='BTTS'
+        GROUP BY selection ORDER BY selection
+      """).fetchall()
+      report["btts_database"] = {
+        "total_rows": sum(int(r["rows"]) for r in btts_rows),
+        "by_selection": {r["selection"]: {
+          "rows": int(r["rows"]), "fixtures": int(r["fixtures"]),
+          "bookmakers": int(r["bookmakers"]), "latest_capture": r["latest_capture"]
+        } for r in btts_rows},
+        "fixtures_with_btts": c.execute(
+          "SELECT COUNT(DISTINCT fixture_id) FROM odds_snapshots WHERE market_key='BTTS'"
+        ).fetchone()[0],
+        "yes_no_pairs": c.execute("""
+          SELECT COUNT(*) FROM (
+            SELECT fixture_id, bookmaker_name
+            FROM odds_snapshots WHERE market_key='BTTS'
+            GROUP BY fixture_id, bookmaker_name
+            HAVING SUM(CASE WHEN selection='YES' THEN 1 ELSE 0 END)>0
+               AND SUM(CASE WHEN selection='NO' THEN 1 ELSE 0 END)>0
+          )
+        """).fetchone()[0]
+      }
       report.update({"api_calls":api.requests_made,"credits_remaining":api.remaining,"credits_used_month":api.used,"last_call_cost":api.last_cost})
       final_status = collection_status(report["collection_complete"], report.get("scores_sync_complete", True), report["btts_sync_complete"])
       report["status"] = final_status
