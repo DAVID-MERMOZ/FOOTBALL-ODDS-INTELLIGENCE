@@ -124,7 +124,8 @@ def main():
       if report["unresolved_leagues"]:
         report["collection_complete"] = False
         report["warnings"].append("Ligues non résolues: " + ", ".join(report["unresolved_leagues"]))
-      btts_candidates = []\n      for name,s in leagues.items():
+      btts_candidates = []
+      for name,s in leagues.items():
         if api.remaining is not None and api.remaining<=0:
           report["collection_complete"] = False
           report["warnings"].append("Quota épuisé avant la collecte de toutes les ligues.")
