@@ -92,8 +92,8 @@ def main():
     now=datetime.now(timezone.utc); c=connect(); ensure_columns(c); api=OddsAPI()
     log=c.execute("INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",(utc_now(),"the_odds_api","RUNNING","daily")).lastrowid
     report={"resolved":{},"events":0,"odds_rows":0,"btts_calls":0,"scores_verified":0,"warnings":[],"collection_complete":True}
-      btts_attempts = 0
-      btts_daily_cap = 2
+    btts_attempts = 0
+    btts_daily_cap = 2
     try:
       leagues=resolve_leagues(api.get("sports")); report["resolved"]={k:v["key"] for k,v in leagues.items()}
       report["unresolved_leagues"]=[k for k in LEAGUE_ALIASES if k not in leagues]
