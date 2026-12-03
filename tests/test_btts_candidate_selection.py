@@ -30,7 +30,7 @@ class TestBttsCandidateSelection(unittest.TestCase):
         selected = select_btts_candidates(self.candidates, 2, "Premier League")
         self.assertEqual(
             [item["league"] for item in selected],
-            ["La Liga", "Serie A"],
+            ["Serie A", "La Liga"],
         )
 
     def test_unknown_rotation_state_starts_deterministically(self):
