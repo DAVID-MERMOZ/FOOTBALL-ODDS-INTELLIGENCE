@@ -25,6 +25,14 @@ Les identifiants ne garantissent pas la disponibilité des cotes. Le système me
 
 La collecte des cotes est limitée à la page 1 par championnat afin de protéger le quota. Si l'API indique plusieurs pages, le journal enregistre un avertissement : les autres pages ne sont pas encore collectées. La quantité réelle de matchs dépend donc de la couverture et de la pagination disponibles.
 
+## Saison actuelle uniquement (mode strict)
+
+Le collecteur utilise la saison européenne courante (2026 en décembre 2026, correspondant à la saison 2026-2027) et **ne bascule jamais vers une saison antérieure**. Si le forfait API-Football refuse cette saison, la ligue est explicitement ignorée pour les cotes et un avertissement est journalisé. Cela évite de polluer la base avec des cotes historiques présentées à tort comme actuelles.
+
+**Limitation du fournisseur :** le forfait gratuit API-Football limite les saisons accessibles. La documentation publique indique que les saisons disponibles dépendent du forfait. Tant que le fournisseur refuse la saison courante, aucune cote actuelle ne peut être collectée avec cette clé.
+
+Une source alternative étudiée est The Odds API : elle annonce des cotes actuelles pour les championnats couverts, avec 500 crédits gratuits par mois. Son marché 1X2 est le marché « h2h »/3-way soccer ; BTTS est un marché additionnel qui peut nécessiter une requête par événement. Ce quota ne permet donc pas de promettre une collecte complète toutes les trois heures sur six ligues. Toute intégration doit d'abord mesurer la couverture, le coût en crédits et la correspondance des événements avant d'être activée.
+
 ## Installation locale
 
 Python 3.12 recommandé.
