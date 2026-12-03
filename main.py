@@ -28,7 +28,7 @@ def upsert_event(c,e,s):
     c.execute("""INSERT INTO fixtures(fixture_id,league_id,league_name,country,season,home_team,away_team,kickoff_utc,status_short,status_long,last_seen_at,provider_event_id,provider_sport_key,source_provider)
     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(fixture_id) DO UPDATE SET last_seen_at=excluded.last_seen_at,
     home_team=excluded.home_team,away_team=excluded.away_team,kickoff_utc=excluded.kickoff_utc""",
-    (fid,abs(hash(s["key"]))%2000000000,s.get("title",s["key"]),"",datetime.now(timezone.utc).year,e["home_team"],e["away_team"],e["commence_time"],"NS","Scheduled",now,e["id"],s["key"],"the_odds_api"))
+    (fid,int(hashlib.sha256(s["key"].encode()).hexdigest()[:7],16),s.get("title",s["key"]),"",datetime.now(timezone.utc).year,e["home_team"],e["away_team"],e["commence_time"],"NS","Scheduled",now,e["id"],s["key"],"the_odds_api"))
     return fid
 def parse_odds(e,captured):
     rows=[]; fid=fixture_id(e["id"])
