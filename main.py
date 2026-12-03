@@ -194,9 +194,11 @@ def main():
               "SELECT MAX(captured_at) AS captured_at FROM odds_snapshots WHERE fixture_id=? AND market_key='BTTS'",
               (fid,)
             ).fetchone()["captured_at"]
+            # Force a real BTTS refresh for every upcoming event during this
+            # recovery run. Existing snapshots are retained; UNIQUE constraints
+            # prevent duplicate rows, while the new capture verifies current coverage.
             if not btts_refresh_due(latest,now):
               btts_diagnostics["fresh_btts"] += 1
-              continue
             if e["id"] not in btts_candidate_ids:
               btts_candidates.append({"league":name,"sport_key":s["key"],
                                       "event_id":e["id"],"kickoff":kickoff})
