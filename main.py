@@ -28,6 +28,10 @@ def resolve_leagues(sports):
             out[name] = exact_title[0]
         # Ambiguous or missing leagues are deliberately omitted, never guessed.
     return out
+def collection_status(collection_complete, scores_sync_complete=True):
+    """Return SUCCESS only when collection and score reconciliation are complete."""
+    return "SUCCESS" if collection_complete and scores_sync_complete else "PARTIAL"
+
 def save_scores_sync_state(c, now, complete):
     """Advance the score-sync checkpoint only after every league was checked."""
     if not complete:
@@ -125,7 +129,7 @@ def main():
       c.execute("""INSERT INTO api_usage(usage_date,request_count,last_remaining,updated_at) VALUES(?,?,?,?)
         ON CONFLICT(usage_date) DO UPDATE SET request_count=request_count+excluded.request_count,last_remaining=excluded.last_remaining,updated_at=excluded.updated_at""",(now.date().isoformat(),api.requests_made,api.remaining,utc_now()))
       report.update({"api_calls":api.requests_made,"credits_remaining":api.remaining,"credits_used_month":api.used,"last_call_cost":api.last_cost})
-      final_status = "SUCCESS" if report["collection_complete"] and report.get("scores_sync_complete", True) else "PARTIAL"
+      final_status = collection_status(report["collection_complete"], report.get("scores_sync_complete", True))
       report["status"] = final_status
       c.execute("UPDATE collection_log SET finished_at=?,requests_used=?,status=?,details=? WHERE id=?",(utc_now(),api.requests_made,final_status,json.dumps(report,ensure_ascii=False),log)); c.commit()
       print(json.dumps(report,ensure_ascii=False,indent=2)); return report
