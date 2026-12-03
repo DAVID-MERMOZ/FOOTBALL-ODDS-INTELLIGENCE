@@ -1,45 +1,38 @@
 name: Football Odds Intelligence - Collector
-
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */3 * * *"
-
+    - cron: "23 5 * * *"
 permissions:
   contents: write
-
 concurrency:
   group: football-odds-collector
   cancel-in-progress: false
-
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - name: Validate provider secret
+      - name: Validate The Odds API secret
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
         run: |
-          if [ -z "$API_FOOTBALL_KEY" ]; then
-            echo "::error title=Secret manquant::Le collecteur actuel utilise encore API-Football. Ajoutez le secret API_FOOTBALL_KEY ou terminez d'abord la migration vers THE_ODDS_API_KEY."
+          if [ -z "$THE_ODDS_API_KEY" ]; then
+            echo "::error title=Secret manquant::Ajoutez THE_ODDS_API_KEY dans Settings > Secrets and variables > Actions."
             exit 1
           fi
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Collect odds and synchronize results
+      - name: Collect odds and verify available results
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           DB_PATH: data/football_odds.db
-          MAX_DAILY_REQUESTS: "100"
-          DAILY_RESERVE: "10"
+          ODDS_REGIONS: eu
         run: python main.py
       - name: Export report if ready
         if: success()
