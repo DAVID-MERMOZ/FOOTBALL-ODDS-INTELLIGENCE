@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/collector.yml"
       - "tests/test_database_integrity.py"
+      - "main.py"
   schedule:
     - cron: "23 5 * * *"
 permissions:
