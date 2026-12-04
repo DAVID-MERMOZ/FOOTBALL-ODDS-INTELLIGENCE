@@ -40,6 +40,23 @@ class DatabaseIntegrityTests(unittest.TestCase):
         count = self.conn.execute("SELECT COUNT(*) FROM odds_snapshots").fetchone()[0]
         self.assertEqual(count, 2)
 
+    def test_three_phases_are_persisted_as_distinct_snapshots(self):
+        phases = [
+            ("J_MINUS_1", "2026-12-09T18:00:00+00:00"),
+            ("H_MINUS_5", "2026-12-10T13:00:00+00:00"),
+            ("PREMATCH", "2026-12-10T17:55:00+00:00"),
+        ]
+        rows = [
+            (1, None, "TestBook", "1X2", "1", 2.0, captured, phase, None, "h2h")
+            for phase, captured in phases
+        ]
+        self.assertEqual(insert_odds(self.conn, rows), 3)
+        saved = self.conn.execute(
+            "SELECT phase, captured_at FROM odds_snapshots ORDER BY captured_at"
+        ).fetchall()
+        self.assertEqual([row[0] for row in saved], ["J_MINUS_1", "H_MINUS_5", "PREMATCH"])
+        self.assertEqual(len({row[1] for row in saved}), 3)
+
     def test_database_rejects_odds_at_or_below_one(self):
         inserted = insert_odds(self.conn, [self.row(odd=1.0)])
         self.assertEqual(inserted, 0)
