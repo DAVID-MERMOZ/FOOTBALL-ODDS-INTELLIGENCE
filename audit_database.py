@@ -18,6 +18,34 @@ def audit_database():
                 "SELECT phase, COUNT(*) AS n FROM odds_snapshots GROUP BY phase"
             )
         }
+        phase_fixture_counts = {
+            row["phase"]: row["n"]
+            for row in conn.execute(
+                "SELECT phase, COUNT(DISTINCT fixture_id) AS n "
+                "FROM odds_snapshots GROUP BY phase"
+            )
+        }
+        phase_market_fixture_counts = {}
+        for phase in PHASES:
+            phase_market_fixture_counts[phase] = {}
+            for market in MARKETS:
+                phase_market_fixture_counts[phase][market] = conn.execute(
+                    "SELECT COUNT(DISTINCT fixture_id) FROM odds_snapshots "
+                    "WHERE phase=? AND market_key=?", (phase, market)
+                ).fetchone()[0]
+        timing_by_phase = {
+            row["phase"]: {
+                "before_kickoff": row["before_kickoff"],
+                "at_or_after_kickoff": row["at_or_after_kickoff"]
+            }
+            for row in conn.execute("""
+                SELECT o.phase,
+                  SUM(CASE WHEN o.captured_at < f.kickoff_utc THEN 1 ELSE 0 END) AS before_kickoff,
+                  SUM(CASE WHEN o.captured_at >= f.kickoff_utc THEN 1 ELSE 0 END) AS at_or_after_kickoff
+                FROM odds_snapshots o JOIN fixtures f USING(fixture_id)
+                GROUP BY o.phase
+            """)
+        }
         phase_market_counts = {
             row["phase"]: {
                 market["market_key"]: market["n"]
@@ -65,6 +93,9 @@ def audit_database():
             "fixtures_total": fixtures,
             "odds_rows_total": quotes,
             "rows_by_phase": phase_counts,
+            "fixtures_by_phase": phase_fixture_counts,
+            "fixtures_by_market_and_phase": phase_market_fixture_counts,
+            "timing_by_phase": timing_by_phase,
             "markets_by_phase": phase_market_counts,
             "fixture_phase_pairs_with_both_markets": len(complete_phase_rows),
             "fixtures_with_all_three_phases_and_both_markets": len(triple_fixtures),
