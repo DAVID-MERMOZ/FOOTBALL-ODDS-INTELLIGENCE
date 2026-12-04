@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from snapshot_scheduler import classify_phase, capture_state_key, capture_state_complete
+from snapshot_scheduler import classify_phase, capture_state_key, capture_state_complete, parse_final_score
 
 UTC = timezone.utc
 
@@ -19,7 +19,7 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertEqual(classify_phase(self.now + timedelta(hours=5, minutes=30), self.now), "H_MINUS_5")
 
     def test_h_minus_1_one_hour_window(self):
-        # The pre-match snapshot is captured between 60 and 45 minutes before kickoff.
+        # H-1 capture accepts 40–70 minutes before kickoff to tolerate the 15-minute cron cadence.
         self.assertEqual(classify_phase(self.now + timedelta(minutes=70), self.now), "H_MINUS_1")
         self.assertEqual(classify_phase(self.now + timedelta(minutes=60), self.now), "H_MINUS_1")
         self.assertEqual(classify_phase(self.now + timedelta(minutes=40), self.now), "H_MINUS_1")
@@ -46,6 +46,16 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
     def test_legacy_state_without_market_coverage_is_not_assumed_complete(self):
         # Older scheduler versions marked any non-empty response as complete.
         self.assertFalse(capture_state_complete('{"captured_at":"2026-12-04T12:00:00Z","rows":3}'))
+
+    def test_completed_score_requires_both_valid_nonnegative_scores(self):
+        event = {
+            "completed": True, "home_team": "Home", "away_team": "Away",
+            "scores": [{"name": "Home", "score": "2"}, {"name": "Away", "score": "1"}]
+        }
+        self.assertEqual(parse_final_score(event), (2, 1))
+        self.assertIsNone(parse_final_score({**event, "scores": [{"name": "Home", "score": "2"}]}))
+        self.assertIsNone(parse_final_score({**event, "scores": [{"name": "Home", "score": "-1"}, {"name": "Away", "score": "0"}]}))
+        self.assertIsNone(parse_final_score({**event, "completed": False}))
 
     def test_naive_datetimes_are_treated_as_utc(self):
         kickoff = datetime(2026, 12, 4, 17, 0)
