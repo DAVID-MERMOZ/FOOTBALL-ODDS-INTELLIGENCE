@@ -10,7 +10,7 @@ from main import resolve_leagues, ensure_columns, upsert_event, parse_odds, fixt
 PHASE_WINDOWS = (
     ("J_MINUS_1", 18 * 60, 30 * 60),
     ("H_MINUS_5", 4 * 60 + 30, 5 * 60 + 30),
-    ("PREMATCH", 45, 60),
+    ("H_MINUS_1", 45, 60),
 )
 
 def classify_phase(kickoff, now):
@@ -80,7 +80,7 @@ def run():
     }
     log_id = conn.execute(
         "INSERT INTO collection_log(started_at,mode,status,details) VALUES(?,?,?,?)",
-        (utc_now(), "the_odds_api_three_snapshots", "RUNNING", "H-1 pre-match phase scheduler")
+        (utc_now(), "the_odds_api_three_snapshots", "RUNNING", "three independent phase scheduler")
     ).lastrowid
     try:
         leagues = resolve_leagues(api.get("sports"))
