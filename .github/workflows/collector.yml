@@ -1,14 +1,18 @@
-name: Football Odds Intelligence - Collector
+name: Football Odds Intelligence - Three Independent Snapshots
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - ".github/workflows/collector.yml"
-      - "tests/test_database_integrity.py"
+      - "snapshot_scheduler.py"
       - "main.py"
+      - "database.py"
+      - "odds_api_client.py"
+      - "config.py"
+      - "tests/**"
   schedule:
-    - cron: "23 5 * * *"
+    - cron: "*/15 * * * *"
 permissions:
   contents: write
 concurrency:
@@ -34,15 +38,15 @@ jobs:
           fi
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Offline league-resolution tests
+      - name: Offline tests
         run: python -m unittest discover -s tests -v
-      - name: Collect odds and verify available results
+      - name: Capture J-1, H-5 and pre-kickoff odds
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           DB_PATH: data/football_odds.db
           ODDS_REGIONS: eu
-        run: python main.py
-      - name: Export report if ready
+        run: python snapshot_scheduler.py
+      - name: Export statistics only when the existing 20-day gate is satisfied
         if: success()
         env:
           DB_PATH: data/football_odds.db
