@@ -1,20 +1,40 @@
 # Football Odds Intelligence V1.1
 
-Plateforme de collecte des cotes prématch **1X2** et **BTTS**, archivage SQLite, vérification des résultats quand le fournisseur retourne les scores et rapports descriptifs.
+Plateforme de collecte des cotes prématch **1X2** et **BTTS**, avec trois captures indépendantes par rencontre, archivage SQLite, vérification des résultats et rapports descriptifs.
 
 ## Fournisseur actif : The Odds API v4
 
-Le secret GitHub requis est exactement `THE_ODDS_API_KEY`. Le collecteur interroge `/sports` pour résoudre dynamiquement les clés de championnat. Il cible : Premier League, La Liga, Bundesliga, Serie A, Ligue 1 et Süper Lig. Une ligue non trouvée est signalée comme non résolue, sans inventer de clé.
+Le secret GitHub requis est exactement `THE_ODDS_API_KEY`. Le collecteur résout dynamiquement les clés des six compétitions ciblées : Premier League, La Liga, Bundesliga, Serie A, Ligue 1 et Süper Lig. Une ligue non trouvée est signalée comme non résolue, sans inventer de clé.
 
 - Région : `eu`.
 - 1X2 : marché soccer `h2h` (domicile, nul, extérieur).
-- BTTS : endpoint dédié à l'événement, une seule tentative après que le match a été archivé sans BTTS.
-- Résultats : endpoint scores (`daysFrom=3`), synchronisé tous les 3 jours au maximum. Si une ligue échoue ou si le quota est insuffisant, le point de synchronisation n'avance pas : le prochain passage réessaie.
+- BTTS : marché `btts`.
+- Les cotes sont demandées par événement, avec les deux marchés dans la même requête lorsque la phase est due.
+- Les événements et horaires sont récupérés depuis les endpoints gratuits de calendrier.
 - Les en-têtes `x-requests-remaining`, `x-requests-used`, `x-requests-last` sont consignés.
-- Le forfait gratuit annoncé comporte 500 crédits/mois. Les endpoints sports/events sont gratuits ; les cotes dépendent du nombre de marchés et régions ; les scores avec `daysFrom` coûtent 2 crédits par sport. Les réponses vides ne consomment pas de crédits.
-- Le forfait gratuit ne donne pas accès à l'historique antérieur : l'archive commence à l'activation, sans faux backfill.
 
-Le workflow est quotidien à 05:23 UTC, avec lancement manuel possible. Le rythme quotidien limite la consommation de crédits et permet de construire une archive durable. Le quota réel du fournisseur fait autorité.
+## Trois captures indépendantes
+
+Le workflow planifié s'exécute toutes les **15 minutes** (cron `*/15 * * * *`, UTC). Pour chaque rencontre, le collecteur recherche séparément les fenêtres suivantes :
+
+| Phase | Fenêtre avant le coup d'envoi |
+|---|---:|
+| J-1 | 18 h à 30 h |
+| H-5 | 4 h 30 à 5 h 30 |
+| H-1 | 45 à 60 min |
+
+Chaque phase possède son propre état d'archivage. Une capture n'est complète que si des lignes des marchés **1X2 et BTTS** sont présentes. Si un marché manque, la phase reste en attente et peut être retentée tant que sa fenêtre est ouverte. Une phase manquée ou incomplète ne bloque pas les phases ultérieures. Les données historiques existantes ne sont pas supprimées.
+
+Le calendrier des matchs est contrôlé à chaque passage. Les captures de cotes ne sont demandées que pour les rencontres dans une fenêtre active et qui ne possèdent pas déjà les deux marchés pour cette phase.
+
+## Résultats et consommation du quota
+
+- Les scores finaux sont synchronisés au maximum tous les **3 jours**, via l'endpoint scores avec `daysFrom=3`.
+- La synchronisation ne marque un résultat comme vérifié que lorsque le fournisseur retourne une rencontre terminée et les deux scores.
+- Si une ligue échoue ou si le quota est insuffisant, le point de synchronisation n'avance pas : le prochain passage réessaie.
+- Les endpoints sports/events sont gratuits ; les coûts des cotes et des scores dépendent des paramètres et du forfait. Les en-têtes du fournisseur font autorité.
+- Le forfait gratuit annoncé comporte 500 crédits/mois, mais le quota réel affiché par The Odds API fait foi.
+- Le forfait gratuit ne donne pas accès à l'historique antérieur : l'archive commence à l'activation, sans faux backfill.
 
 ## Préservation des données historiques
 
@@ -24,26 +44,29 @@ Les anciennes données API-Football ne sont pas supprimées. Les événements Th
 
 1. Ouvrir **Settings → Secrets and variables → Actions**.
 2. Vérifier que le secret `THE_ODDS_API_KEY` est enregistré (ne jamais communiquer sa valeur).
-3. Ouvrir **Actions → Football Odds Intelligence - Collector → Run workflow**.
-4. Examiner les logs : ligues résolues, événements, lignes de cotes, crédits restants et avertissements.
+3. Ouvrir **Actions → Football Odds Intelligence - Three Independent Snapshots**.
+4. Examiner les logs : ligues résolues, fenêtres actives, captures par phase, lignes de cotes, crédits restants et avertissements.
 5. Vérifier le commit automatique de `data/football_odds.db`.
 
 ## Statistiques et qualité
 
-- Une cote observée est conservée avec bookmaker, marché, sélection, prix et horodatage.
-- Les statistiques ne sont interprétables qu'après **plus de 20 jours** de collecte réelle.
+- Une cote observée est conservée avec bookmaker, marché, sélection, prix, phase et horodatage.
+- Les statistiques ne sont exportées qu'après **plus de 20 jours** de collecte réelle.
 - Seuls les résultats finaux vérifiés entrent dans les taux observés.
-- Les matchs reportés, annulés ou abandonnés sont exclus.
-- Le taux observé n'est pas une probabilité prédictive calibrée et ne garantit aucun résultat futur.
+- Les statistiques descriptives utilisent la dernière cote disponible avant le coup d'envoi pour chaque rencontre, bookmaker, marché et sélection.
+- Les taux observés ne sont pas des probabilités prédictives calibrées et ne garantissent aucun résultat futur.
+- L'audit contrôle l'intégrité SQLite, les marchés présents par phase, les captures avant coup d'envoi et les doublons.
 
 ## Limites de couverture
 
-La disponibilité des six ligues, de BTTS et des bookmakers dépend de ce que The Odds API renvoie réellement sur la région Europe et le forfait. La présence de Betclic n'est pas présumée : elle doit être constatée dans les réponses réelles. Le workflow doit être audité après sa première exécution authentifiée.
+La disponibilité des six ligues, de BTTS et des bookmakers dépend de ce que The Odds API renvoie réellement sur la région Europe et le forfait. La présence de Betclic n'est pas présumée : elle doit être constatée dans les réponses réelles. Une phase ne peut être déclarée validée qu'après des captures réelles des deux marchés.
 
 ## Exécution locale
 
 ```bash
 pip install -r requirements.txt
 export THE_ODDS_API_KEY="votre_cle"
-python main.py
+python snapshot_scheduler.py
+python audit_database.py
+python export.py
 ```
