@@ -28,20 +28,41 @@ def classify_phase(kickoff, now):
 def capture_state_key(event_id, phase):
     return f"snapshot:{event_id}:{phase}"
 
-def has_capture(conn, event_id, phase):
-    return conn.execute(
-        "SELECT 1 FROM sync_state WHERE state_key=?",
-        (capture_state_key(event_id, phase),)
-    ).fetchone() is not None
+def capture_state_complete(state_value):
+    """A phase is complete only after both requested markets were archived."""
+    try:
+        state = json.loads(state_value)
+    except (TypeError, ValueError):
+        return False
+    return {"1X2", "BTTS"}.issubset(set(state.get("markets") or []))
 
-def mark_capture(conn, event_id, phase, captured_at, row_count):
+def has_capture(conn, event_id, phase):
+    row = conn.execute(
+        "SELECT state_value FROM sync_state WHERE state_key=?",
+        (capture_state_key(event_id, phase),)
+    ).fetchone()
+    return bool(row and capture_state_complete(row["state_value"]))
+
+def mark_capture(conn, event_id, phase, captured_at, row_count, markets):
+    key = capture_state_key(event_id, phase)
+    previous = conn.execute(
+        "SELECT state_value FROM sync_state WHERE state_key=?", (key,)
+    ).fetchone()
+    try:
+        old_state = json.loads(previous["state_value"]) if previous else {}
+    except (TypeError, ValueError):
+        old_state = {}
+    merged_markets = sorted(set(old_state.get("markets") or []) | set(markets))
     conn.execute(
         """INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
            ON CONFLICT(state_key) DO UPDATE SET
              state_value=excluded.state_value, updated_at=excluded.updated_at""",
-        (capture_state_key(event_id, phase),
-         json.dumps({"captured_at": captured_at, "rows": row_count}),
-         utc_now())
+        (key, json.dumps({
+            "captured_at": captured_at,
+            "rows": int(old_state.get("rows", 0)) + row_count,
+            "markets": merged_markets,
+            "complete": {"1X2", "BTTS"}.issubset(set(merged_markets))
+        }), utc_now())
     )
 
 def run():
@@ -129,16 +150,21 @@ def run():
                         )
                         continue
                     inserted = insert_odds(conn, rows)
-                    # Persist any usable market and mark this phase independently.
-                    # Missing BTTS/1X2 coverage is exposed in the report, never fabricated.
-                    mark_capture(conn, event_id, phase, captured_at, len(rows))
+                    # Archive every available quote, but keep retrying this phase
+                    # until both 1X2 and BTTS have been observed (or its window closes).
+                    mark_capture(conn, event_id, phase, captured_at, len(rows), markets)
                     conn.commit()
                     report["captures_saved"] += 1
                     report["odds_rows_saved"] += inserted
-                    if not {"1X2", "BTTS"}.issubset(markets):
+                    state_row = conn.execute(
+                        "SELECT state_value FROM sync_state WHERE state_key=?",
+                        (capture_state_key(event_id, phase),)
+                    ).fetchone()
+                    complete = bool(state_row and capture_state_complete(state_row["state_value"]))
+                    if not complete:
                         report["incomplete_markets"] += 1
                         report["warnings"].append(
-                            f"{league_name} {event.get('home_team')} - {event.get('away_team')}: capture {phase} partielle, marchés reçus={sorted(markets)}."
+                            f"{league_name} {event.get('home_team')} - {event.get('away_team')}: capture {phase} partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
                         )
                 except APIError as exc:
                     report["warnings"].append(
