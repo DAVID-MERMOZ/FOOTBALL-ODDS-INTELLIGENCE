@@ -1,52 +1,75 @@
 # Audit technique indépendant — Football Odds Intelligence
 
-Dernière vérification : 2026-12-04 17:39 UTC
+Dernière vérification réelle : 2026-12-04 20:00 UTC  
+Branche : `main`  
+Dernier commit d'archive vérifié : `179222e`
 
-## Validation après remplacement de THE_ODDS_API_KEY
+## État opérationnel confirmé
 
-- Run GitHub Actions #53 : SUCCESS (run ID 47389294224).
-- Le contrôle du secret non vide a réussi.
-- The Odds API a répondu avec succès aux appels de découverte des sports, calendriers d'événements et synchronisation des scores.
-- 7 appels API effectués ; en-têtes fournisseur observés : 500 crédits restants, 0 crédit consommé sur cette exécution.
-- Aucun appel au endpoint de cotes d'un événement n'a été nécessaire pendant cette exécution, car aucun match n'était dans une fenêtre de capture. La validation d'une réponse de marché payante reste donc à confirmer lors d'une prochaine fenêtre J-1, H-5 ou H-1.
-- Le run précédent #52 avait échoué au contrôle du secret ; le run #53, postérieur, confirme que le secret est désormais présent et accepté par les endpoints interrogés.
+Le workflow GitHub Actions `Football Odds Intelligence - Three Independent Snapshots` est actif toutes les 15 minutes (UTC). Le secret `THE_ODDS_API_KEY` est accepté et les six compétitions configurées sont résolues dans le dernier run vérifié.
 
-## Contrôles logiciels et archive
-
-- 33 tests unitaires : OK.
-- Collecte : 106 événements détectés, 0 fixture due, 0 capture nouvelle, 0 ligne de cote ajoutée.
+### Dernière collecte avec nouvelles cotes — run #55
+- Run ID : `47402435373` — SUCCESS.
+- 106 rencontres détectées.
+- 3 rencontres dans une fenêtre de capture.
+- 3 captures sauvegardées.
+- 213 lignes de cotes ajoutées.
 - 0 marché incomplet et 0 avertissement.
-- Synchronisation des scores : complète, aucune ligue en échec.
-- SQLite integrity_check : ok.
+- 494 crédits restants ; 6 crédits consommés sur le mois selon les en-têtes fournisseur.
+- Le endpoint réel de cotes événementielles a donc été validé, pas seulement les endpoints gratuits.
+
+### Passage planifié suivant — run #56
+- Run ID : `47413997447` — SUCCESS.
+- 105 rencontres détectées ; aucune rencontre nouvelle n'était dans une fenêtre de capture.
+- 0 capture nouvelle, 0 ligne ajoutée, 23 phases déjà capturées.
+- 0 marché incomplet, 0 avertissement.
+- 7 appels API ; 494 crédits restants ; coût du dernier appel : 0.
+- Ce passage sans capture est normal : aucune rencontre n'était due à 20:00 UTC.
+
+## État réel de l'archive au run #56
+
+- SQLite `integrity_check=ok`.
 - 118 rencontres archivées.
-- 60 126 lignes de cotes archivées.
-- 34 paires rencontre-phase avec les deux marchés 1X2 et BTTS.
-- 0 rencontre avec les trois phases complètes à ce stade.
-- 1 résultat final vérifié.
+- 60 339 observations de cotes.
+- Répartition des rencontres par phase : J-1 = 28, H-5 = 5, H-1 = 4.
+- Couverture des deux marchés au niveau rencontre/phase : J-1 = 28, H-5 = 5, H-1 = 4 ; soit 37 paires rencontre-phase complètes.
+- 0 rencontre possède encore les trois phases complètes.
+- Les observations des trois phases sont toutes antérieures au coup d'envoi : aucun enregistrement post-kickoff dans ces phases.
+- Couverture BTTS nettement plus faible en volume que 1X2 : J-1 164 lignes BTTS contre 1 908 lignes 1X2 ; H-5 28 contre 324 ; H-1 22 contre 258. La présence des deux marchés est constatée par rencontre/phase, mais la profondeur bookmaker BTTS reste limitée.
+- 1 résultat final vérifié à ce stade.
 - 0 groupe de doublons.
-- Archive SQLite conservée ; le fichier suivi reste data/football_odds.db.
 
-## Architecture et garde-fous conservés
+## Composants vérifiés
 
-- Collecteur The Odds API v4, six ligues ciblées, région Europe.
-- Trois phases indépendantes : J-1, H-5 et H-1.
-- Une phase n'est complète que si 1X2 et BTTS sont tous deux archivés.
-- Fenêtre H-1 élargie à 40–70 minutes avant le coup d'envoi.
-- Horodatage de capture posé après réception de la réponse de cotes du fournisseur.
-- Synchronisation des scores indépendante par ligue, avec checkpoint de trois jours par compétition.
-- Publication de l'archive avec fetch/rebase et nouvelles tentatives en cas de push concurrent.
+- Collecte The Odds API v4 des marchés 1X2 et BTTS.
+- Fenêtres indépendantes J-1 (18–30 h), H-5 (4 h 30–5 h 30), H-1 (40–70 min).
+- Reprise d'une phase incomplète tant que sa fenêtre est ouverte.
+- Archivage SQLite conservé et poussé sur GitHub.
+- Synchronisation des scores par ligue avec checkpoint de trois jours.
+- Audit d'intégrité, de couverture des marchés, du timing des captures et des doublons.
+- 33 tests unitaires réussis dans les runs vérifiés.
+- Export CSV descriptif protégé par un seuil de plus de 20 jours de collecte réelle.
+
+## Travaux restant avant validation statistique
+
+1. Accumuler une période de collecte supérieure à 20 jours ; l'archive avait environ 1,2 jour au run #56.
+2. Accumuler un échantillon suffisant de rencontres terminées et de résultats vérifiés. Un seul résultat vérifié ne permet aucune conclusion de performance.
+3. Améliorer la profondeur de BTTS et la couverture bookmaker, sans augmenter inutilement la consommation des crédits.
+4. Obtenir des rencontres ayant les trois phases J-1, H-5 et H-1, puis mesurer le taux de complétude réel.
+5. Générer les rapports descriptifs après ouverture du seuil, puis ajouter une évaluation chronologique des probabilités implicites du marché : Brier, log-loss et courbes de calibration par marché/compétition/bookmaker, avec taille d'échantillon affichée.
+6. N'activer aucune revendication de modèle calibré ni recommandation de pari avant une validation hors échantillon suffisamment fournie.
+
+## Garde-fous
+
+- Aucune cote, aucun résultat et aucune probabilité ne doivent être inventés.
+- Les résultats non vérifiés sont exclus des métriques.
+- Les captures postérieures au coup d'envoi sont exclues des évaluations pré-match.
+- Les taux observés et probabilités implicites du bookmaker ne sont pas des prédictions indépendantes du modèle.
 - Les tests hors ligne ne consomment aucun crédit API.
-- Workflow planifié toutes les 15 minutes (UTC).
+- Éviter les exécutions manuelles du collecteur : le cron de 15 minutes suffit et protège le quota.
 
-## Limites restantes — ne pas présenter comme terminé
+## Verdict
 
-- Le remplacement de la clé est confirmé pour les endpoints testés, mais une réponse réelle du endpoint de cotes événementielles doit encore être observée dans une fenêtre de capture.
-- La validation réelle des trois phases exige que des mêmes rencontres accumulent J-1, H-5 et H-1.
-- La couverture bookmaker et BTTS dépend de la disponibilité réellement renvoyée par The Odds API.
-- Les résultats finaux doivent continuer à être rapprochés au fil des jours.
-- L'export statistique reste bloqué volontairement jusqu'à plus de 20 jours de collecte réelle.
-- Aucun taux de performance prédictive ni calibrage n'est revendiqué : les rapports futurs seront descriptifs et fondés sur les données observées.
+**COLLECTEUR OPÉRATIONNEL — VALIDATION STATISTIQUE EN ATTENTE.**
 
-## Exécution
-
-Le workflow collector se déclenche toutes les 15 minutes (UTC). Éviter les déclenchements manuels inutiles : attendre la prochaine fenêtre de capture permet de valider l'endpoint de cotes sans gaspiller de crédits.
+La collecte automatisée réelle, l'archivage, le contrôle d'intégrité et la publication GitHub fonctionnent. Le projet n'est pas encore un modèle prédictif calibré : l'historique de résultats vérifiés et la durée de collecte sont insuffisants. La suite doit prioriser la qualité et l'accumulation de données, puis le backtesting chronologique.
