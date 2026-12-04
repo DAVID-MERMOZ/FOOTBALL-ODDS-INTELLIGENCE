@@ -67,8 +67,23 @@ jobs:
           git add -A -- data reports
           if ! git diff --cached --quiet; then
             git commit -m "chore: update football odds history"
-            # Collector concurrency is serialized; commit the database based on the latest checkout.
-            git push
+            # A documentation/code push can land while this job is collecting.
+            # Rebase the data commit onto the newest main before retrying the push.
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              echo "Push concurrent refusé (tentative $attempt/3); nouvelle synchronisation."
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::Impossible de publier l'archive après 3 tentatives."
+              exit 1
+            fi
           else
             echo "Aucun fichier de données modifié."
           fi
