@@ -28,7 +28,7 @@ def report_rows(min_collection_days=20):
           JOIN fixtures f ON f.fixture_id=o.fixture_id
           WHERE f.status_short IN ('FT','AET','PEN')
             AND f.result_verified_at IS NOT NULL
-            AND o.captured_at < f.kickoff_utc
+            AND datetime(o.captured_at) < datetime(f.kickoff_utc)
         )
         SELECT league_name, country, bookmaker_id, bookmaker_name, market_key, selection,
                COUNT(*) AS sample_size,
