@@ -60,6 +60,8 @@ jobs:
           git add -A -- data reports
           if ! git diff --cached --quiet; then
             git commit -m "chore: update football odds history"
+            # Rebase onto latest main to avoid losing concurrent code/data commits.
+            git pull --rebase origin main
             git push
           else
             echo "Aucun fichier de données modifié."
