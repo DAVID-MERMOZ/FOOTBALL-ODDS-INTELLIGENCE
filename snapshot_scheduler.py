@@ -10,7 +10,7 @@ from main import resolve_leagues, ensure_columns, upsert_event, parse_odds, fixt
 PHASE_WINDOWS = (
     ("J_MINUS_1", 18 * 60, 30 * 60),
     ("H_MINUS_5", 4 * 60 + 30, 5 * 60 + 30),
-    ("H_MINUS_1", 45, 60),
+    ("H_MINUS_1", 40, 70),
 )
 
 def classify_phase(kickoff, now):
@@ -129,7 +129,6 @@ def run():
                 fid = upsert_event(conn, event, sport)
                 league_due += 1
                 report["fixtures_due"] += 1
-                captured_at = utc_now()
                 try:
                     detail = api.get(
                         f"sports/{sport['key']}/events/{event_id}/odds",
@@ -142,6 +141,8 @@ def run():
                     )
                     if not isinstance(detail, dict):
                         raise APIError("Réponse event odds invalide: objet attendu.")
+                    # Timestamp after the provider response, not before network latency.
+                    captured_at = utc_now()
                     for key in ("id", "home_team", "away_team", "commence_time"):
                         detail.setdefault(key, event.get(key))
                     rows = parse_odds(detail, captured_at)
