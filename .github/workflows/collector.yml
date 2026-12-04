@@ -48,6 +48,10 @@ jobs:
           DB_PATH: data/football_odds.db
           ODDS_REGIONS: eu
         run: python snapshot_scheduler.py
+      - name: Audit archived snapshots, markets, results and duplicates
+        env:
+          DB_PATH: data/football_odds.db
+        run: python audit_database.py
       - name: Export statistics only when the existing 20-day gate is satisfied
         if: success()
         env:
