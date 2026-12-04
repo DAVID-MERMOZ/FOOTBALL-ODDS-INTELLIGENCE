@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from database import connect, insert_odds
 from odds_api_client import OddsAPI, APIError, utc_now
 from config import LEAGUE_ALIASES, REGIONS
-from main import resolve_leagues, ensure_columns, upsert_event, parse_odds
+from main import resolve_leagues, ensure_columns, upsert_event, parse_odds, fixture_id
 
 # Wide windows tolerate a delayed 15-minute GitHub Actions run.
 PHASE_WINDOWS = (
@@ -117,23 +117,29 @@ def run():
                     )
                     if not isinstance(detail, dict):
                         raise APIError("Réponse event odds invalide: objet attendu.")
+                    for key in ("id", "home_team", "away_team", "commence_time"):
+                        detail.setdefault(key, event.get(key))
                     rows = parse_odds(detail, captured_at)
-                    # Retain the exact capture phase on every stored bookmaker selection.
                     rows = [tuple(list(row[:7]) + [phase] + list(row[8:])) for row in rows]
                     markets = {row[3] for row in rows}
-                    if not {"1X2", "BTTS"}.issubset(markets):
+                    if not rows:
                         report["incomplete_markets"] += 1
                         report["warnings"].append(
-                            f"{league_name} {event.get('home_team')} - "
-                            f"{event.get('away_team')}: marchés disponibles "
-                            f"{sorted(markets)}; capture non validée, nouvel essai au prochain passage."
+                            f"{league_name} {event.get('home_team')} - {event.get('away_team')}: aucune cote exploitable; phase laissée en attente."
                         )
                         continue
                     inserted = insert_odds(conn, rows)
+                    # Persist any usable market and mark this phase independently.
+                    # Missing BTTS/1X2 coverage is exposed in the report, never fabricated.
                     mark_capture(conn, event_id, phase, captured_at, len(rows))
                     conn.commit()
                     report["captures_saved"] += 1
                     report["odds_rows_saved"] += inserted
+                    if not {"1X2", "BTTS"}.issubset(markets):
+                        report["incomplete_markets"] += 1
+                        report["warnings"].append(
+                            f"{league_name} {event.get('home_team')} - {event.get('away_team')}: capture {phase} partielle, marchés reçus={sorted(markets)}."
+                        )
                 except APIError as exc:
                     report["warnings"].append(
                         f"Capture {phase} {league_name} {event_id}: {exc}"
@@ -143,6 +149,43 @@ def run():
                 "sport_key": sport["key"], "events": len(events),
                 "fixtures_due": league_due
             }
+
+        # Verify final scores every 3 days, preserving the previous result-sync behavior.
+        score_state = conn.execute("SELECT state_value FROM sync_state WHERE state_key='scores_last_sync'").fetchone()
+        try:
+            last_sync = datetime.fromisoformat(score_state["state_value"]) if score_state else None
+            if last_sync and last_sync.tzinfo is None:
+                last_sync = last_sync.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            last_sync = None
+        scores_due = last_sync is None or (now - last_sync).total_seconds() >= 3 * 86400
+        report["scores_sync_state"] = "NOT_DUE"
+        if scores_due:
+            scores_complete = not bool(missing)
+            report["scores_sync_state"] = "ATTEMPTED"
+            for league_name, sport in leagues.items():
+                try:
+                    score_events = api.get(f"sports/{sport['key']}/scores", {"daysFrom": 3, "dateFormat": "iso"})
+                    for scored in score_events:
+                        if not scored.get("completed"):
+                            continue
+                        score_map = {x.get("name"): x.get("score") for x in (scored.get("scores") or [])}
+                        try:
+                            hg = int(score_map[scored["home_team"]]); ag = int(score_map[scored["away_team"]])
+                        except (KeyError, TypeError, ValueError):
+                            continue
+                        fid = fixture_id(scored["id"])
+                        r1 = "1" if hg > ag else ("X" if hg == ag else "2")
+                        rb = "YES" if hg > 0 and ag > 0 else "NO"
+                        conn.execute("UPDATE fixtures SET status_short='FT', status_long='Final', home_goals=?, away_goals=?, result_1x2=?, result_btts=?, result_verified_at=?, last_seen_at=? WHERE fixture_id=? AND provider_event_id=?", (hg, ag, r1, rb, utc_now(), utc_now(), fid, scored["id"]))
+                except APIError as exc:
+                    scores_complete = False
+                    report["warnings"].append(f"Synchronisation scores {league_name}: {exc}")
+            if scores_complete:
+                conn.execute("INSERT INTO sync_state(state_key,state_value,updated_at) VALUES('scores_last_sync',?,?) ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at", (now.isoformat(), utc_now()))
+            report["scores_sync_state"] = "COMPLETED" if scores_complete else "INCOMPLETE"
+            report["scores_sync_complete"] = scores_complete
+            conn.commit()
 
         report.update({
             "api_calls": api.requests_made,
