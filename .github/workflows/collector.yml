@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Synchronize latest archived database before collection
+        run: git pull --rebase origin main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -60,8 +62,7 @@ jobs:
           git add -A -- data reports
           if ! git diff --cached --quiet; then
             git commit -m "chore: update football odds history"
-            # Rebase onto latest main to avoid losing concurrent code/data commits.
-            git pull --rebase origin main
+            # Collector concurrency is serialized; commit the database based on the latest checkout.
             git push
           else
             echo "Aucun fichier de données modifié."
