@@ -2,7 +2,7 @@
 import json
 from database import connect
 
-PHASES = ("J_MINUS_1", "H_MINUS_5", "PREMATCH")
+PHASES = ("J_MINUS_1", "H_MINUS_5", "H_MINUS_1")
 MARKETS = ("1X2", "BTTS")
 
 
@@ -61,7 +61,7 @@ def audit_database():
         complete_phase_rows = conn.execute("""
             SELECT fixture_id, phase, COUNT(DISTINCT market_key) AS markets
             FROM odds_snapshots
-            WHERE phase IN ('J_MINUS_1','H_MINUS_5','PREMATCH')
+            WHERE phase IN ('J_MINUS_1','H_MINUS_5','H_MINUS_1')
             GROUP BY fixture_id, phase
             HAVING SUM(CASE WHEN market_key='1X2' THEN 1 ELSE 0 END) > 0
                AND SUM(CASE WHEN market_key='BTTS' THEN 1 ELSE 0 END) > 0
