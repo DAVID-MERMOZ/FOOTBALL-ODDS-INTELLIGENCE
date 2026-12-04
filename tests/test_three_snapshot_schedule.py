@@ -1,0 +1,43 @@
+import unittest
+from datetime import datetime, timezone, timedelta
+from snapshot_scheduler import classify_phase, capture_state_key
+
+UTC = timezone.utc
+
+class ThreeSnapshotScheduleTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 4, 12, 0, tzinfo=UTC)
+
+    def test_j_minus_1_window(self):
+        self.assertEqual(classify_phase(self.now + timedelta(hours=24), self.now), "J_MINUS_1")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=18), self.now), "J_MINUS_1")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=30), self.now), "J_MINUS_1")
+
+    def test_h_minus_5_window(self):
+        self.assertEqual(classify_phase(self.now + timedelta(hours=5), self.now), "H_MINUS_5")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=4, minutes=30), self.now), "H_MINUS_5")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=5, minutes=30), self.now), "H_MINUS_5")
+
+    def test_pre_match_window(self):
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=15), self.now), "PREMATCH")
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=1), self.now), "PREMATCH")
+        self.assertEqual(classify_phase(self.now, self.now), "PREMATCH")
+
+    def test_outside_windows_is_not_captured(self):
+        for minutes in (31 * 60, 17 * 60, 6 * 60, 3 * 60, 16, -1):
+            self.assertIsNone(classify_phase(self.now + timedelta(minutes=minutes), self.now))
+
+    def test_later_phase_is_independent_from_missed_earlier_phase(self):
+        # Phase keys are independent: missing J-1 cannot suppress H-5 or PREMATCH.
+        self.assertNotEqual(capture_state_key("event-1", "J_MINUS_1"),
+                            capture_state_key("event-1", "H_MINUS_5"))
+        self.assertNotEqual(capture_state_key("event-1", "H_MINUS_5"),
+                            capture_state_key("event-1", "PREMATCH"))
+
+    def test_naive_datetimes_are_treated_as_utc(self):
+        kickoff = datetime(2026, 12, 4, 17, 0)
+        now = datetime(2026, 12, 4, 12, 0)
+        self.assertEqual(classify_phase(kickoff, now), "H_MINUS_5")
+
+if __name__ == "__main__":
+    unittest.main()
