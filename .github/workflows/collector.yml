@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/collector.yml"
       - "snapshot_scheduler.py"
+      - "audit_database.py"
       - "main.py"
       - "database.py"
       - "odds_api_client.py"
