@@ -18,11 +18,11 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertEqual(classify_phase(self.now + timedelta(hours=4, minutes=30), self.now), "H_MINUS_5")
         self.assertEqual(classify_phase(self.now + timedelta(hours=5, minutes=30), self.now), "H_MINUS_5")
 
-    def test_pre_match_one_hour_window(self):
+    def test_h_minus_1_one_hour_window(self):
         # The pre-match snapshot is captured between 60 and 45 minutes before kickoff.
-        self.assertEqual(classify_phase(self.now + timedelta(minutes=60), self.now), "PREMATCH")
-        self.assertEqual(classify_phase(self.now + timedelta(minutes=55), self.now), "PREMATCH")
-        self.assertEqual(classify_phase(self.now + timedelta(minutes=45), self.now), "PREMATCH")
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=60), self.now), "H_MINUS_1")
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=55), self.now), "H_MINUS_1")
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=45), self.now), "H_MINUS_1")
         self.assertIsNone(classify_phase(self.now + timedelta(minutes=44), self.now))
         self.assertIsNone(classify_phase(self.now + timedelta(minutes=15), self.now))
 
@@ -31,11 +31,11 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
             self.assertIsNone(classify_phase(self.now + timedelta(minutes=minutes), self.now))
 
     def test_later_phase_is_independent_from_missed_earlier_phase(self):
-        # Phase keys are independent: missing J-1 cannot suppress H-5 or PREMATCH.
+        # Phase keys are independent: missing J-1 cannot suppress H-5 or H_MINUS_1.
         self.assertNotEqual(capture_state_key("event-1", "J_MINUS_1"),
                             capture_state_key("event-1", "H_MINUS_5"))
         self.assertNotEqual(capture_state_key("event-1", "H_MINUS_5"),
-                            capture_state_key("event-1", "PREMATCH"))
+                            capture_state_key("event-1", "H_MINUS_1"))
 
     def test_partial_market_state_is_retried(self):
         self.assertFalse(capture_state_complete('{"markets":["1X2"]}'))
