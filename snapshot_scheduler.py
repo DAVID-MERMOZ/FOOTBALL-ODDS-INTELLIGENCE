@@ -72,7 +72,9 @@ def run():
     api = OddsAPI()
     report = {
         "provider": "The Odds API",
-        "capture_windows": ["J_MINUS_1", "H_MINUS_5", "PREMATCH"],
+        "capture_windows": ["J_MINUS_1", "H_MINUS_5", "H_MINUS_1"],
+        "phase_window_fixtures": {"J_MINUS_1": 0, "H_MINUS_5": 0, "H_MINUS_1": 0},
+        "phase_pending_fixtures": {"J_MINUS_1": 0, "H_MINUS_5": 0, "H_MINUS_1": 0},
         "leagues": {}, "fixtures_seen": 0, "fixtures_due": 0,
         "captures_saved": 0, "odds_rows_saved": 0,
         "already_captured": 0, "incomplete_markets": 0,
@@ -115,6 +117,7 @@ def run():
                 phase = classify_phase(kickoff, now)
                 if phase is None:
                     continue
+                report["phase_window_fixtures"][phase] += 1
                 event_id = event.get("id")
                 if not event_id:
                     continue
@@ -122,6 +125,7 @@ def run():
                     report["already_captured"] += 1
                     continue
 
+                report["phase_pending_fixtures"][phase] += 1
                 fid = upsert_event(conn, event, sport)
                 league_due += 1
                 report["fixtures_due"] += 1
