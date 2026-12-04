@@ -21,7 +21,7 @@ Le workflow planifié s'exécute toutes les **15 minutes** (cron `*/15 * * * *`,
 |---|---:|
 | J-1 | 18 h à 30 h |
 | H-5 | 4 h 30 à 5 h 30 |
-| H-1 | 45 à 60 min |
+| H-1 | 40 à 70 min (tolérance aux retards du cron) |
 
 Chaque phase possède son propre état d'archivage. Une capture n'est complète que si des lignes des marchés **1X2 et BTTS** sont présentes. Si un marché manque, la phase reste en attente et peut être retentée tant que sa fenêtre est ouverte. Une phase manquée ou incomplète ne bloque pas les phases ultérieures. Les données historiques existantes ne sont pas supprimées.
 
