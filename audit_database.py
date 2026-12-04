@@ -40,8 +40,8 @@ def audit_database():
             }
             for row in conn.execute("""
                 SELECT o.phase,
-                  SUM(CASE WHEN o.captured_at < f.kickoff_utc THEN 1 ELSE 0 END) AS before_kickoff,
-                  SUM(CASE WHEN o.captured_at >= f.kickoff_utc THEN 1 ELSE 0 END) AS at_or_after_kickoff
+                  SUM(CASE WHEN datetime(o.captured_at) < datetime(f.kickoff_utc) THEN 1 ELSE 0 END) AS before_kickoff,
+                  SUM(CASE WHEN datetime(o.captured_at) >= datetime(f.kickoff_utc) THEN 1 ELSE 0 END) AS at_or_after_kickoff
                 FROM odds_snapshots o JOIN fixtures f USING(fixture_id)
                 GROUP BY o.phase
             """)
