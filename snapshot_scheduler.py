@@ -65,6 +65,26 @@ def mark_capture(conn, event_id, phase, captured_at, row_count, markets):
         }), utc_now())
     )
 
+def parse_final_score(scored):
+    """Return verified integer goals only for a completed, well-formed provider event."""
+    if not isinstance(scored, dict) or not scored.get("completed"):
+        return None
+    home, away = scored.get("home_team"), scored.get("away_team")
+    if not home or not away or not isinstance(scored.get("scores"), list):
+        return None
+    score_map = {
+        item.get("name"): item.get("score")
+        for item in scored["scores"] if isinstance(item, dict)
+    }
+    try:
+        hg, ag = int(score_map[home]), int(score_map[away])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if hg < 0 or ag < 0:
+        return None
+    return hg, ag
+
+
 def run():
     now = datetime.now(timezone.utc)
     conn = connect()
@@ -185,6 +205,7 @@ def run():
         # unresolved league must not cause successful leagues to be queried every 15 minutes.
         score_attempted = 0
         score_failed = []
+        score_missing_results = []
         for league_name, sport in leagues.items():
             score_key = f"scores_last_sync:{sport['key']}"
             score_state = conn.execute(
@@ -207,18 +228,15 @@ def run():
                 )
                 if not isinstance(score_events, list):
                     raise APIError("Réponse scores invalide: liste attendue.")
+                league_missing_results = 0
                 for scored in score_events:
-                    if not scored.get("completed"):
+                    if not isinstance(scored, dict) or not scored.get("completed"):
                         continue
-                    score_map = {
-                        x.get("name"): x.get("score")
-                        for x in (scored.get("scores") or [])
-                    }
-                    try:
-                        hg = int(score_map[scored["home_team"]])
-                        ag = int(score_map[scored["away_team"]])
-                    except (KeyError, TypeError, ValueError):
+                    parsed_score = parse_final_score(scored)
+                    if parsed_score is None:
+                        league_missing_results += 1
                         continue
+                    hg, ag = parsed_score
                     fid = fixture_id(scored["id"])
                     r1 = "1" if hg > ag else ("X" if hg == ag else "2")
                     rb = "YES" if hg > 0 and ag > 0 else "NO"
@@ -229,12 +247,21 @@ def run():
                            WHERE fixture_id=? AND provider_event_id=?""",
                         (hg, ag, r1, rb, utc_now(), utc_now(), fid, scored["id"])
                     )
-                conn.execute(
-                    """INSERT INTO sync_state(state_key,state_value,updated_at)
-                       VALUES(?,?,?) ON CONFLICT(state_key) DO UPDATE SET
-                       state_value=excluded.state_value, updated_at=excluded.updated_at""",
-                    (score_key, now.isoformat(), utc_now())
-                )
+                if league_missing_results:
+                    score_missing_results.append({
+                        "league": league_name,
+                        "completed_events_without_valid_score": league_missing_results
+                    })
+                    report["warnings"].append(
+                        f"Synchronisation scores {league_name}: {league_missing_results} résultat(s) terminé(s) sans score exploitable; checkpoint non avancé."
+                    )
+                else:
+                    conn.execute(
+                        """INSERT INTO sync_state(state_key,state_value,updated_at)
+                           VALUES(?,?,?) ON CONFLICT(state_key) DO UPDATE SET
+                           state_value=excluded.state_value, updated_at=excluded.updated_at""",
+                        (score_key, now.isoformat(), utc_now())
+                    )
             except APIError as exc:
                 score_failed.append(league_name)
                 report["warnings"].append(f"Synchronisation scores {league_name}: {exc}")
@@ -247,8 +274,9 @@ def run():
             report["scores_sync_state"] = "COMPLETED"
         report["scores_sync_attempted_leagues"] = score_attempted
         report["scores_sync_failed_leagues"] = score_failed
+        report["scores_sync_missing_results"] = score_missing_results
         report["scores_sync_missing_leagues"] = missing
-        report["scores_sync_complete"] = not score_failed and not missing
+        report["scores_sync_complete"] = not score_failed and not score_missing_results and not missing
         conn.commit()
 
         report.update({
