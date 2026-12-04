@@ -101,7 +101,7 @@ def run():
                     report["already_captured"] += 1
                     continue
 
-                fixture_id = upsert_event(conn, event, sport)
+                fid = upsert_event(conn, event, sport)
                 league_due += 1
                 report["fixtures_due"] += 1
                 captured_at = utc_now()
