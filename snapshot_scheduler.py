@@ -180,42 +180,75 @@ def run():
                 "fixtures_due": league_due
             }
 
-        # Verify final scores every 3 days, preserving the previous result-sync behavior.
-        score_state = conn.execute("SELECT state_value FROM sync_state WHERE state_key='scores_last_sync'").fetchone()
-        try:
-            last_sync = datetime.fromisoformat(score_state["state_value"]) if score_state else None
-            if last_sync and last_sync.tzinfo is None:
-                last_sync = last_sync.replace(tzinfo=timezone.utc)
-        except (TypeError, ValueError):
-            last_sync = None
-        scores_due = last_sync is None or (now - last_sync).total_seconds() >= 3 * 86400
-        report["scores_sync_state"] = "NOT_DUE"
-        if scores_due:
-            scores_complete = not bool(missing)
-            report["scores_sync_state"] = "ATTEMPTED"
-            for league_name, sport in leagues.items():
-                try:
-                    score_events = api.get(f"sports/{sport['key']}/scores", {"daysFrom": 3, "dateFormat": "iso"})
-                    for scored in score_events:
-                        if not scored.get("completed"):
-                            continue
-                        score_map = {x.get("name"): x.get("score") for x in (scored.get("scores") or [])}
-                        try:
-                            hg = int(score_map[scored["home_team"]]); ag = int(score_map[scored["away_team"]])
-                        except (KeyError, TypeError, ValueError):
-                            continue
-                        fid = fixture_id(scored["id"])
-                        r1 = "1" if hg > ag else ("X" if hg == ag else "2")
-                        rb = "YES" if hg > 0 and ag > 0 else "NO"
-                        conn.execute("UPDATE fixtures SET status_short='FT', status_long='Final', home_goals=?, away_goals=?, result_1x2=?, result_btts=?, result_verified_at=?, last_seen_at=? WHERE fixture_id=? AND provider_event_id=?", (hg, ag, r1, rb, utc_now(), utc_now(), fid, scored["id"]))
-                except APIError as exc:
-                    scores_complete = False
-                    report["warnings"].append(f"Synchronisation scores {league_name}: {exc}")
-            if scores_complete:
-                conn.execute("INSERT INTO sync_state(state_key,state_value,updated_at) VALUES('scores_last_sync',?,?) ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at", (now.isoformat(), utc_now()))
-            report["scores_sync_state"] = "COMPLETED" if scores_complete else "INCOMPLETE"
-            report["scores_sync_complete"] = scores_complete
-            conn.commit()
+        # Track score synchronization independently per league. A failure or
+        # unresolved league must not cause successful leagues to be queried every 15 minutes.
+        score_attempted = 0
+        score_failed = []
+        for league_name, sport in leagues.items():
+            score_key = f"scores_last_sync:{sport['key']}"
+            score_state = conn.execute(
+                "SELECT state_value FROM sync_state WHERE state_key=?", (score_key,)
+            ).fetchone()
+            try:
+                last_sync = datetime.fromisoformat(score_state["state_value"]) if score_state else None
+                if last_sync and last_sync.tzinfo is None:
+                    last_sync = last_sync.replace(tzinfo=timezone.utc)
+            except (TypeError, ValueError):
+                last_sync = None
+            if last_sync and (now - last_sync).total_seconds() < 3 * 86400:
+                continue
+
+            score_attempted += 1
+            try:
+                score_events = api.get(
+                    f"sports/{sport['key']}/scores",
+                    {"daysFrom": 3, "dateFormat": "iso"}
+                )
+                if not isinstance(score_events, list):
+                    raise APIError("Réponse scores invalide: liste attendue.")
+                for scored in score_events:
+                    if not scored.get("completed"):
+                        continue
+                    score_map = {
+                        x.get("name"): x.get("score")
+                        for x in (scored.get("scores") or [])
+                    }
+                    try:
+                        hg = int(score_map[scored["home_team"]])
+                        ag = int(score_map[scored["away_team"]])
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    fid = fixture_id(scored["id"])
+                    r1 = "1" if hg > ag else ("X" if hg == ag else "2")
+                    rb = "YES" if hg > 0 and ag > 0 else "NO"
+                    conn.execute(
+                        """UPDATE fixtures SET status_short='FT', status_long='Final',
+                           home_goals=?, away_goals=?, result_1x2=?, result_btts=?,
+                           result_verified_at=?, last_seen_at=?
+                           WHERE fixture_id=? AND provider_event_id=?""",
+                        (hg, ag, r1, rb, utc_now(), utc_now(), fid, scored["id"])
+                    )
+                conn.execute(
+                    """INSERT INTO sync_state(state_key,state_value,updated_at)
+                       VALUES(?,?,?) ON CONFLICT(state_key) DO UPDATE SET
+                       state_value=excluded.state_value, updated_at=excluded.updated_at""",
+                    (score_key, now.isoformat(), utc_now())
+                )
+            except APIError as exc:
+                score_failed.append(league_name)
+                report["warnings"].append(f"Synchronisation scores {league_name}: {exc}")
+
+        if score_attempted == 0:
+            report["scores_sync_state"] = "NOT_DUE"
+        elif score_failed or missing:
+            report["scores_sync_state"] = "INCOMPLETE"
+        else:
+            report["scores_sync_state"] = "COMPLETED"
+        report["scores_sync_attempted_leagues"] = score_attempted
+        report["scores_sync_failed_leagues"] = score_failed
+        report["scores_sync_missing_leagues"] = missing
+        report["scores_sync_complete"] = not score_failed and not missing
+        conn.commit()
 
         report.update({
             "api_calls": api.requests_made,
