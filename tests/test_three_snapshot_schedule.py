@@ -18,13 +18,16 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertEqual(classify_phase(self.now + timedelta(hours=4, minutes=30), self.now), "H_MINUS_5")
         self.assertEqual(classify_phase(self.now + timedelta(hours=5, minutes=30), self.now), "H_MINUS_5")
 
-    def test_pre_match_window(self):
-        self.assertEqual(classify_phase(self.now + timedelta(minutes=15), self.now), "PREMATCH")
-        self.assertEqual(classify_phase(self.now + timedelta(minutes=1), self.now), "PREMATCH")
-        self.assertEqual(classify_phase(self.now, self.now), "PREMATCH")
+    def test_pre_match_one_hour_window(self):
+        # The pre-match snapshot is captured between 60 and 45 minutes before kickoff.
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=60), self.now), "PREMATCH")
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=55), self.now), "PREMATCH")
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=45), self.now), "PREMATCH")
+        self.assertIsNone(classify_phase(self.now + timedelta(minutes=44), self.now))
+        self.assertIsNone(classify_phase(self.now + timedelta(minutes=15), self.now))
 
     def test_outside_windows_is_not_captured(self):
-        for minutes in (31 * 60, 17 * 60, 6 * 60, 3 * 60, 16, -1):
+        for minutes in (31 * 60, 17 * 60, 6 * 60, 3 * 60, 44, 16, -1):
             self.assertIsNone(classify_phase(self.now + timedelta(minutes=minutes), self.now))
 
     def test_later_phase_is_independent_from_missed_earlier_phase(self):
