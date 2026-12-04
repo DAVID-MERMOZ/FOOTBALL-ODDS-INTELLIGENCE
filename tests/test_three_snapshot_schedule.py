@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from snapshot_scheduler import classify_phase, capture_state_key
+from snapshot_scheduler import classify_phase, capture_state_key, capture_state_complete
 
 UTC = timezone.utc
 
@@ -36,6 +36,15 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
                             capture_state_key("event-1", "H_MINUS_5"))
         self.assertNotEqual(capture_state_key("event-1", "H_MINUS_5"),
                             capture_state_key("event-1", "PREMATCH"))
+
+    def test_partial_market_state_is_retried(self):
+        self.assertFalse(capture_state_complete('{"markets":["1X2"]}'))
+        self.assertFalse(capture_state_complete('{"markets":[]}'))
+        self.assertTrue(capture_state_complete('{"markets":["1X2","BTTS"]}'))
+
+    def test_legacy_state_without_market_coverage_is_not_assumed_complete(self):
+        # Older scheduler versions marked any non-empty response as complete.
+        self.assertFalse(capture_state_complete('{"captured_at":"2026-12-04T12:00:00Z","rows":3}'))
 
     def test_naive_datetimes_are_treated_as_utc(self):
         kickoff = datetime(2026, 12, 4, 17, 0)
