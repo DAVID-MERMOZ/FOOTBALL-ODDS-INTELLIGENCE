@@ -29,9 +29,9 @@ Le calendrier des matchs est contrôlé à chaque passage. Les captures de cotes
 
 ## Résultats et consommation du quota
 
-- Les scores finaux sont synchronisés au maximum tous les **3 jours**, via l'endpoint scores avec `daysFrom=3`.
+- Les scores finaux sont synchronisés au maximum tous les **3 jours par ligue**, via l'endpoint scores avec `daysFrom=3`.
 - La synchronisation ne marque un résultat comme vérifié que lorsque le fournisseur retourne une rencontre terminée et les deux scores.
-- Si une ligue échoue ou si le quota est insuffisant, le point de synchronisation n'avance pas : le prochain passage réessaie.
+- Chaque ligue possède son propre horodatage : une erreur ou une ligue non résolue ne provoque pas de nouveaux appels répétés pour les ligues déjà synchronisées.
 - Les endpoints sports/events sont gratuits ; les coûts des cotes et des scores dépendent des paramètres et du forfait. Les en-têtes du fournisseur font autorité.
 - Le forfait gratuit annoncé comporte 500 crédits/mois, mais le quota réel affiché par The Odds API fait foi.
 - Le forfait gratuit ne donne pas accès à l'historique antérieur : l'archive commence à l'activation, sans faux backfill.
