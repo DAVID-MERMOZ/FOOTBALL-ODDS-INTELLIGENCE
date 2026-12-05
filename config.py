@@ -1,7 +1,8 @@
 import os
 
 DB_PATH = os.getenv("DB_PATH", "data/football_odds.db")
-REGIONS = os.getenv("ODDS_REGIONS", "eu")
+REGIONS = os.getenv("ODDS_REGIONS", "eu")  # Legacy collector only.
+BOOKMAKERS = os.getenv("ODDS_BOOKMAKERS", "betclic_fr").strip()
 
 # Canonical The Odds API sport keys prevent substring collisions
 # (e.g. Austria Bundesliga vs Germany Bundesliga).
