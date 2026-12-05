@@ -2,11 +2,22 @@
 
 Plateforme de collecte des cotes prématch **1X2** et **BTTS**, avec trois captures indépendantes par rencontre, archivage SQLite, vérification des résultats et rapports descriptifs.
 
+## Fournisseur actif : The Odds API v4 — Betclic uniquement
+
+Le scheduler actif demande explicitement Betclic France avec la clé bookmaker betclic_fr (paramètre bookmakers). Un filtre local strict empêche aussi l'insertion des cotes d'un autre bookmaker.
+
+- Filtre par défaut : ODDS_BOOKMAKERS=betclic_fr.
+- La documentation officielle de The Odds API répertorie betclic_fr dans les régions EU et FR.
+- Les données archivées avant ce changement sont conservées : elles peuvent contenir plusieurs bookmakers et ne sont ni supprimées ni réétiquetées.
+- À partir de la mise en production, les nouvelles captures J-1/H-5/H-1 du scheduler ne doivent contenir que Betclic.
+- Chaque exécution consigne les clés bookmaker demandées et réellement reçues.
+- L'absence de Betclic sur un match ou un marché est signalée comme absence de couverture, jamais remplacée par un autre bookmaker.
+
 ## Fournisseur actif : The Odds API v4
 
 Le secret GitHub requis est exactement `THE_ODDS_API_KEY`. Le collecteur résout dynamiquement les clés des six compétitions ciblées : Premier League, La Liga, Bundesliga, Serie A, Ligue 1 et Süper Lig. Une ligue non trouvée est signalée comme non résolue, sans inventer de clé.
 
-- Région : `eu`.
+- Bookmaker : betclic_fr uniquement dans le scheduler actif. Le collecteur historique main.py est distinct et n’est pas le workflow planifié actif.
 - 1X2 : marché soccer `h2h` (domicile, nul, extérieur).
 - BTTS : marché `btts`.
 - Les cotes sont demandées par événement, avec les deux marchés dans la même requête lorsque la phase est due.
