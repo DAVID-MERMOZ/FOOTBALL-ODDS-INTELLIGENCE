@@ -73,3 +73,14 @@ Le workflow GitHub Actions `Football Odds Intelligence - Three Independent Snaps
 **COLLECTEUR OPÉRATIONNEL — VALIDATION STATISTIQUE EN ATTENTE.**
 
 La collecte automatisée réelle, l'archivage, le contrôle d'intégrité et la publication GitHub fonctionnent. Le projet n'est pas encore un modèle prédictif calibré : l'historique de résultats vérifiés et la durée de collecte sont insuffisants. La suite doit prioriser la qualité et l'accumulation de données, puis le backtesting chronologique.
+
+
+## Changement de périmètre bookmaker — 2026-12-05
+
+- Décision : isoler Betclic pour toutes les nouvelles captures du scheduler J-1/H-5/H-1.
+- Clé The Odds API configurée par défaut : betclic_fr (Betclic France), répertoriée par le fournisseur dans EU/FR.
+- Paramètre d'appel : bookmakers=betclic_fr ; un filtre local empêche l'insertion d'un bookmaker non autorisé même si une réponse contient des extras.
+- Les prochaines exécutions afficheront bookmaker_filter et bookmakers_seen. Seule une réponse réelle comportant la clé betclic_fr prouvera la couverture effective.
+- Les observations historiques sont conservées : elles peuvent contenir plusieurs bookmakers. Les nouvelles lignes sont filtrées à Betclic; les analyses dédiées doivent isoler Betclic des anciennes observations multi-bookmakers.
+- Tests hors ligne ajoutés pour le filtre strict et le refus d'une configuration vide. Aucune requête API manuelle n'est lancée afin de préserver les crédits.
+- État : CODE CONFIGURÉ — COUVERTURE RÉELLE BETCLIC EN ATTENTE DU PROCHAIN RUN PLANIFIÉ.
