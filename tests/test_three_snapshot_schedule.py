@@ -1,12 +1,31 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from snapshot_scheduler import classify_phase, capture_state_key, capture_state_complete, parse_final_score
+from snapshot_scheduler import (
+    classify_phase, capture_state_key, capture_state_complete, parse_final_score,
+    parse_bookmaker_filter, filter_event_bookmakers
+)
 
 UTC = timezone.utc
 
 class ThreeSnapshotScheduleTests(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2026, 12, 4, 12, 0, tzinfo=UTC)
+
+    def test_default_bookmaker_filter_is_betclic_fr(self):
+        self.assertEqual(parse_bookmaker_filter("betclic_fr"), ["betclic_fr"])
+
+    def test_bookmaker_filter_rejects_empty_configuration(self):
+        with self.assertRaises(ValueError):
+            parse_bookmaker_filter(" , ")
+
+    def test_event_filter_excludes_other_bookmakers(self):
+        event = {"bookmakers": [
+            {"key": "betclic_fr", "title": "Betclic"},
+            {"key": "pinnacle", "title": "Pinnacle"},
+        ]}
+        filtered = filter_event_bookmakers(event, ["betclic_fr"])
+        self.assertEqual([b["key"] for b in filtered["bookmakers"]], ["betclic_fr"])
+        self.assertEqual(len(event["bookmakers"]), 2)
 
     def test_j_minus_1_window(self):
         self.assertEqual(classify_phase(self.now + timedelta(hours=24), self.now), "J_MINUS_1")
