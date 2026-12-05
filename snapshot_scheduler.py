@@ -3,8 +3,27 @@ import json
 from datetime import datetime, timezone
 from database import connect, insert_odds
 from odds_api_client import OddsAPI, APIError, utc_now
-from config import LEAGUE_ALIASES, REGIONS
+from config import LEAGUE_ALIASES, BOOKMAKERS
 from main import resolve_leagues, ensure_columns, upsert_event, parse_odds, fixture_id
+
+def parse_bookmaker_filter(value=BOOKMAKERS):
+    """Return validated The Odds API bookmaker keys from a comma-separated setting."""
+    keys = sorted({item.strip().lower() for item in str(value or "").split(",") if item.strip()})
+    if not keys:
+        raise ValueError("ODDS_BOOKMAKERS est vide : collecte refusée pour éviter un retour multi-bookmakers.")
+    return keys
+
+
+def filter_event_bookmakers(event, allowed_keys):
+    """Strictly retain only requested bookmaker keys, even if the API returns extras."""
+    allowed = set(allowed_keys)
+    filtered = dict(event)
+    filtered["bookmakers"] = [
+        bookmaker for bookmaker in (event.get("bookmakers") or [])
+        if str(bookmaker.get("key") or "").strip().lower() in allowed
+    ]
+    return filtered
+
 
 # Wide windows tolerate a delayed 15-minute GitHub Actions run.
 PHASE_WINDOWS = (
@@ -90,7 +109,10 @@ def run():
     conn = connect()
     ensure_columns(conn)
     api = OddsAPI()
+    allowed_bookmakers = parse_bookmaker_filter()
     report = {
+        "bookmaker_filter": allowed_bookmakers,
+        "bookmakers_seen": {},
         "provider": "The Odds API",
         "capture_windows": ["J_MINUS_1", "H_MINUS_5", "H_MINUS_1"],
         "phase_window_fixtures": {"J_MINUS_1": 0, "H_MINUS_5": 0, "H_MINUS_1": 0},
@@ -153,7 +175,7 @@ def run():
                     detail = api.get(
                         f"sports/{sport['key']}/events/{event_id}/odds",
                         {
-                            "regions": REGIONS,
+                            "bookmakers": ",".join(allowed_bookmakers),
                             "markets": "h2h,btts",
                             "oddsFormat": "decimal",
                             "dateFormat": "iso"
@@ -165,13 +187,18 @@ def run():
                     captured_at = utc_now()
                     for key in ("id", "home_team", "away_team", "commence_time"):
                         detail.setdefault(key, event.get(key))
-                    rows = parse_odds(detail, captured_at)
+                    # Enforce the requested bookmaker locally as well as through the API parameter.
+                    filtered_detail = filter_event_bookmakers(detail, allowed_bookmakers)
+                    for bookmaker in filtered_detail.get("bookmakers", []):
+                        key = str(bookmaker.get("key") or "unknown")
+                        report["bookmakers_seen"][key] = bookmaker.get("title") or key
+                    rows = parse_odds(filtered_detail, captured_at)
                     rows = [tuple(list(row[:7]) + [phase] + list(row[8:])) for row in rows]
                     markets = {row[3] for row in rows}
                     if not rows:
                         report["incomplete_markets"] += 1
                         report["warnings"].append(
-                            f"{league_name} {event.get('home_team')} - {event.get('away_team')}: aucune cote exploitable; phase laissée en attente."
+                            f"{league_name} {event.get('home_team')} - {event.get('away_team')}: aucune cote Betclic exploitable; phase laissée en attente."
                         )
                         continue
                     inserted = insert_odds(conn, rows)
