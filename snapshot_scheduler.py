@@ -117,8 +117,8 @@ def mark_market_fallback(conn, event_id, phase, attempted_at, requested_markets,
 # Wide windows tolerate a delayed 15-minute GitHub Actions run.
 PHASE_WINDOWS = (
     ("J_MINUS_1", 18 * 60, 30 * 60),
-    ("H_MINUS_5", 4 * 60 + 30, 5 * 60 + 30),
-    ("H_MINUS_1", 40, 70),
+    ("H_MINUS_5", 4 * 60 + 20, 5 * 60 + 40),
+    ("H_MINUS_1", 35, 75),
 )
 
 def classify_phase(kickoff, now):
@@ -170,11 +170,12 @@ def mark_capture(conn, event_id, phase, captured_at, rows):
     coverage = {}
     for row in rows:
         # Canonical row shape includes bookmaker_key and provider at positions 10–11.
-        if len(row) < 12 or not row[10] or row[11] != "the_odds_api":
+        if len(row) < 12 or not row[10] or row[11] not in ("the_odds_api", "betclic_public_api"):
             continue
         market, selection = row[3], row[4]
         if market in ("1X2", "BTTS"):
-            coverage.setdefault(row[10], {}).setdefault(market, set()).add(selection)
+            scope = f"{row[10]}|{row[11]}"
+            coverage.setdefault(scope, {}).setdefault(market, set()).add(selection)
     outcomes = {
         key: {market: sorted(values) for market, values in markets.items()}
         for key, markets in coverage.items()
