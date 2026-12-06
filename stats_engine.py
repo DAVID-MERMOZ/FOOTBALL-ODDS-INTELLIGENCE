@@ -13,7 +13,7 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
         first = conn.execute("""
             SELECT MIN(captured_at) AS first_seen
             FROM odds_snapshots
-            WHERE bookmaker_key='betclic_fr' AND source_provider='the_odds_api'
+            WHERE bookmaker_key='betclic_fr' AND source_provider IN ('the_odds_api','betclic_public_api')
         """).fetchone()["first_seen"]
         if not first:
             return {"ready": False, "status": "INSUFFICIENT_SAMPLE",
@@ -32,9 +32,9 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
                 FROM odds_snapshots o
                 WHERE o.fixture_id=f.fixture_id
                   AND o.bookmaker_key='betclic_fr'
-                  AND o.source_provider='the_odds_api'
+                  AND o.source_provider IN ('the_odds_api','betclic_public_api')
                   AND o.phase IN ('J_MINUS_1','H_MINUS_5','H_MINUS_1')
-                GROUP BY o.fixture_id,o.bookmaker_key,o.phase,o.captured_at
+                GROUP BY o.fixture_id,o.bookmaker_key,o.source_provider,o.phase,o.captured_at
                 HAVING COUNT(DISTINCT CASE
                          WHEN o.market_key='1X2' AND o.selection IN ('1','X','2')
                          THEN o.selection END)=3
@@ -62,7 +62,7 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
           FROM odds_snapshots o
           JOIN fixtures f ON f.fixture_id=o.fixture_id
           WHERE o.bookmaker_key='betclic_fr'
-            AND o.source_provider='the_odds_api'
+            AND o.source_provider IN ('the_odds_api','betclic_public_api')
             AND o.phase IN ('J_MINUS_1','H_MINUS_5','H_MINUS_1')
             AND f.status_short IN ('FT','AET','PEN')
             AND f.result_verified_at IS NOT NULL
@@ -72,9 +72,9 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
             AND datetime(o.source_updated_at) <= datetime(o.captured_at, '+5 minutes')
         ),
         complete_captures AS (
-          SELECT fixture_id, bookmaker_key, phase, captured_at
+          SELECT fixture_id, bookmaker_key, source_provider, phase, captured_at
           FROM eligible
-          GROUP BY fixture_id, bookmaker_key, phase, captured_at
+          GROUP BY fixture_id, bookmaker_key, source_provider, phase, captured_at
           HAVING COUNT(DISTINCT CASE
                    WHEN market_key='1X2' AND selection IN ('1','X','2')
                    THEN selection END)=3
@@ -85,17 +85,18 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
         ranked AS (
           SELECT e.*,
                  ROW_NUMBER() OVER (
-                   PARTITION BY e.fixture_id,e.bookmaker_key,e.market_key,e.selection
+                   PARTITION BY e.fixture_id,e.bookmaker_key,e.source_provider,e.market_key,e.selection
                    ORDER BY e.captured_at DESC
                  ) AS rn
           FROM eligible e
           JOIN complete_captures v
             ON v.fixture_id=e.fixture_id
            AND v.bookmaker_key=e.bookmaker_key
+           AND v.source_provider=e.source_provider
            AND v.phase=e.phase
            AND v.captured_at=e.captured_at
         )
-        SELECT league_name,country,bookmaker_key,bookmaker_name,market_key,selection,
+        SELECT league_name,country,bookmaker_key,bookmaker_name,source_provider,source_timestamp_kind,market_key,selection,
                COUNT(*) AS sample_size,
                ROUND(AVG(odd),4) AS average_odds,
                SUM(CASE
@@ -104,7 +105,7 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
                  ELSE 0 END) AS wins
         FROM ranked
         WHERE rn=1
-        GROUP BY league_name,country,bookmaker_key,bookmaker_name,market_key,selection
+        GROUP BY league_name,country,bookmaker_key,bookmaker_name,source_provider,source_timestamp_kind,market_key,selection
         ORDER BY league_name,market_key,selection
         """).fetchall()
         output = []
