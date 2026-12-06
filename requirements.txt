@@ -1,3 +1,4 @@
 requests>=2.32,<3
 pandas>=2.2,<3
 streamlit>=1.40,<2
+git+https://github.com/TapsHTS/betclic-api.git@5989c0936e17c98fff392dc20f5d2e8e4048c04e
