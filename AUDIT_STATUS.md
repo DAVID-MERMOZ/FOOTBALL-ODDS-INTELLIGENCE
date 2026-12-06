@@ -279,3 +279,20 @@ Validation :
 ### État opérationnel
 
 La couverture est passée de zéro à **deux captures complètes H-5**, mais la collecte ne couvre toujours pas J-1 et H-1. Le modèle reste en `INSUFFICIENT_SAMPLE` : il n'a ni 20 jours d'historique Betclic ni 30 résultats vérifiés liés à des captures Betclic complètes. Ne pas produire de statistiques prédictives ou de calibrage à ce stade.
+
+## Fiabilité des statuts du collecteur direct — PR #3
+
+PR #3 fusionnée dans `main` (commit `d2a8071cc77c263b8390cddaeaa208922d3924b3`).
+
+Correction :
+- Si toutes les fixtures dues possèdent déjà les cinq issues complètes, le collecteur affiche désormais `ALREADY_COMPLETE` au lieu de `NO_COMPLETE_CAPTURE`.
+- Les tentatives temporairement différées sont distinguées sous `RETRY_DEFERRED`.
+- Les marchés partiels, erreurs et matchs introuvables restent `PARTIAL`.
+- Les tests couvrent ces états pour éviter les faux diagnostics.
+
+Validation PR #3 :
+- 60 tests hors ligne réussis.
+- Workflow de compilation et intégrité : SUCCESS.
+- Aucun appel de fournisseur ni crédit de cotes consommé par ces tests.
+
+Le collecteur post-fusion `47617263280` a été lancé automatiquement par GitHub Actions ; son résultat final doit être consulté avant de déclarer cette exécution terminée. Le dernier audit de données confirmé reste celui du run #132 : 2 captures complètes H-5, 0 J-1, 0 H-1.
