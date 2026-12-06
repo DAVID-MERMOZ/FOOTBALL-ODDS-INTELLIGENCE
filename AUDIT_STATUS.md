@@ -246,3 +246,36 @@ Le client `betclic-api` a été installé correctement depuis son commit épingl
 Le package officiel du probe (commit épinglé) s'est installé correctement. L'endpoint public a répondu aux recherches sans erreur réseau : 9 résultats de recherche ont été retournés. Toutefois, aucun résultat n'a été reconnu comme Erzurum BB – Kocaelispor, et le rapport ne contenait donc pas de détail de marché.
 
 Le diagnostic est élargi au run #118 : il conservera les noms des événements retournés, acceptera les variantes de noms d'équipes et, si le match cible n'est pas proposé, testera un autre événement présent dans l'une des six compétitions suivies. Aucun prix ne sera stocké avant que les marchés et sélections soient validés.
+
+## Couverture Betclic confirmée — run collecteur #132, 2026-12-06 06:13 UTC
+
+Le run `47616779712` a fourni une première progression mesurable de la collecte directe :
+- 82 événements consultés sur les six ligues ; aucune capture The Odds API n'était due dans les fenêtres au moment du passage.
+- Le collecteur direct Betclic a examiné 80 fixtures et trouvé 2 captures H-5 déjà complètes ; une capture supplémentaire a été complétée lors du run précédent.
+- Audit après collecte : `integrity_check=ok`, 118 fixtures, 61 372 lignes toutes sources.
+- 31 lignes sont identifiées Betclic : 21 issues de The Odds API et 10 de l'API publique Betclic.
+- Les 61 341 lignes historiques non classifiées restent préservées et ne sont pas attribuées à Betclic.
+- **2 rencontres-phase possèdent maintenant les cinq issues** (1/X/2 + YES/NO) dans la même capture H-5, source `betclic_public_api`.
+- J-1 : 0 ; H-5 : 2 ; H-1 : 0 ; trois phases complètes pour une même rencontre : 0.
+- Résultats finaux vérifiés avec capture Betclic complète : 0. Les 34 résultats déjà vérifiés proviennent de The Odds API mais ne correspondent pas encore à des captures Betclic complètes.
+- Backfill Open Matchday : `CHECK_COOLDOWN`, aucun résultat supplémentaire importé.
+- Quota The Odds API : 168 crédits restants ; 7 appels de collecte, dernier appel facturé 0 crédit.
+
+### Migration de provenance des horodatages — PR #2
+
+La PR #2 a été fusionnée dans `main` (commit `9d15508390126fc89182456972a4a869dbce8bf3`).
+Elle remplit `source_timestamp_kind` uniquement lorsque `source_provider` était déjà explicite :
+- `the_odds_api` → `provider_updated_at` ;
+- `betclic_public_api` → `observed_at` ;
+- lignes sans fournisseur explicite : laissées inchangées, sans attribution inventée.
+
+Validation :
+- test de migration dédié réussi ; il vérifie aussi que les lignes non classifiées restent non classifiées ;
+- 55 tests hors ligne réussis sur le workflow post-merge ;
+- workflow de validation de l'intégrité et compilation : SUCCESS ;
+- run collecteur post-migration `47617069178` : SUCCESS, aucun nouveau snapshot nécessaire car les deux captures H-5 étaient déjà complètes ;
+- l'audit post-migration confirme 10 lignes `observed_at` et 21 lignes `provider_updated_at`.
+
+### État opérationnel
+
+La couverture est passée de zéro à **deux captures complètes H-5**, mais la collecte ne couvre toujours pas J-1 et H-1. Le modèle reste en `INSUFFICIENT_SAMPLE` : il n'a ni 20 jours d'historique Betclic ni 30 résultats vérifiés liés à des captures Betclic complètes. Ne pas produire de statistiques prédictives ou de calibrage à ce stade.
