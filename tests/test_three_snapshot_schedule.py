@@ -1,5 +1,6 @@
 import unittest
 import sqlite3
+import json
 from datetime import datetime, timezone, timedelta
 from snapshot_scheduler import (
     classify_phase, capture_state_key, capture_state_complete, parse_final_score,
