@@ -1,5 +1,6 @@
 """Read-only integrity and Betclic-scope audit of archived odds."""
 import json
+from pathlib import Path
 from database import connect
 
 PHASES = ("J_MINUS_1", "H_MINUS_5", "H_MINUS_1")
@@ -62,6 +63,37 @@ def audit_database():
                   AND o.bookmaker_key='betclic_fr' AND o.source_provider='the_odds_api'
               )
         """).fetchone()[0]
+        verified_results_by_source = {
+            row["result_source_provider"] or "UNSPECIFIED": row["n"]
+            for row in conn.execute("""
+                SELECT result_source_provider, COUNT(*) n
+                FROM fixtures
+                WHERE status_short IN ('FT','AET','PEN')
+                  AND result_verified_at IS NOT NULL
+                  AND home_goals IS NOT NULL AND away_goals IS NOT NULL
+                GROUP BY result_source_provider
+            """)
+        }
+        complete_betclic_results = conn.execute("""
+            SELECT COUNT(DISTINCT f.fixture_id)
+            FROM fixtures f
+            WHERE f.status_short IN ('FT','AET','PEN')
+              AND f.result_verified_at IS NOT NULL
+              AND f.home_goals IS NOT NULL AND f.away_goals IS NOT NULL
+              AND EXISTS (
+                SELECT 1 FROM odds_snapshots o
+                WHERE o.fixture_id=f.fixture_id
+                  AND o.bookmaker_key='betclic_fr'
+                  AND o.source_provider='the_odds_api'
+                GROUP BY o.fixture_id,o.bookmaker_key,o.phase,o.captured_at
+                HAVING COUNT(DISTINCT CASE
+                         WHEN o.market_key='1X2' AND o.selection IN ('1','X','2')
+                         THEN o.selection END)=3
+                   AND COUNT(DISTINCT CASE
+                         WHEN o.market_key='BTTS' AND o.selection IN ('YES','NO')
+                         THEN o.selection END)=2
+              )
+        """).fetchone()[0]
         duplicate_groups = conn.execute("""
             SELECT COUNT(*) FROM (
               SELECT fixture_id,bookmaker_key,source_provider,market_key,selection,odd,captured_at,COUNT(*) n
@@ -82,9 +114,15 @@ def audit_database():
             "betclic_fixtures_with_all_three_complete_phases": len(triple),
             "betclic_triple_phase_fixture_ids": sorted(triple)[:20],
             "verified_final_results_with_betclic_history": final_results,
+            "verified_final_results_by_source": verified_results_by_source,
+            "verified_final_results_with_complete_betclic_capture": complete_betclic_results,
             "betclic_duplicate_groups": duplicate_groups,
             "completeness_definition": "Same Betclic snapshot timestamp must contain 1X2 selections 1/X/2 and BTTS selections YES/NO."
         }
+        Path("reports").mkdir(parents=True, exist_ok=True)
+        Path("reports/last_audit.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if integrity != "ok" or duplicate_groups:
             raise SystemExit("Database integrity or Betclic duplicate check failed.")
