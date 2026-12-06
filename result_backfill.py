@@ -212,7 +212,7 @@ def run(session=None, now=None):
         "errors": []
     }
     try:
-        last_check = _state(conn, "open_matchday_last_check_v4")
+        last_check = _state(conn, "open_matchday_last_check_v5")
         if last_check:
             try:
                 checked = datetime.fromisoformat(last_check.replace("Z", "+00:00"))
@@ -232,7 +232,7 @@ def run(session=None, now=None):
         except (requests.RequestException, ValueError) as exc:
             report["status"] = "SOURCE_UNAVAILABLE"
             report["errors"].append(str(exc))
-            _save_state(conn, "open_matchday_last_check_v4", now.isoformat(), now)
+            _save_state(conn, "open_matchday_last_check_v5", now.isoformat(), now)
             conn.commit()
             return _write_report(report)
 
@@ -244,8 +244,8 @@ def run(session=None, now=None):
         if build_time.tzinfo is None:
             build_time = build_time.replace(tzinfo=timezone.utc)
         report["build_timestamp"] = generated
-        _save_state(conn, "open_matchday_last_check_v4", now.isoformat(), now)
-        previous_build = _state(conn, "open_matchday_last_build_v4")
+        _save_state(conn, "open_matchday_last_check_v5", now.isoformat(), now)
+        previous_build = _state(conn, "open_matchday_last_build_v5")
         if previous_build == generated:
             report["status"] = "NO_NEW_BUILD"
             conn.commit()
@@ -280,20 +280,32 @@ def run(session=None, now=None):
                 )
                 csv_response.raise_for_status()
                 reader = csv.DictReader(io.StringIO(csv_response.content.decode("utf-8-sig")))
+                # Include legacy fixtures without provider_sport_key; strict team/date matching
+                # plus rejection of a conflicting non-null sport key prevents cross-league matches.
                 fixtures = conn.execute(
-                    """SELECT fixture_id,league_name,kickoff_utc,home_team,away_team,status_short,
-                              home_goals,away_goals,result_verified_at,result_source_provider
-                       FROM fixtures WHERE provider_sport_key=?""",
-                    (sport_key,)
+                    """SELECT fixture_id,league_name,provider_sport_key,kickoff_utc,
+                              home_team,away_team,status_short,home_goals,away_goals,
+                              result_verified_at,result_source_provider
+                       FROM fixtures"""
                 ).fetchall()
                 league_stats = {"sport_key": sport_key, "rows_seen": 0, "provisional": 0, "matched": 0,
                                 "conflicts": 0, "unmatched_or_ambiguous": 0,
                                 "recent_skipped": 0,
                                 "db_fixture_samples": [
-                                    {"home": x["home_team"], "away": x["away_team"],
+                                    {"league": x["league_name"], "sport_key": x["provider_sport_key"],
+                                     "home": x["home_team"], "away": x["away_team"],
                                      "kickoff_utc": x["kickoff_utc"], "status": x["status_short"]}
                                     for x in fixtures[:5]
                                 ],
+                                "final_fixture_count": sum(
+                                    1 for x in fixtures if x["status_short"] in ("FT","AET","PEN")
+                                ),
+                                "final_fixture_samples": [
+                                    {"league": x["league_name"], "sport_key": x["provider_sport_key"],
+                                     "home": x["home_team"], "away": x["away_team"],
+                                     "kickoff_utc": x["kickoff_utc"], "score": [x["home_goals"],x["away_goals"]]}
+                                    for x in fixtures if x["status_short"] in ("FT","AET","PEN")
+                                ][:8],
                                 "unmatched_samples": []}
                 for row in reader:
                     league_stats["rows_seen"] += 1
@@ -309,6 +321,10 @@ def run(session=None, now=None):
                                 "date": row.get("date"), "home": row.get("home"),
                                 "away": row.get("away"), "score": [row.get("ft_home"), row.get("ft_away")]
                             })
+                        continue
+                    if fixture["provider_sport_key"] and fixture["provider_sport_key"] != sport_key:
+                        league_stats["unmatched_or_ambiguous"] += 1
+                        report["unmatched_or_ambiguous"] += 1
                         continue
                     try:
                         match_kickoff = datetime.fromisoformat(
@@ -341,7 +357,7 @@ def run(session=None, now=None):
                 report["leagues_processed"][league] = {"status": "FETCH_OR_PARSE_ERROR"}
 
         if not report["errors"]:
-            _save_state(conn, "open_matchday_last_build_v4", generated, now)
+            _save_state(conn, "open_matchday_last_build_v5", generated, now)
         conn.commit()
         report["status"] = "UPDATED_WITH_WARNINGS" if report["errors"] else "UPDATED"
         return _write_report(report)
