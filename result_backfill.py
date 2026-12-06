@@ -212,6 +212,8 @@ def run(session=None, now=None):
         except (requests.RequestException, ValueError) as exc:
             report["status"] = "SOURCE_UNAVAILABLE"
             report["errors"].append(str(exc))
+            _save_state(conn, "open_matchday_last_check", now.isoformat(), now)
+            conn.commit()
             return _write_report(report)
 
         generated = summary.get("generated_utc")
@@ -240,6 +242,7 @@ def run(session=None, now=None):
             latest = meta.get("latest")
             if meta.get("errors"):
                 report["leagues_processed"][league] = {"status": "SOURCE_ERRORS"}
+                report["errors"].append({"league": league, "error": "build_summary reports source errors"})
                 continue
             try:
                 if not latest or (now.date() - datetime.strptime(latest, "%Y-%m-%d").date()).days > MAX_LEAGUE_LATEST_AGE_DAYS:
@@ -271,20 +274,22 @@ def run(session=None, now=None):
                     score = parse_result_row(row)
                     if score is None:
                         continue
+                    fixture = find_fixture_match(row, fixtures)
+                    if fixture is None:
+                        league_stats["unmatched_or_ambiguous"] += 1
+                        report["unmatched_or_ambiguous"] += 1
+                        continue
                     try:
-                        match_kickoff = datetime.strptime(row["date"], "%Y-%m-%d").replace(
-                            tzinfo=timezone.utc
+                        match_kickoff = datetime.fromisoformat(
+                            fixture["kickoff_utc"].replace("Z", "+00:00")
                         )
+                        if match_kickoff.tzinfo is None:
+                            match_kickoff = match_kickoff.replace(tzinfo=timezone.utc)
                     except (KeyError, TypeError, ValueError):
                         continue
                     if match_kickoff > cutoff:
                         league_stats["recent_skipped"] += 1
                         report["recent_matches_skipped"] += 1
-                        continue
-                    fixture = find_fixture_match(row, fixtures)
-                    if fixture is None:
-                        league_stats["unmatched_or_ambiguous"] += 1
-                        report["unmatched_or_ambiguous"] += 1
                         continue
                     outcome = apply_result_candidate(
                         conn, fixture, score, row.get("source"), generated
@@ -304,7 +309,8 @@ def run(session=None, now=None):
                 report["errors"].append({"league": league, "error": str(exc)})
                 report["leagues_processed"][league] = {"status": "FETCH_OR_PARSE_ERROR"}
 
-        _save_state(conn, "open_matchday_last_build", generated, now)
+        if not report["errors"]:
+            _save_state(conn, "open_matchday_last_build", generated, now)
         conn.commit()
         report["status"] = "UPDATED_WITH_WARNINGS" if report["errors"] else "UPDATED"
         return _write_report(report)
