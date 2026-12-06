@@ -13,8 +13,8 @@
     "the_odds_api": 21
   },
   "betclic_source_timestamp_kinds": {
-    "UNSPECIFIED": 21,
-    "observed_at": 10
+    "observed_at": 10,
+    "provider_updated_at": 21
   },
   "betclic_rows_by_phase": {
     "J_MINUS_1": 0,
