@@ -39,6 +39,8 @@ CREATE TABLE IF NOT EXISTS odds_snapshots (
     phase TEXT NOT NULL DEFAULT 'OTHER',
     source_updated_at TEXT,
     raw_market_name TEXT,
+    bookmaker_key TEXT,
+    source_provider TEXT,
     UNIQUE(fixture_id, bookmaker_name, market_key, selection, odd, captured_at)
 );
 CREATE INDEX IF NOT EXISTS idx_odds_fixture ON odds_snapshots(fixture_id);
@@ -82,6 +84,13 @@ def connect():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
     conn.executescript(SCHEMA)
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(odds_snapshots)")}
+    if "bookmaker_key" not in columns:
+        conn.execute("ALTER TABLE odds_snapshots ADD COLUMN bookmaker_key TEXT")
+    if "source_provider" not in columns:
+        conn.execute("ALTER TABLE odds_snapshots ADD COLUMN source_provider TEXT")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_odds_bookmaker_scope ON odds_snapshots(bookmaker_key, source_provider, phase, market_key)")
+    conn.commit()
     return conn
 
 def upsert_fixture(conn, f):
@@ -116,11 +125,21 @@ def upsert_fixture(conn, f):
     ))
 
 def insert_odds(conn, rows):
+    """Persist legacy rows without guessing their bookmaker identity."""
+    normalized = []
+    for row in rows:
+        if len(row) == 10:
+            normalized.append(tuple(row) + (None, None))
+        elif len(row) == 12:
+            normalized.append(tuple(row))
+        else:
+            raise ValueError("Invalid odds row width: " + str(len(row)))
     before = conn.total_changes
     conn.executemany("""
       INSERT OR IGNORE INTO odds_snapshots(
         fixture_id, bookmaker_id, bookmaker_name, market_key, selection,
-        odd, captured_at, phase, source_updated_at, raw_market_name
-      ) VALUES(?,?,?,?,?,?,?,?,?,?)
-    """, rows)
+        odd, captured_at, phase, source_updated_at, raw_market_name,
+        bookmaker_key, source_provider
+      ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+    """, normalized)
     return conn.total_changes - before
