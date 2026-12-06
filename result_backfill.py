@@ -26,12 +26,12 @@ MIN_MATCH_AGE_HOURS = 48
 MAX_LEAGUE_LATEST_AGE_DAYS = 2
 
 LEAGUES = {
-    "Premier League": "data/ENG_1_premier-league",
-    "La Liga": "data/ESP_1_la-liga",
-    "Bundesliga": "data/GER_1_bundesliga",
-    "Serie A": "data/ITA_1_serie-a",
-    "Ligue 1": "data/FRA_1_ligue-1",
-    "Süper Lig": "data/TUR_1_super-lig",
+    "Premier League": ("soccer_epl", "data/ENG_1_premier-league"),
+    "La Liga": ("soccer_spain_la_liga", "data/ESP_1_la-liga"),
+    "Bundesliga": ("soccer_germany_bundesliga", "data/GER_1_bundesliga"),
+    "Serie A": ("soccer_italy_serie_a", "data/ITA_1_serie-a"),
+    "Ligue 1": ("soccer_france_ligue_one", "data/FRA_1_ligue-1"),
+    "Süper Lig": ("soccer_turkey_super_league", "data/TUR_1_super-lig"),
 }
 
 ALIASES = {
@@ -44,6 +44,26 @@ ALIASES = {
     "psg": "paris saint germain",
     "atletico madrid": "atletico de madrid",
     "athletic bilbao": "athletic club",
+    "bayern munich": "bayern munchen",
+    "fc bayern munchen": "bayern munchen",
+    "inter milan": "internazionale",
+    "inter": "internazionale",
+    "ac milan": "milan",
+    "as roma": "roma",
+    "ssc napoli": "napoli",
+    "olympique de marseille": "marseille",
+    "rc strasbourg alsace": "strasbourg",
+    "losc lille": "lille",
+    "stade rennais": "rennes",
+    "as monaco": "monaco",
+    "ogc nice": "nice",
+    "rc lens": "lens",
+    "espanyol": "espanyol barcelona",
+    "rcd espanyol de barcelona": "espanyol barcelona",
+    "deportivo alaves": "alaves",
+    "alaves": "alaves",
+    "r racing club": "racing santander",
+    "racing de santander": "racing santander",
 }
 
 
@@ -237,7 +257,7 @@ def run(session=None, now=None):
 
         cutoff = now - timedelta(hours=MIN_MATCH_AGE_HOURS)
         league_meta = {item.get("league"): item for item in summary.get("leagues", [])}
-        for league, folder in LEAGUES.items():
+        for league, (sport_key, folder) in LEAGUES.items():
             meta = league_meta.get(league) or {}
             latest = meta.get("latest")
             if meta.get("errors"):
@@ -263,10 +283,10 @@ def run(session=None, now=None):
                 fixtures = conn.execute(
                     """SELECT fixture_id,league_name,kickoff_utc,home_team,away_team,
                               home_goals,away_goals,result_verified_at,result_source_provider
-                       FROM fixtures WHERE league_name=?""",
-                    (league,)
+                       FROM fixtures WHERE provider_sport_key=?""",
+                    (sport_key,)
                 ).fetchall()
-                league_stats = {"rows_seen": 0, "provisional": 0, "matched": 0,
+                league_stats = {"sport_key": sport_key, "rows_seen": 0, "provisional": 0, "matched": 0,
                                 "conflicts": 0, "unmatched_or_ambiguous": 0,
                                 "recent_skipped": 0}
                 for row in reader:
