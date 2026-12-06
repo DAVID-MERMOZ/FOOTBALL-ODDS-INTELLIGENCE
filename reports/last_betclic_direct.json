@@ -1,0 +1,50 @@
+{
+  "provider": "betclic_public_api",
+  "bookmaker_key": "betclic_fr",
+  "mode": "read_only_odds_collection",
+  "status": "COMPLETED",
+  "fixtures_checked": 80,
+  "fixtures_due": 1,
+  "matches_found": 1,
+  "captures_complete": 1,
+  "captures_partial": 0,
+  "rows_saved": 5,
+  "already_complete": 0,
+  "retry_skipped": 0,
+  "match_not_found": 0,
+  "errors": [],
+  "diagnostics": [
+    {
+      "match_id": 1288071345639424,
+      "match_name": "Genoa - Torino",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-06T11:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Genoa",
+        "Total de buts (t. rég) - Torino",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -427697964700748418,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T06:12:57+00:00",
+      "rows_inserted": 5
+    }
+  ]
+}

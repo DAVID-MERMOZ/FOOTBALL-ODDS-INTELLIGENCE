@@ -1,19 +1,41 @@
 {
   "integrity_check": "ok",
   "fixtures_total_all_sources": 118,
-  "odds_rows_total_all_sources": 61362,
-  "odds_rows_betclic_only": 21,
+  "odds_rows_total_all_sources": 61367,
+  "odds_rows_betclic_only": 26,
   "legacy_or_unclassified_rows_preserved": 61341,
+  "betclic_rows_by_phase_and_source": {
+    "H_MINUS_5|betclic_public_api": 5,
+    "H_MINUS_5|the_odds_api": 21
+  },
+  "betclic_rows_by_source": {
+    "betclic_public_api": 5,
+    "the_odds_api": 21
+  },
+  "betclic_source_timestamp_kinds": {
+    "UNSPECIFIED": 21,
+    "observed_at": 5
+  },
   "betclic_rows_by_phase": {
-    "H_MINUS_5": 21
+    "J_MINUS_1": 0,
+    "H_MINUS_5": 26,
+    "H_MINUS_1": 0
   },
   "betclic_complete_fixture_phase_pairs": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 0,
+    "H_MINUS_5": 1,
     "H_MINUS_1": 0
   },
   "betclic_fixtures_with_all_three_complete_phases": 0,
   "betclic_triple_phase_fixture_ids": [],
+  "betclic_triple_phase_by_source": {},
+  "betclic_complete_fixture_phase_pairs_by_source": {
+    "J_MINUS_1": {},
+    "H_MINUS_5": {
+      "betclic_public_api": 1
+    },
+    "H_MINUS_1": {}
+  },
   "verified_final_results_with_betclic_history": 0,
   "verified_final_results_by_source": {
     "the_odds_api": 34
@@ -23,5 +45,5 @@
   "result_crosscheck_status_counts": {},
   "legacy_verified_results_without_source_attribution": 0,
   "betclic_duplicate_groups": 0,
-  "completeness_definition": "Same Betclic snapshot timestamp must contain 1X2 selections 1/X/2 and BTTS selections YES/NO."
+  "completeness_definition": "Same fixture, bookmaker, source provider, phase and capture timestamp must contain 1X2 selections 1/X/2 and BTTS selections YES/NO."
 }
