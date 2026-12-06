@@ -64,6 +64,9 @@ ALIASES = {
     "alaves": "alaves",
     "r racing club": "racing santander",
     "racing de santander": "racing santander",
+    "erzurum bb": "erzurumspor",
+    "bb erzurumspor": "erzurumspor",
+    "erzurumspor fk": "erzurumspor",
 }
 
 
