@@ -2,7 +2,9 @@
   "bookmaker_filter": [
     "betclic_fr"
   ],
-  "bookmakers_seen": {},
+  "bookmakers_seen": {
+    "betclic_fr": "Betclic (FR)"
+  },
   "provider": "The Odds API",
   "capture_windows": [
     "J_MINUS_1",
@@ -11,12 +13,12 @@
   ],
   "phase_window_fixtures": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 1,
+    "H_MINUS_5": 3,
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 0,
+    "H_MINUS_5": 3,
     "H_MINUS_1": 0
   },
   "leagues": {
@@ -28,7 +30,7 @@
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 15,
-      "fixtures_due": 0
+      "fixtures_due": 1
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
@@ -48,18 +50,133 @@
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
       "events": 11,
-      "fixtures_due": 0
+      "fixtures_due": 2
     }
   },
   "fixtures_seen": 82,
-  "fixtures_due": 0,
-  "captures_saved": 0,
-  "odds_rows_saved": 0,
-  "already_captured": 1,
+  "fixtures_due": 3,
+  "captures_saved": 3,
+  "odds_rows_saved": 9,
+  "already_captured": 0,
   "capture_retry_skipped_cooldown": 0,
-  "incomplete_markets": 0,
-  "capture_diagnostics": [],
-  "market_fallbacks_attempted": 0,
+  "incomplete_markets": 3,
+  "capture_diagnostics": [
+    {
+      "fixture_id": -1149015072290908728,
+      "provider_event_id": "b3ecf4f05571a5c613459857c9b3f7b0",
+      "league": "La Liga",
+      "home_team": "CA Osasuna",
+      "away_team": "Elche CF",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T08:09:57+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -762407742348257437,
+      "provider_event_id": "7c0f33a075ab9653f2e16b8d5fb42c8a",
+      "league": "Süper Lig",
+      "home_team": "Besiktas JK",
+      "away_team": "Samsunspor",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T08:09:57+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -555702467793136659,
+      "provider_event_id": "53c7c293706d99a7332c13f186ace321",
+      "league": "Süper Lig",
+      "home_team": "Genclerbirligi SK",
+      "away_team": "Eyüpspor",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T08:09:57+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    }
+  ],
+  "market_fallbacks_attempted": 3,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -69,7 +186,11 @@
   "score_results_saved": 0,
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
-  "warnings": [],
+  "warnings": [
+    "La Liga CA Osasuna - Elche CF: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Süper Lig Besiktas JK - Samsunspor: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Süper Lig Genclerbirligi SK - Eyüpspor: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+  ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
   "scores_sync_failed_leagues": [],
@@ -77,9 +198,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 7,
-  "credits_remaining": 168,
-  "credits_used_month": 332,
+  "api_calls": 13,
+  "credits_remaining": 165,
+  "credits_used_month": 335,
   "last_call_cost": 0,
-  "status": "SUCCESS"
+  "status": "PARTIAL"
 }
