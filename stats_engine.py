@@ -28,11 +28,19 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
               AND f.home_goals IS NOT NULL AND f.away_goals IS NOT NULL
               AND f.result_1x2 IS NOT NULL AND f.result_btts IS NOT NULL
               AND EXISTS (
-                SELECT 1 FROM odds_snapshots o
+                SELECT 1
+                FROM odds_snapshots o
                 WHERE o.fixture_id=f.fixture_id
                   AND o.bookmaker_key='betclic_fr'
                   AND o.source_provider='the_odds_api'
                   AND o.phase IN ('J_MINUS_1','H_MINUS_5','H_MINUS_1')
+                GROUP BY o.fixture_id,o.bookmaker_key,o.captured_at
+                HAVING COUNT(DISTINCT CASE
+                         WHEN o.market_key='1X2' AND o.selection IN ('1','X','2')
+                         THEN o.selection END)=3
+                   AND COUNT(DISTINCT CASE
+                         WHEN o.market_key='BTTS' AND o.selection IN ('YES','NO')
+                         THEN o.selection END)=2
               )
         """).fetchone()[0]
         if age_days <= min_collection_days or verified < min_verified_results:
@@ -63,18 +71,16 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
             AND datetime(o.source_updated_at) >= datetime(o.captured_at, '-24 hours')
             AND datetime(o.source_updated_at) <= datetime(o.captured_at, '+5 minutes')
         ),
-        valid_snapshots AS (
-          SELECT fixture_id, bookmaker_key, market_key, captured_at
+        complete_captures AS (
+          SELECT fixture_id, bookmaker_key, captured_at
           FROM eligible
-          GROUP BY fixture_id, bookmaker_key, market_key, captured_at
-          HAVING
-            (market_key='1X2'
-              AND COUNT(DISTINCT selection)=3
-              AND SUM(CASE WHEN selection IN ('1','X','2') THEN 1 ELSE 0 END)=3)
-            OR
-            (market_key='BTTS'
-              AND COUNT(DISTINCT selection)=2
-              AND SUM(CASE WHEN selection IN ('YES','NO') THEN 1 ELSE 0 END)=2)
+          GROUP BY fixture_id, bookmaker_key, captured_at
+          HAVING COUNT(DISTINCT CASE
+                   WHEN market_key='1X2' AND selection IN ('1','X','2')
+                   THEN selection END)=3
+             AND COUNT(DISTINCT CASE
+                   WHEN market_key='BTTS' AND selection IN ('YES','NO')
+                   THEN selection END)=2
         ),
         ranked AS (
           SELECT e.*,
@@ -83,7 +89,7 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
                    ORDER BY e.captured_at DESC
                  ) AS rn
           FROM eligible e
-          JOIN valid_snapshots v
+          JOIN complete_captures v
             ON v.fixture_id=e.fixture_id
            AND v.bookmaker_key=e.bookmaker_key
            AND v.market_key=e.market_key
