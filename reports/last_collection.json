@@ -14,28 +14,28 @@
   "phase_window_fixtures": {
     "J_MINUS_1": 4,
     "H_MINUS_5": 3,
-    "H_MINUS_1": 1
+    "H_MINUS_1": 3
   },
   "phase_pending_fixtures": {
-    "J_MINUS_1": 1,
-    "H_MINUS_5": 3,
-    "H_MINUS_1": 1
+    "J_MINUS_1": 0,
+    "H_MINUS_5": 2,
+    "H_MINUS_1": 3
   },
   "leagues": {
     "Premier League": {
       "sport_key": "soccer_epl",
       "events": 17,
-      "fixtures_due": 0
+      "fixtures_due": 1
     },
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
-      "events": 15,
-      "fixtures_due": 3
+      "events": 14,
+      "fixtures_due": 1
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
       "events": 11,
-      "fixtures_due": 0
+      "fixtures_due": 1
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
@@ -49,26 +49,26 @@
     },
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
-      "events": 12,
+      "events": 10,
       "fixtures_due": 0
     }
   },
-  "fixtures_seen": 82,
+  "fixtures_seen": 79,
   "fixtures_due": 5,
   "captures_saved": 5,
   "odds_rows_saved": 15,
-  "already_captured": 2,
-  "capture_retry_skipped_cooldown": 1,
+  "already_captured": 3,
+  "capture_retry_skipped_cooldown": 2,
   "incomplete_markets": 5,
   "capture_diagnostics": [
     {
-      "fixture_id": -1151212394734232200,
-      "provider_event_id": "59e9722830fbf906910c1526eddf110c",
-      "league": "La Liga",
-      "home_team": "Athletic Bilbao",
-      "away_team": "Real Madrid",
+      "fixture_id": -528510402055238478,
+      "provider_event_id": "cd691e8b28d5b604d02299341205b52c",
+      "league": "Premier League",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Arsenal",
       "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T14:39:36+00:00",
+      "captured_at": "2026-12-06T15:27:42+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -106,7 +106,7 @@
       "home_team": "Atlético Madrid",
       "away_team": "Real Betis",
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T14:39:37+00:00",
+      "captured_at": "2026-12-06T15:27:42+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -138,13 +138,13 @@
       }
     },
     {
-      "fixture_id": -559032851989281072,
-      "provider_event_id": "dce7c3c907eb304c1884dc9f87ecda2f",
-      "league": "La Liga",
-      "home_team": "Sevilla",
-      "away_team": "Málaga",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T14:39:37+00:00",
+      "fixture_id": -753085309637163220,
+      "provider_event_id": "a1b1684ab8d51cc6692d6337106459ce",
+      "league": "Bundesliga",
+      "home_team": "Elversberg",
+      "away_team": "VfB Stuttgart",
+      "phase": "H_MINUS_1",
+      "captured_at": "2026-12-06T15:27:42+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -182,7 +182,7 @@
       "home_team": "AC Milan",
       "away_team": "Parma",
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T14:39:37+00:00",
+      "captured_at": "2026-12-06T15:27:42+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -214,13 +214,13 @@
       }
     },
     {
-      "fixture_id": -571506127940152643,
-      "provider_event_id": "2c07c0c3ca22cd045e140f4054b91323",
+      "fixture_id": -451258412738670580,
+      "provider_event_id": "3160c4ebce077755037d4ff63025fca5",
       "league": "Ligue 1",
-      "home_team": "Marseille",
-      "away_team": "Nice",
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T14:39:38+00:00",
+      "home_team": "Rennes",
+      "away_team": "Brest",
+      "phase": "H_MINUS_1",
+      "captured_at": "2026-12-06T15:27:42+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -263,11 +263,11 @@
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
   "warnings": [
-    "La Liga Athletic Bilbao - Real Madrid: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Premier League Tottenham Hotspur - Arsenal: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
     "La Liga Atlético Madrid - Real Betis: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "La Liga Sevilla - Málaga: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Bundesliga Elversberg - VfB Stuttgart: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
     "Serie A AC Milan - Parma: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Ligue 1 Marseille - Nice: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+    "Ligue 1 Rennes - Brest: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
   ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
@@ -277,8 +277,8 @@
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
   "api_calls": 17,
-  "credits_remaining": 141,
-  "credits_used_month": 359,
+  "credits_remaining": 136,
+  "credits_used_month": 364,
   "last_call_cost": 0,
   "status": "PARTIAL"
 }

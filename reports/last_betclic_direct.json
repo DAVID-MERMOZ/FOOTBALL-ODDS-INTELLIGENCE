@@ -3,35 +3,35 @@
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
   "status": "COMPLETED",
-  "fixtures_checked": 66,
-  "fixtures_due": 9,
-  "matches_found": 4,
-  "captures_complete": 2,
+  "fixtures_checked": 64,
+  "fixtures_due": 11,
+  "matches_found": 3,
+  "captures_complete": 1,
   "captures_partial": 2,
-  "rows_saved": 14,
-  "already_complete": 2,
+  "rows_saved": 9,
+  "already_complete": 3,
   "retry_skipped": 0,
-  "match_not_found": 3,
+  "match_not_found": 4,
   "errors": [],
   "diagnostics": [
     {
-      "match_id": 1288133740101632,
-      "match_name": "Athletic Bilbao - Real Madrid",
-      "competition": "Espagne LaLiga",
-      "match_date": "2026-12-06T15:15:00.0000000Z",
+      "match_id": 1287942580502536,
+      "match_name": "Rennes - Brest",
+      "competition": "Ligue 1 McDonald’s®",
+      "match_date": "2026-12-06T16:15:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
         "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Joueur décisif 2 fois ou + (buteur ou passeur décisif dans le tps rég.)",
+        "Résultat & les 2 équipes marquent",
         "Double chance (t. rég)",
         "Nombre total de buts (t. rég)",
         "Les 2 équipes marquent (t. rég)",
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Athletic Bilbao",
-        "Total de buts (t. rég) - Real Madrid",
+        "Total de buts (t. rég) - Rennes",
+        "Total de buts (t. rég) - Brest",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
@@ -42,10 +42,49 @@
         "Les 2 équipes marquent (t. rég)"
       ],
       "complete": true,
-      "fixture_id": -1151212394734232200,
+      "fixture_id": -451258412738670580,
       "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T14:39:44+00:00",
+      "captured_at": "2026-12-06T15:28:01+00:00",
       "rows_inserted": 5
+    },
+    {
+      "match_id": 1288182619471872,
+      "match_name": "Elversberg - Stuttgart",
+      "competition": "Allemagne Bundesliga",
+      "match_date": "2026-12-06T16:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Elversberg",
+        "Total de buts (t. rég) - Stuttgart",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -753085309637163220,
+      "phase": "H_MINUS_1",
+      "captured_at": "2026-12-06T15:28:01+00:00",
+      "rows_inserted": 2
+    },
+    {
+      "fixture_id": -528510402055238478,
+      "phase": "H_MINUS_1",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Arsenal",
+      "kickoff_utc": "2026-12-06T16:30:00Z",
+      "status": "MATCH_NOT_FOUND"
     },
     {
       "fixture_id": -838431147909486490,
@@ -54,39 +93,6 @@
       "away_team": "Parma",
       "kickoff_utc": "2026-12-06T19:45:00Z",
       "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "match_id": 1287942778683392,
-      "match_name": "Marseille - OGC Nice",
-      "competition": "Ligue 1 McDonald’s®",
-      "match_date": "2026-12-06T19:45:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Les deux joueurs sont décisifs (buteur ou passeur décisif)",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Marseille",
-        "Total de buts (t. rég) - OGC Nice",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -571506127940152643,
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T14:40:09+00:00",
-      "rows_inserted": 5
     },
     {
       "fixture_id": -1019290796468422847,
@@ -123,7 +129,7 @@
       "complete": false,
       "fixture_id": -234306767059452094,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T14:40:28+00:00",
+      "captured_at": "2026-12-06T15:28:44+00:00",
       "rows_inserted": 2
     },
     {
@@ -133,37 +139,6 @@
       "away_team": "SonderjyskE",
       "kickoff_utc": "2026-12-07T18:00:00Z",
       "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "match_id": 1288136117215232,
-      "match_name": "Séville - Malaga",
-      "competition": "Espagne LaLiga",
-      "match_date": "2026-12-07T20:00:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Séville",
-        "Total de buts (t. rég) - Malaga",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "markets_selected": [
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": false,
-      "fixture_id": -559032851989281072,
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T14:40:54+00:00",
-      "rows_inserted": 2
     }
   ]
 }
