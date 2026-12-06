@@ -62,6 +62,23 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertFalse(capture_state_complete('{"markets":[]}'))
         self.assertTrue(capture_state_complete('{"markets":["1X2","BTTS"]}'))
 
+    def test_market_names_without_all_outcomes_are_not_complete(self):
+        from snapshot_scheduler import capture_state_complete
+        partial = {"outcomes_by_bookmaker": {
+            "betclic_fr": {"1X2": ["1", "X"], "BTTS": ["YES", "NO"]}
+        }}
+        self.assertFalse(capture_state_complete(__import__("json").dumps(partial)))
+        partial["outcomes_by_bookmaker"]["betclic_fr"]["1X2"] = ["1", "X", "2"]
+        self.assertTrue(capture_state_complete(__import__("json").dumps(partial)))
+
+    def test_outcomes_from_different_bookmakers_cannot_be_combined(self):
+        from snapshot_scheduler import capture_state_complete
+        state = {"outcomes_by_bookmaker": {
+            "betclic_fr": {"1X2": ["1", "X", "2"]},
+            "pinnacle": {"BTTS": ["YES", "NO"]}
+        }}
+        self.assertFalse(capture_state_complete(__import__("json").dumps(state)))
+
     def test_legacy_state_without_market_coverage_is_not_assumed_complete(self):
         # Older scheduler versions marked any non-empty response as complete.
         self.assertFalse(capture_state_complete('{"captured_at":"2026-12-04T12:00:00Z","rows":3}'))
