@@ -94,6 +94,28 @@ def audit_database():
                          THEN o.selection END)=2
               )
         """).fetchone()[0]
+        provisional_results = conn.execute("""
+            SELECT COUNT(*) FROM fixtures
+            WHERE status_short IN ('FT','AET','PEN')
+              AND result_verified_at IS NULL
+              AND result_source_provider LIKE 'open_matchday:%'
+              AND home_goals IS NOT NULL AND away_goals IS NOT NULL
+        """).fetchone()[0]
+        crosscheck_status_counts = {
+            row["result_crosscheck_status"] or "UNSPECIFIED": row["n"]
+            for row in conn.execute("""
+                SELECT result_crosscheck_status, COUNT(*) n
+                FROM fixtures
+                WHERE result_crosscheck_provider IS NOT NULL
+                GROUP BY result_crosscheck_status
+            """)
+        }
+        legacy_unattributed_verified = conn.execute("""
+            SELECT COUNT(*) FROM fixtures
+            WHERE result_verified_at IS NOT NULL
+              AND result_source_provider IS NULL
+              AND home_goals IS NOT NULL AND away_goals IS NOT NULL
+        """).fetchone()[0]
         duplicate_groups = conn.execute("""
             SELECT COUNT(*) FROM (
               SELECT fixture_id,bookmaker_key,source_provider,market_key,selection,odd,captured_at,COUNT(*) n
@@ -116,6 +138,9 @@ def audit_database():
             "verified_final_results_with_betclic_history": final_results,
             "verified_final_results_by_source": verified_results_by_source,
             "verified_final_results_with_complete_betclic_capture": complete_betclic_results,
+            "provisional_open_matchday_results_not_used_for_model_metrics": provisional_results,
+            "result_crosscheck_status_counts": crosscheck_status_counts,
+            "legacy_verified_results_without_source_attribution": legacy_unattributed_verified,
             "betclic_duplicate_groups": duplicate_groups,
             "completeness_definition": "Same Betclic snapshot timestamp must contain 1X2 selections 1/X/2 and BTTS selections YES/NO."
         }

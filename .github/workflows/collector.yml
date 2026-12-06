@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/collector.yml"
       - "snapshot_scheduler.py"
+      - "result_backfill.py"
       - "audit_database.py"
       - "main.py"
       - "database.py"
@@ -49,6 +50,10 @@ jobs:
           DB_PATH: data/football_odds.db
           ODDS_REGIONS: eu
         run: python snapshot_scheduler.py
+      - name: Backfill and cross-check older completed results (provisional only)
+        env:
+          DB_PATH: data/football_odds.db
+        run: python result_backfill.py
       - name: Audit archived snapshots, markets, results and duplicates
         env:
           DB_PATH: data/football_odds.db
@@ -61,6 +66,7 @@ jobs:
           path: |
             reports/last_collection.json
             reports/last_audit.json
+            reports/last_result_backfill.json
           if-no-files-found: warn
           retention-days: 30
       - name: Export statistics only when the existing 20-day gate is satisfied

@@ -173,3 +173,18 @@ Un second garde-fou limite désormais les nouvelles captures partielles :
 - H-5 et H-1 : nouvelle tentative au plus tôt après 30 minutes.
 - Une capture complète arrête immédiatement les tentatives pour cette phase.
 Ce réglage protège le quota tout en conservant une nouvelle tentative dans les fenêtres courtes.
+
+
+## Résultats terminés : deuxième source d'archive, avec garde-fou anti-retard — 2026-12-06
+
+Une source publique complémentaire a été sélectionnée pour le **backfill historique seulement** : `oladeeayo/open-matchday`. Elle publie des CSV pour les six compétitions ciblées et indique la date de génération, la date du dernier résultat par ligue et la source de chaque ligne. Son actualisation est quotidienne, pas en direct.
+
+Règles d'intégration :
+- Les résultats de moins de 48 heures sont exclus de cette source ; ils restent du ressort de The Odds API Scores, qui couvre une fenêtre glissante de trois jours et met à jour les scores en direct.
+- Le build externe doit dater de moins de 36 heures et chaque ligue doit avoir un dernier résultat récent et aucune erreur signalée.
+- L'appariement exige les équipes et la date, avec seuils de similarité et rejet des cas ambigus.
+- Un résultat importé depuis open-matchday est marqué **provisoire**, avec son fournisseur, l'heure de génération et la source de ligne ; il n'obtient jamais `result_verified_at` et n'entre donc pas dans les métriques du modèle.
+- Si un score existe déjà, la source sert uniquement à le confirmer ou à signaler un conflit ; aucune valeur existante n'est écrasée.
+- Le flux est vérifié au maximum toutes les six heures et ne télécharge les CSV qu'à la publication d'un nouveau build.
+
+Cette source n'est pas utilisée pour les résultats du jour ni pour les évaluations pré-match : elle sert à récupérer des scores anciens sans les faire passer pour des résultats vérifiés.

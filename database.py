@@ -22,6 +22,11 @@ CREATE TABLE IF NOT EXISTS fixtures (
     result_verified_at TEXT,
     result_source_provider TEXT,
     result_source_updated_at TEXT,
+    result_crosscheck_provider TEXT,
+    result_crosscheck_updated_at TEXT,
+    result_crosscheck_status TEXT,
+    result_crosscheck_home_goals INTEGER,
+    result_crosscheck_away_goals INTEGER,
     last_seen_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_fixtures_league_kickoff
@@ -96,6 +101,15 @@ def connect():
         conn.execute("ALTER TABLE fixtures ADD COLUMN result_source_provider TEXT")
     if "result_source_updated_at" not in fixture_columns:
         conn.execute("ALTER TABLE fixtures ADD COLUMN result_source_updated_at TEXT")
+    for column, sql_type in (
+        ("result_crosscheck_provider", "TEXT"),
+        ("result_crosscheck_updated_at", "TEXT"),
+        ("result_crosscheck_status", "TEXT"),
+        ("result_crosscheck_home_goals", "INTEGER"),
+        ("result_crosscheck_away_goals", "INTEGER"),
+    ):
+        if column not in fixture_columns:
+            conn.execute(f"ALTER TABLE fixtures ADD COLUMN {column} {sql_type}")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_odds_bookmaker_scope ON odds_snapshots(bookmaker_key, source_provider, phase, market_key)")
     conn.commit()
     return conn
