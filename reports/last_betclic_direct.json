@@ -3,60 +3,22 @@
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
   "status": "COMPLETED",
-  "fixtures_checked": 78,
-  "fixtures_due": 8,
-  "matches_found": 3,
-  "captures_complete": 1,
+  "fixtures_checked": 71,
+  "fixtures_due": 6,
+  "matches_found": 4,
+  "captures_complete": 2,
   "captures_partial": 2,
-  "rows_saved": 9,
-  "already_complete": 3,
+  "rows_saved": 14,
+  "already_complete": 1,
   "retry_skipped": 0,
-  "match_not_found": 2,
+  "match_not_found": 1,
   "errors": [],
   "diagnostics": [
     {
-      "match_id": 1294236533161996,
-      "match_name": "Wolfsberger - Austria Lustenau",
-      "competition": "Autriche Bundesliga",
-      "match_date": "2026-12-06T13:30:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Double chance (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Total de buts (t. rég) - Wolfsberger",
-        "Total de buts (t. rég) - Austria Lustenau",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -1069238750013108562,
-      "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T12:34:55+00:00",
-      "rows_inserted": 5
-    },
-    {
-      "fixture_id": -740264734168037845,
-      "phase": "H_MINUS_1",
-      "home_team": "Ried",
-      "away_team": "WSG Tirol",
-      "kickoff_utc": "2026-12-06T13:30:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "match_id": 1288133742194688,
-      "match_name": "Getafe - Valence",
-      "competition": "Espagne LaLiga",
-      "match_date": "2026-12-06T17:30:00.0000000Z",
+      "match_id": 1288182723272704,
+      "match_name": "Schalke 04 - Borussia Dortmund",
+      "competition": "Allemagne Bundesliga",
+      "match_date": "2026-12-06T14:30:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
@@ -67,8 +29,39 @@
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Getafe",
-        "Total de buts (t. rég) - Valence",
+        "Total de buts (t. rég) - Schalke 04",
+        "Total de buts (t. rég) - Borussia Dortmund",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -1079849976514307307,
+      "phase": "H_MINUS_1",
+      "captured_at": "2026-12-06T13:47:25+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "match_id": 1294291199623168,
+      "match_name": "Brondby IF - Odense BK",
+      "competition": "Danemark Superliga",
+      "match_date": "2026-12-06T15:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Brondby IF",
+        "Total de buts (t. rég) - Odense BK",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
@@ -78,9 +71,9 @@
         "Les 2 équipes marquent (t. rég)"
       ],
       "complete": false,
-      "fixture_id": -131141817487898762,
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T12:35:20+00:00",
+      "fixture_id": -225842837101367701,
+      "phase": "H_MINUS_1",
+      "captured_at": "2026-12-06T13:47:31+00:00",
       "rows_inserted": 2
     },
     {
@@ -110,7 +103,7 @@
       "complete": false,
       "fixture_id": -234306767059452094,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T12:35:27+00:00",
+      "captured_at": "2026-12-06T13:47:37+00:00",
       "rows_inserted": 2
     },
     {
@@ -120,6 +113,37 @@
       "away_team": "SonderjyskE",
       "kickoff_utc": "2026-12-07T18:00:00Z",
       "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "match_id": 1288120476667904,
+      "match_name": "Fiorentina - Cagliari",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-07T19:45:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Fiorentina",
+        "Total de buts (t. rég) - Cagliari",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -370466792956075574,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-06T13:48:03+00:00",
+      "rows_inserted": 5
     }
   ]
 }
