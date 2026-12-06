@@ -1,5 +1,7 @@
 """Three independent The Odds API snapshots per fixture: J-1, H-5, and H-1."""
 import json
+import os
+from pathlib import Path
 from datetime import datetime, timezone
 from database import connect, insert_odds
 from odds_api_client import OddsAPI, APIError, utc_now
@@ -148,6 +150,10 @@ def run():
         "leagues": {}, "fixtures_seen": 0, "fixtures_due": 0,
         "captures_saved": 0, "odds_rows_saved": 0,
         "already_captured": 0, "incomplete_markets": 0,
+        "capture_diagnostics": [],
+        "score_events_received": 0, "score_completed_received": 0,
+        "score_results_saved": 0, "score_events_unmatched": 0,
+        "score_completed_without_valid_score": 0,
         "warnings": []
     }
     log_id = conn.execute(
@@ -222,6 +228,31 @@ def run():
                         report["bookmakers_seen"][key] = bookmaker.get("title") or key
                     rows = parse_odds(filtered_detail, captured_at)
                     rows = [tuple(list(row[:7]) + [phase] + list(row[8:])) for row in rows]
+                    market_coverage = {}
+                    for row in rows:
+                        market_coverage.setdefault(row[3], set()).add(row[4])
+                    diagnostic = {
+                        "fixture_id": fid, "provider_event_id": event_id,
+                        "league": league_name, "home_team": event.get("home_team"),
+                        "away_team": event.get("away_team"), "phase": phase,
+                        "captured_at": captured_at,
+                        "bookmakers_returned": [
+                            str(b.get("key") or "") for b in filtered_detail.get("bookmakers", [])
+                        ],
+                        "market_keys_returned": {
+                            str(b.get("key") or ""): [
+                                str(m.get("key") or "") for m in (b.get("markets") or [])
+                            ] for b in filtered_detail.get("bookmakers", [])
+                        },
+                        "parsed_outcomes": {
+                            market: sorted(selections) for market, selections in market_coverage.items()
+                        },
+                        "missing_outcomes": {
+                            "1X2": sorted({"1", "X", "2"} - market_coverage.get("1X2", set())),
+                            "BTTS": sorted({"YES", "NO"} - market_coverage.get("BTTS", set()))
+                        }
+                    }
+                    report["capture_diagnostics"].append(diagnostic)
                     if not rows:
                         report["incomplete_markets"] += 1
                         report["warnings"].append(
@@ -287,13 +318,16 @@ def run():
                 )
                 if not isinstance(score_events, list):
                     raise APIError("Réponse scores invalide: liste attendue.")
+                report["score_events_received"] += len(score_events)
                 league_missing_results = 0
                 for scored in score_events:
                     if not isinstance(scored, dict) or not scored.get("completed"):
                         continue
+                    report["score_completed_received"] += 1
                     parsed_score = parse_final_score(scored)
                     if parsed_score is None:
                         league_missing_results += 1
+                        report["score_completed_without_valid_score"] += 1
                         continue
                     hg, ag = parsed_score
                     fid = fixture_id(scored["id"])
@@ -302,10 +336,16 @@ def run():
                     conn.execute(
                         """UPDATE fixtures SET status_short='FT', status_long='Final',
                            home_goals=?, away_goals=?, result_1x2=?, result_btts=?,
-                           result_verified_at=?, last_seen_at=?
+                           result_verified_at=?, result_source_provider=?,
+                           result_source_updated_at=?, last_seen_at=?
                            WHERE fixture_id=? AND provider_event_id=?""",
-                        (hg, ag, r1, rb, utc_now(), utc_now(), fid, scored["id"])
+                        (hg, ag, r1, rb, utc_now(), "the_odds_api",
+                         scored.get("last_update") or utc_now(), utc_now(), fid, scored["id"])
                     )
+                    if conn.execute("SELECT changes()").fetchone()[0]:
+                        report["score_results_saved"] += 1
+                    else:
+                        report["score_events_unmatched"] += 1
                 if league_missing_results:
                     previous_failures = int(saved.get("failures", 0)) if isinstance(saved, dict) else 0
                     retry_hours = min(6 * (2 ** min(previous_failures, 3)), 48)
@@ -368,6 +408,10 @@ def run():
              json.dumps(report, ensure_ascii=False), log_id)
         )
         conn.commit()
+        Path("reports").mkdir(parents=True, exist_ok=True)
+        Path("reports/last_collection.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return report
     except Exception as exc:
