@@ -200,3 +200,30 @@ Le premier passage du backfill a téléchargé les six fichiers mais n'a appari�
 Le dernier audit montre 34 rencontres terminées avec un score et un horodatage de vérification, mais sans attribution historique de source (`UNSPECIFIED`). Les lignes sont conservées, mais leur provenance ancienne ne peut pas être reconstruite avec certitude.
 
 Pour les réattribuer proprement, une seule synchronisation forcée de l'endpoint Scores The Odds API est programmée sur le run collecteur #114. Elle contournera le checkpoint normal de trois jours une seule fois, puis rétablira un checkpoint de trois jours. Coût maximal attendu : 12 crédits pour six ligues ; aucun autre run ne sera forcé. Les résultats ne seront réattribués que si l'identifiant événement du fournisseur correspond à une fixture archivée. Le rapport indiquera le nombre réellement mis à jour et les événements non appariés.
+
+
+## Résultats de la synchronisation forcée — run collecteur #114, 2026-12-06 05:59 UTC
+
+La synchronisation ponctuelle a réussi :
+- `force_score_sync=true` uniquement pour le run #114.
+- 6 ligues interrogées ; état `COMPLETED`.
+- 116 événements reçus par les endpoints Scores.
+- 34 événements terminés avec score valide.
+- **34 résultats enregistrés/actualisés** dans les fixtures archivées.
+- **0 événement terminé sans score valide**.
+- **0 événement non apparié** à une fixture archivée.
+- Les 34 résultats sont maintenant attribués à `the_odds_api` avec `result_source_updated_at` et `result_verified_at`.
+- Le rapport d'audit confirme `verified_final_results_by_source = {"the_odds_api": 34}`.
+- Les tests hors ligne et la validation de données du même commit sont SUCCESS.
+- Coût observé : 12 crédits ; solde restant **169** (331 utilisés ce mois).
+
+Le checkpoint normal de trois jours a été rétabli après cette exécution. La variable de forçage ponctuel a été retirée du workflow : les exécutions suivantes ne forceront pas une nouvelle synchronisation.
+
+### État des cotes Betclic après cette récupération
+
+- 18 lignes Betclic identifiées au total, toutes en H-5.
+- Elles couvrent toujours uniquement 1X2 (1/X/2) pour la rencontre détectée.
+- BTTS (YES/NO) n'a pas été fourni par The Odds API, même après une requête ciblée.
+- Captures complètes des cinq issues : 0.
+- Rencontres avec les trois phases complètes : 0.
+- Le moteur statistique reste correctement en `INSUFFICIENT_SAMPLE`.

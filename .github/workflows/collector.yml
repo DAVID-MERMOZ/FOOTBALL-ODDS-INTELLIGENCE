@@ -49,7 +49,6 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           DB_PATH: data/football_odds.db
           ODDS_REGIONS: eu
-          FORCE_SCORE_SYNC: ${{ github.run_number == 114 && '1' || '0' }}
         run: python snapshot_scheduler.py
       - name: Backfill and cross-check older completed results (provisional only)
         env:
