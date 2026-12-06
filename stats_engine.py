@@ -61,6 +61,7 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
             AND datetime(o.captured_at) < datetime(f.kickoff_utc)
             AND o.source_updated_at IS NOT NULL
             AND datetime(o.source_updated_at) >= datetime(o.captured_at, '-24 hours')
+            AND datetime(o.source_updated_at) <= datetime(o.captured_at, '+5 minutes')
         ),
         valid_snapshots AS (
           SELECT fixture_id, bookmaker_key, market_key, captured_at
