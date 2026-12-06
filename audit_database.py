@@ -173,7 +173,7 @@ def audit_database():
             "result_crosscheck_status_counts": crosscheck_status_counts,
             "legacy_verified_results_without_source_attribution": legacy_unattributed_verified,
             "betclic_duplicate_groups": duplicate_groups,
-            "completeness_definition": "Same Betclic snapshot timestamp must contain 1X2 selections 1/X/2 and BTTS selections YES/NO."
+            "completeness_definition": "Same fixture, bookmaker, source provider, phase and capture timestamp must contain 1X2 selections 1/X/2 and BTTS selections YES/NO."
         }
         Path("reports").mkdir(parents=True, exist_ok=True)
         Path("reports/last_audit.json").write_text(
