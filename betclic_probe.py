@@ -8,7 +8,8 @@ import unicodedata
 from pathlib import Path
 from datetime import datetime, timezone
 
-from betclic_api import BetclicClient, MARKET_CODES
+from betclic_api import BetclicClient
+from betclic_api.client import MARKET_CODES
 
 TARGET_HOME = "Erzurum BB"
 TARGET_AWAY = "Kocaelispor"

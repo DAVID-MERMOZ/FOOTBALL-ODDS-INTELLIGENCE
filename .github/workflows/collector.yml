@@ -52,7 +52,7 @@ jobs:
           ODDS_REGIONS: eu
         run: python snapshot_scheduler.py
       - name: One-time probe of Betclic public market feed
-        if: github.run_number == 116
+        if: github.run_number == 117
         continue-on-error: true
         run: |
           pip install --no-deps git+https://github.com/TapsHTS/betclic-api.git@5989c0936e17c98fff392dc20f5d2e8e4048c04e

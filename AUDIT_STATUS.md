@@ -234,3 +234,8 @@ Le checkpoint normal de trois jours a été rétabli après cette exécution. La
 La réponse The Odds API ne fournit pas BTTS pour l'événement testé. Une sonde ponctuelle, en lecture seule, est donc ajoutée pour vérifier le backend public Betclic lui-même (`offering.begmedia.com`) via le client open source `TapsHTS/betclic-api`, épinglé sur le commit `5989c093`.
 
 La sonde ne place aucun pari. Elle recherche uniquement Erzurum BB – Kocaelispor, lit les marchés 1X2 et buts/BTTS, puis publie un rapport JSON. Si l'accès est bloqué, si le match est introuvable ou si BTTS n'est pas retourné, la collecte principale continue sans modifier les données. L'intégration permanente ne sera faite qu'après preuve d'accès et validation des sélections.
+
+
+### Correction du probe Betclic — run #116
+
+Le client `betclic-api` a été installé correctement depuis son commit épinglé, mais la sonde n'a pas démarré : `MARKET_CODES` n'est pas exporté à la racine du paquet. L'import est corrigé vers `betclic_api.client` et une nouvelle exécution ponctuelle est programmée sur le run #117. Aucun résultat de marché n'a encore été obtenu par cette source ; aucune intégration permanente n'est autorisée avant le test réussi.
