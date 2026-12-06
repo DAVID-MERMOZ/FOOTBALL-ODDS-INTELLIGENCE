@@ -323,7 +323,7 @@ def run():
                         """INSERT INTO sync_state(state_key,state_value,updated_at)
                            VALUES(?,?,?) ON CONFLICT(state_key) DO UPDATE SET
                            state_value=excluded.state_value, updated_at=excluded.updated_at""",
-                        (score_key, now.isoformat(), utc_now())
+                        (score_key, json.dumps({"last_success_at": now.isoformat(), "next_retry_at": (now + __import__("datetime").timedelta(days=3)).isoformat(), "failures": 0}), utc_now())
                     )
             except APIError as exc:
                 previous_failures = int(saved.get("failures", 0)) if isinstance(saved, dict) else 0
