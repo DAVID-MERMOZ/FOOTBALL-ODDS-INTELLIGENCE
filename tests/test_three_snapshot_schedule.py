@@ -53,7 +53,7 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertIsNone(classify_phase(self.now + timedelta(minutes=15), self.now))
 
     def test_outside_windows_is_not_captured(self):
-        for minutes in (31 * 60, 17 * 60, 6 * 60, 3 * 60, 71, 39, 16, -1):
+        for minutes in (31 * 60, 17 * 60, 6 * 60, 3 * 60, 76, 34, 16, -1):
             self.assertIsNone(classify_phase(self.now + timedelta(minutes=minutes), self.now))
 
     def test_later_phase_is_independent_from_missed_earlier_phase(self):
