@@ -130,3 +130,20 @@ Les 61 344 lignes ne représentent pas 61 344 cotes Betclic : seules 3 lignes on
 Le run est techniquement réussi (tests, collecte, audit, publication), mais le résultat métier de collecte est **PARTIAL** : une capture H-5 n'a ramené que trois issues. Le workflow GitHub affiche néanmoins SUCCESS car le script signale une collecte partielle dans son rapport sans faire échouer le job. Cette différence entre succès technique et complétude métier doit rester visible dans les rapports.
 
 Aucune nouvelle collecte manuelle n'a été déclenchée pour préserver le quota. Le cron de 15 minutes reste le mécanisme de collecte ; les prochains runs doivent augmenter la couverture réelle avant toute analyse statistique.
+
+## Correctif supplémentaire du moteur statistique — 2026-12-06 05:34 UTC
+
+Un audit du SQL de `stats_engine.py` a révélé un défaut subtil : les cinq issues pouvaient être considérées comme exploitables alors que 1X2 et BTTS provenaient de timestamps différents, voire de phases différentes. Le moteur pouvait donc mélanger des captures qui ne formaient pas une photographie unique du marché.
+
+Correction publiée sur `main` :
+- Le seuil des résultats vérifiés exige désormais une capture complète contenant les cinq issues au même timestamp et dans la même phase Betclic.
+- La sélection des observations statistiques ne conserve que les captures complètes réunissant 1/X/2 et YES/NO au même timestamp, pour le même bookmaker et la même phase.
+- Les anciennes lignes ne sont ni supprimées ni réattribuées.
+- Vérification SQL sur une base SQLite synthétique : une capture complète unique est acceptée (5 issues) ; la logique est scindée par phase et timestamp.
+
+Validation GitHub sur le HEAD `53d6276c2c5d034b0a59df62a773b7c38e62f8da` :
+- Workflow `Validate football odds data integrity` run `47613673761` : SUCCESS.
+- Workflow `Football Odds Intelligence - Tests` run `47613673760` : SUCCESS.
+- Les tests sont hors ligne et ne consomment pas de crédits The Odds API.
+
+Cette correction améliore la fiabilité du futur échantillon statistique ; elle ne change pas le constat de couverture réel du run #94 : 3 lignes Betclic, zéro capture complète. Le moteur reste en attente de données suffisantes.
