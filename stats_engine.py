@@ -78,7 +78,7 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
         ranked AS (
           SELECT e.*,
                  ROW_NUMBER() OVER (
-                   PARTITION BY e.fixture_id,e.bookmaker_key,e.market_key
+                   PARTITION BY e.fixture_id,e.bookmaker_key,e.market_key,e.selection
                    ORDER BY e.captured_at DESC
                  ) AS rn
           FROM eligible e
