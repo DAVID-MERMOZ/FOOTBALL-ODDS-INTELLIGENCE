@@ -2,67 +2,18 @@
   "provider": "betclic_public_api",
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
-  "status": "COMPLETED",
-  "fixtures_checked": 56,
-  "fixtures_due": 8,
-  "matches_found": 3,
-  "captures_complete": 1,
+  "status": "PARTIAL",
+  "fixtures_checked": 53,
+  "fixtures_due": 5,
+  "matches_found": 2,
+  "captures_complete": 0,
   "captures_partial": 2,
-  "rows_saved": 9,
+  "rows_saved": 4,
   "already_complete": 2,
   "retry_skipped": 0,
-  "match_not_found": 3,
+  "match_not_found": 1,
   "errors": [],
   "diagnostics": [
-    {
-      "fixture_id": -838431147909486490,
-      "phase": "H_MINUS_1",
-      "home_team": "AC Milan",
-      "away_team": "Parma",
-      "kickoff_utc": "2026-12-06T19:45:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "match_id": 1287942778683392,
-      "match_name": "Marseille - OGC Nice",
-      "competition": "Ligue 1 McDonald’s®",
-      "match_date": "2026-12-06T19:45:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Les deux joueurs sont décisifs (buteur ou passeur décisif)",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Marseille",
-        "Total de buts (t. rég) - OGC Nice",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -571506127940152643,
-      "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T19:03:53+00:00",
-      "rows_inserted": 5
-    },
-    {
-      "fixture_id": -1019290796468422847,
-      "phase": "H_MINUS_1",
-      "home_team": "Atlético Madrid",
-      "away_team": "Real Betis",
-      "kickoff_utc": "2026-12-06T20:00:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
     {
       "match_id": 1295032302735360,
       "match_name": "Kasimpasa - Goztepe",
@@ -90,7 +41,7 @@
       "complete": false,
       "fixture_id": -234306767059452094,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T19:04:13+00:00",
+      "captured_at": "2026-12-06T20:00:57+00:00",
       "rows_inserted": 2
     },
     {
@@ -129,7 +80,7 @@
       "complete": false,
       "fixture_id": -559032851989281072,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T19:04:32+00:00",
+      "captured_at": "2026-12-06T20:01:16+00:00",
       "rows_inserted": 2
     }
   ]
