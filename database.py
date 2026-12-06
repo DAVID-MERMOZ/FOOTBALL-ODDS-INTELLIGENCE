@@ -115,6 +115,17 @@ def connect():
     ):
         if column not in fixture_columns:
             conn.execute(f"ALTER TABLE fixtures ADD COLUMN {column} {sql_type}")
+    # Backfill timestamp semantics only where provider provenance is already explicit.
+    # This does not infer or alter bookmaker identity and preserves all historical rows.
+    conn.execute("""
+        UPDATE odds_snapshots
+        SET source_timestamp_kind = CASE source_provider
+            WHEN 'the_odds_api' THEN 'provider_updated_at'
+            WHEN 'betclic_public_api' THEN 'observed_at'
+        END
+        WHERE source_timestamp_kind IS NULL
+          AND source_provider IN ('the_odds_api', 'betclic_public_api')
+    """)
     conn.execute("CREATE INDEX IF NOT EXISTS idx_odds_bookmaker_scope ON odds_snapshots(bookmaker_key, source_provider, phase, market_key)")
     conn.commit()
     return conn
