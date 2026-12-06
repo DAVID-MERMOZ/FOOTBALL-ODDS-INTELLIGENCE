@@ -38,16 +38,18 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
 
     def test_h_minus_5_window(self):
         self.assertEqual(classify_phase(self.now + timedelta(hours=5), self.now), "H_MINUS_5")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=4, minutes=20), self.now), "H_MINUS_5")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=5, minutes=40), self.now), "H_MINUS_5")
         self.assertEqual(classify_phase(self.now + timedelta(hours=4, minutes=30), self.now), "H_MINUS_5")
         self.assertEqual(classify_phase(self.now + timedelta(hours=5, minutes=30), self.now), "H_MINUS_5")
 
     def test_h_minus_1_one_hour_window(self):
-        # H-1 capture accepts 40–70 minutes before kickoff to tolerate the 15-minute cron cadence.
-        self.assertEqual(classify_phase(self.now + timedelta(minutes=70), self.now), "H_MINUS_1")
+        # H-1 capture accepts 35–75 minutes to absorb cron jitter.
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=75), self.now), "H_MINUS_1")
         self.assertEqual(classify_phase(self.now + timedelta(minutes=60), self.now), "H_MINUS_1")
-        self.assertEqual(classify_phase(self.now + timedelta(minutes=40), self.now), "H_MINUS_1")
-        self.assertIsNone(classify_phase(self.now + timedelta(minutes=39), self.now))
-        self.assertIsNone(classify_phase(self.now + timedelta(minutes=71), self.now))
+        self.assertEqual(classify_phase(self.now + timedelta(minutes=35), self.now), "H_MINUS_1")
+        self.assertIsNone(classify_phase(self.now + timedelta(minutes=34), self.now))
+        self.assertIsNone(classify_phase(self.now + timedelta(minutes=76), self.now))
         self.assertIsNone(classify_phase(self.now + timedelta(minutes=15), self.now))
 
     def test_outside_windows_is_not_captured(self):
@@ -82,6 +84,13 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
             "pinnacle": {"BTTS": ["YES", "NO"]}
         }}
         self.assertFalse(capture_state_complete(__import__("json").dumps(state)))
+
+    def test_outcomes_from_different_source_providers_cannot_be_combined(self):
+        state = {"outcomes_by_bookmaker": {
+            "betclic_fr|the_odds_api": {"1X2": ["1", "X", "2"]},
+            "betclic_fr|betclic_public_api": {"BTTS": ["YES", "NO"]}
+        }}
+        self.assertFalse(capture_state_complete(json.dumps(state)))
 
     def test_legacy_state_without_market_coverage_is_not_assumed_complete(self):
         # Older scheduler versions marked any non-empty response as complete.
