@@ -84,7 +84,7 @@ def save_scores_sync_state(c, now, complete):
     return True
 
 def ensure_columns(c):
-    for t,col in [("fixtures","provider_event_id"),("fixtures","provider_sport_key"),("fixtures","source_provider"),("odds_snapshots","source_provider")]:
+    for t,col in [("fixtures","provider_event_id"),("fixtures","provider_sport_key"),("fixtures","source_provider"),("odds_snapshots","source_provider"),("odds_snapshots","bookmaker_key")]:
         if col not in {r[1] for r in c.execute(f"PRAGMA table_info({t})")}:
             c.execute(f"ALTER TABLE {t} ADD COLUMN {col} TEXT")
     c.commit()
@@ -99,6 +99,7 @@ def upsert_event(c,e,s):
 def parse_odds(e,captured):
     rows=[]; fid=fixture_id(e["id"])
     for b in e.get("bookmakers",[]):
+      bookmaker_key = str(b.get("key") or "").strip().lower() or None
       for m in b.get("markets",[]):
         key=m.get("key")
         if key not in ("h2h","btts"): continue
@@ -111,7 +112,7 @@ def parse_odds(e,captured):
           try: price=float(o["price"])
           except (KeyError,TypeError,ValueError): continue
           if sel and price>1:
-            rows.append((fid,None,b.get("title") or b.get("key","unknown"),mk,sel,price,captured,"PREMATCH",m.get("last_update"),key))
+            rows.append((fid,None,b.get("title") or b.get("key","unknown"),mk,sel,price,captured,"PREMATCH",m.get("last_update"),key,bookmaker_key,"the_odds_api"))
     return rows
 def main():
     now=datetime.now(timezone.utc); c=connect(); ensure_columns(c); api=OddsAPI()
