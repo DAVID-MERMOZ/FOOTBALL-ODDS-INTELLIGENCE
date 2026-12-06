@@ -265,6 +265,7 @@ def run():
             score_state = conn.execute(
                 "SELECT state_value FROM sync_state WHERE state_key=?", (score_key,)
             ).fetchone()
+            saved = {}
             try:
                 saved = json.loads(score_state["state_value"]) if score_state else {}
                 last_sync = datetime.fromisoformat(saved.get("next_retry_at") or saved.get("last_success_at") or score_state["state_value"]) if score_state else None
