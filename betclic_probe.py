@@ -13,6 +13,8 @@ from betclic_api.client import MARKET_CODES
 
 TARGET_HOME = "Erzurum BB"
 TARGET_AWAY = "Kocaelispor"
+TARGET_HOME_ALIASES = ("erzurum bb", "erzurumspor", "erzurumspor fk")
+TARGET_AWAY_ALIASES = ("kocaelispor", "kocaeli")
 
 
 def norm(value):
@@ -25,11 +27,11 @@ def is_target(match):
     names = [norm(t.name) for t in (match.teams or [])]
     if not names and match.name:
         names = [norm(x) for x in match.name.split(" - ", 1)]
-    home, away = norm(TARGET_HOME), norm(TARGET_AWAY)
-    return len(names) >= 2 and (
-        (home in names[0] or names[0] in home) and
-        (away in names[1] or names[1] in away)
-    )
+    home_aliases = [norm(x) for x in TARGET_HOME_ALIASES]
+    away_aliases = [norm(x) for x in TARGET_AWAY_ALIASES]
+    home_found = any(alias in name or name in alias for alias in home_aliases for name in names)
+    away_found = any(alias in name or name in alias for alias in away_aliases for name in names)
+    return home_found and away_found
 
 
 def market_payload(markets):
@@ -67,7 +69,8 @@ def run():
         except Exception as exc:
             report["errors"].append(f"search {query}: {exc}")
 
-    if not candidates:
+    target_matches = [m for m in candidates.values() if is_target(m)]
+    if not target_matches:
         try:
             for offset in (0, 40, 80):
                 page = client.get_matches("football", offset=offset)
@@ -78,14 +81,27 @@ def run():
                     break
         except Exception as exc:
             report["errors"].append(f"get_matches: {exc}")
+        target_matches = [m for m in candidates.values() if is_target(m)]
 
     report["search_results"] = len(candidates)
-    matches = [m for m in candidates.values() if is_target(m)]
-    if not matches:
-        report["status"] = "MATCH_NOT_FOUND"
-        return write_report(report)
+    report["candidate_matches"] = [{
+        "id": m.id, "name": m.name, "competition": m.competition,
+        "date": m.date, "teams": [t.name for t in (m.teams or [])]
+    } for m in list(candidates.values())[:20]]
+    report["target_match_found"] = bool(target_matches)
 
-    match = matches[0]
+    if target_matches:
+        match = target_matches[0]
+    else:
+        # If this event is not on Betclic's board, test one event from a target competition.
+        allowed = ("premier league", "la liga", "bundesliga", "serie a", "ligue 1", "süper lig", "super lig")
+        samples = [m for m in candidates.values()
+                   if m.competition and any(k in m.competition.lower() for k in allowed)]
+        if not samples:
+            report["status"] = "TARGET_NOT_FOUND_NO_SAMPLE"
+            return write_report(report)
+        match = samples[0]
+        report["sample_match_used"] = True
     report.update({
         "match_id": match.id,
         "match_name": match.name,
@@ -118,7 +134,10 @@ def run():
         if ("marquent" in name and "equipes" in name) or "bothteams" in name or "btts" in name:
             report["btts_markets"].append(payload)
 
-    report["status"] = "BTTS_FOUND" if report["btts_markets"] else "BTTS_NOT_RETURNED"
+    if report["target_match_found"]:
+        report["status"] = "BTTS_FOUND" if report["btts_markets"] else "BTTS_NOT_RETURNED"
+    else:
+        report["status"] = "SAMPLE_BTTS_FOUND" if report["btts_markets"] else "SAMPLE_BTTS_NOT_RETURNED"
     return write_report(report)
 
 

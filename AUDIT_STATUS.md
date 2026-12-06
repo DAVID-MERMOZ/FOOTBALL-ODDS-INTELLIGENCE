@@ -239,3 +239,10 @@ La sonde ne place aucun pari. Elle recherche uniquement Erzurum BB – Kocaelisp
 ### Correction du probe Betclic — run #116
 
 Le client `betclic-api` a été installé correctement depuis son commit épinglé, mais la sonde n'a pas démarré : `MARKET_CODES` n'est pas exporté à la racine du paquet. L'import est corrigé vers `betclic_api.client` et une nouvelle exécution ponctuelle est programmée sur le run #117. Aucun résultat de marché n'a encore été obtenu par cette source ; aucune intégration permanente n'est autorisée avant le test réussi.
+
+
+### Résultat du premier accès Betclic direct — run #117
+
+Le package officiel du probe (commit épinglé) s'est installé correctement. L'endpoint public a répondu aux recherches sans erreur réseau : 9 résultats de recherche ont été retournés. Toutefois, aucun résultat n'a été reconnu comme Erzurum BB – Kocaelispor, et le rapport ne contenait donc pas de détail de marché.
+
+Le diagnostic est élargi au run #118 : il conservera les noms des événements retournés, acceptera les variantes de noms d'équipes et, si le match cible n'est pas proposé, testera un autre événement présent dans l'une des six compétitions suivies. Aucun prix ne sera stocké avant que les marchés et sélections soient validés.
