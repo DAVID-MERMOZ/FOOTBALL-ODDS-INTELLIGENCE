@@ -89,7 +89,8 @@ def market_fallback_due(conn, event_id, phase, now, cooldown_minutes=30):
     if not row:
         return True
     try:
-        state = json.loads(row["state_value"])
+        state_value = row["state_value"] if hasattr(row, "keys") else row[0]
+        state = json.loads(state_value)
         previous = datetime.fromisoformat(state["last_attempt_at"].replace("Z", "+00:00"))
         if previous.tzinfo is None:
             previous = previous.replace(tzinfo=timezone.utc)
