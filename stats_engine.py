@@ -34,7 +34,7 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
                   AND o.bookmaker_key='betclic_fr'
                   AND o.source_provider='the_odds_api'
                   AND o.phase IN ('J_MINUS_1','H_MINUS_5','H_MINUS_1')
-                GROUP BY o.fixture_id,o.bookmaker_key,o.captured_at
+                GROUP BY o.fixture_id,o.bookmaker_key,o.phase,o.captured_at
                 HAVING COUNT(DISTINCT CASE
                          WHEN o.market_key='1X2' AND o.selection IN ('1','X','2')
                          THEN o.selection END)=3
@@ -72,9 +72,9 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
             AND datetime(o.source_updated_at) <= datetime(o.captured_at, '+5 minutes')
         ),
         complete_captures AS (
-          SELECT fixture_id, bookmaker_key, captured_at
+          SELECT fixture_id, bookmaker_key, phase, captured_at
           FROM eligible
-          GROUP BY fixture_id, bookmaker_key, captured_at
+          GROUP BY fixture_id, bookmaker_key, phase, captured_at
           HAVING COUNT(DISTINCT CASE
                    WHEN market_key='1X2' AND selection IN ('1','X','2')
                    THEN selection END)=3
@@ -92,6 +92,7 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
           JOIN complete_captures v
             ON v.fixture_id=e.fixture_id
            AND v.bookmaker_key=e.bookmaker_key
+           AND v.phase=e.phase
            AND v.captured_at=e.captured_at
         )
         SELECT league_name,country,bookmaker_key,bookmaker_name,market_key,selection,
