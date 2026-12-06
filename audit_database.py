@@ -14,43 +14,53 @@ def audit_database():
         all_quotes = conn.execute("SELECT COUNT(*) FROM odds_snapshots").fetchone()[0]
         betclic = conn.execute("""
             SELECT COUNT(*) FROM odds_snapshots
-            WHERE bookmaker_key='betclic_fr' AND source_provider='the_odds_api'
+            WHERE bookmaker_key='betclic_fr' AND source_provider IN ('the_odds_api','betclic_public_api')
         """).fetchone()[0]
         legacy_unclassified = conn.execute("""
             SELECT COUNT(*) FROM odds_snapshots
             WHERE bookmaker_key IS NULL OR source_provider IS NULL
         """).fetchone()[0]
         phase_counts = {
-            row["phase"]: row["n"] for row in conn.execute("""
-                SELECT phase,COUNT(*) n FROM odds_snapshots
-                WHERE bookmaker_key='betclic_fr' AND source_provider='the_odds_api'
-                GROUP BY phase
-            """)
+            row['phase'] + '|' + row['source_provider']: row['n']
+            for row in conn.execute('''
+                SELECT phase,source_provider,COUNT(*) n FROM odds_snapshots
+                WHERE bookmaker_key='betclic_fr'
+                  AND source_provider IN ('the_odds_api','betclic_public_api')
+                GROUP BY phase,source_provider
+            ''')
         }
         complete_pairs = {}
-        complete_fixtures = {}
+        complete_pairs_by_source = {}
+        complete_fixtures_by_source = {}
         for phase in PHASES:
-            rows = conn.execute("""
-                SELECT fixture_id,market_key,selection,captured_at
+            rows = conn.execute('''
+                SELECT fixture_id,source_provider,market_key,selection,captured_at
                 FROM odds_snapshots
                 WHERE phase=? AND bookmaker_key='betclic_fr'
-                  AND source_provider='the_odds_api'
-            """, (phase,)).fetchall()
+                  AND source_provider IN ('the_odds_api','betclic_public_api')
+            ''', (phase,)).fetchall()
             snapshots = {}
             for row in rows:
-                key = (row["fixture_id"], row["captured_at"])
-                snapshots.setdefault(key, {}).setdefault(row["market_key"], set()).add(row["selection"])
-            good = set()
-            for (fixture_id, captured_at), markets in snapshots.items():
-                if {"1","X","2"}.issubset(markets.get("1X2", set())) and {"YES","NO"}.issubset(markets.get("BTTS", set())):
-                    good.add(fixture_id)
-            complete_pairs[phase] = len(good)
-            complete_fixtures[phase] = sorted(good)
+                key = (row['fixture_id'], row['source_provider'], row['captured_at'])
+                snapshots.setdefault(key, {}).setdefault(row['market_key'], set()).add(row['selection'])
+            by_source = {}
+            for (fixture_id, source_provider, captured_at), markets in snapshots.items():
+                if {'1','X','2'}.issubset(markets.get('1X2', set())) and {'YES','NO'}.issubset(markets.get('BTTS', set())):
+                    by_source.setdefault(source_provider, set()).add(fixture_id)
+            union_ids = set()
+            for ids in by_source.values():
+                union_ids.update(ids)
+            complete_pairs[phase] = len(union_ids)
+            complete_pairs_by_source[phase] = {source: len(ids) for source, ids in by_source.items()}
+            complete_fixtures_by_source[phase] = {source: sorted(ids) for source, ids in by_source.items()}
 
-        triple = set(complete_fixtures[PHASES[0]])
-        for phase in PHASES[1:]:
-            triple &= set(complete_fixtures[phase])
-
+        triple_by_source = {}
+        for source in ('the_odds_api', 'betclic_public_api'):
+            sets = [set(complete_fixtures_by_source[phase].get(source, [])) for phase in PHASES]
+            triple_by_source[source] = sorted(set.intersection(*sets)) if sets else []
+        triple = set()
+        for ids in triple_by_source.values():
+            triple.update(ids)
         final_results = conn.execute("""
             SELECT COUNT(DISTINCT f.fixture_id)
             FROM fixtures f
@@ -60,7 +70,7 @@ def audit_database():
               AND f.result_1x2 IS NOT NULL AND f.result_btts IS NOT NULL
               AND EXISTS (
                 SELECT 1 FROM odds_snapshots o WHERE o.fixture_id=f.fixture_id
-                  AND o.bookmaker_key='betclic_fr' AND o.source_provider='the_odds_api'
+                  AND o.bookmaker_key='betclic_fr' AND o.source_provider IN ('the_odds_api','betclic_public_api')
               )
         """).fetchone()[0]
         verified_results_by_source = {
@@ -84,7 +94,7 @@ def audit_database():
                 SELECT 1 FROM odds_snapshots o
                 WHERE o.fixture_id=f.fixture_id
                   AND o.bookmaker_key='betclic_fr'
-                  AND o.source_provider='the_odds_api'
+                  AND o.source_provider IN ('the_odds_api','betclic_public_api')
                 GROUP BY o.fixture_id,o.bookmaker_key,o.phase,o.captured_at
                 HAVING COUNT(DISTINCT CASE
                          WHEN o.market_key='1X2' AND o.selection IN ('1','X','2')
@@ -120,7 +130,7 @@ def audit_database():
             SELECT COUNT(*) FROM (
               SELECT fixture_id,bookmaker_key,source_provider,market_key,selection,odd,captured_at,COUNT(*) n
               FROM odds_snapshots
-              WHERE bookmaker_key='betclic_fr' AND source_provider='the_odds_api'
+              WHERE bookmaker_key='betclic_fr' AND source_provider IN ('the_odds_api','betclic_public_api')
               GROUP BY fixture_id,bookmaker_key,source_provider,market_key,selection,odd,captured_at
               HAVING n>1
             )
@@ -131,10 +141,31 @@ def audit_database():
             "odds_rows_total_all_sources": all_quotes,
             "odds_rows_betclic_only": betclic,
             "legacy_or_unclassified_rows_preserved": legacy_unclassified,
-            "betclic_rows_by_phase": phase_counts,
+            "betclic_rows_by_phase_and_source": phase_counts,
+            "betclic_rows_by_source": {
+                row["source_provider"]: row["n"] for row in conn.execute("""
+                    SELECT source_provider,COUNT(*) n FROM odds_snapshots
+                    WHERE bookmaker_key='betclic_fr'
+                    GROUP BY source_provider
+                """)
+            },
+            "betclic_source_timestamp_kinds": {
+                row["source_timestamp_kind"] or "UNSPECIFIED": row["n"]
+                for row in conn.execute("""
+                    SELECT source_timestamp_kind,COUNT(*) n FROM odds_snapshots
+                    WHERE bookmaker_key='betclic_fr'
+                    GROUP BY source_timestamp_kind
+                """)
+            },
+            "betclic_rows_by_phase": {
+                phase: sum(count for key,count in phase_counts.items() if key.startswith(phase+"|"))
+                for phase in PHASES
+            },
             "betclic_complete_fixture_phase_pairs": complete_pairs,
             "betclic_fixtures_with_all_three_complete_phases": len(triple),
             "betclic_triple_phase_fixture_ids": sorted(triple)[:20],
+            "betclic_triple_phase_by_source": {source: ids for source,ids in triple_by_source.items() if ids},
+            "betclic_complete_fixture_phase_pairs_by_source": complete_pairs_by_source,
             "verified_final_results_with_betclic_history": final_results,
             "verified_final_results_by_source": verified_results_by_source,
             "verified_final_results_with_complete_betclic_capture": complete_betclic_results,
