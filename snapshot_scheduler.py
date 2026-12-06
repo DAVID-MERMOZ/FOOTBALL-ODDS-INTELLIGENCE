@@ -222,6 +222,11 @@ def capture_retry_due(conn, event_id, phase, now):
         return True
 
 
+def score_sync_due(now, last_sync, force=False):
+    """Allow an explicit one-time recovery run to bypass the normal 3-day score checkpoint."""
+    return bool(force or last_sync is None or now >= last_sync)
+
+
 def parse_final_score(scored):
     """Return verified integer goals only for a completed, well-formed provider event."""
     if not isinstance(scored, dict) or not scored.get("completed"):
@@ -244,6 +249,7 @@ def parse_final_score(scored):
 
 def run():
     now = datetime.now(timezone.utc)
+    force_scores = os.getenv("FORCE_SCORE_SYNC", "0").strip().lower() in ("1", "true", "yes")
     conn = connect()
     ensure_columns(conn)
     api = OddsAPI()
@@ -262,6 +268,7 @@ def run():
         "capture_diagnostics": [],
         "market_fallbacks_attempted": 0, "market_fallbacks_completed": 0,
         "market_fallbacks_skipped_cooldown": 0, "market_fallback_errors": [],
+        "force_score_sync": force_scores,
         "score_events_received": 0, "score_completed_received": 0,
         "score_results_saved": 0, "score_events_unmatched": 0,
         "score_completed_without_valid_score": 0,
@@ -474,7 +481,7 @@ def run():
                     last_sync = last_sync.replace(tzinfo=timezone.utc)
             except (TypeError, ValueError):
                 last_sync = None
-            if last_sync and now < last_sync:
+            if not score_sync_due(now, last_sync, force_scores):
                 if int(saved.get("failures", 0)) > 0:
                     score_pending_leagues.append(league_name)
                 continue

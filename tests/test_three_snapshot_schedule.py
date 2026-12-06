@@ -6,7 +6,7 @@ from snapshot_scheduler import (
     classify_phase, capture_state_key, capture_state_complete, parse_final_score,
     parse_bookmaker_filter, filter_event_bookmakers,
     merge_event_markets, missing_market_keys, market_fallback_due,
-    mark_market_fallback, capture_retry_due
+    mark_market_fallback, capture_retry_due, score_sync_due
 )
 
 UTC = timezone.utc
@@ -161,6 +161,14 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertFalse(capture_retry_due(conn, "event-2", "J_MINUS_1", now + timedelta(hours=5)))
         self.assertTrue(capture_retry_due(conn, "event-2", "J_MINUS_1", now + timedelta(hours=6)))
         conn.close()
+
+
+    def test_forced_score_sync_bypasses_three_day_checkpoint_only_when_enabled(self):
+        now = datetime(2026, 12, 6, 6, 0, tzinfo=UTC)
+        next_sync = now + timedelta(days=2)
+        self.assertFalse(score_sync_due(now, next_sync, force=False))
+        self.assertTrue(score_sync_due(now, next_sync, force=True))
+        self.assertTrue(score_sync_due(now, now - timedelta(hours=1), force=False))
 
     def test_naive_datetimes_are_treated_as_utc(self):
         kickoff = datetime(2026, 12, 4, 17, 0)

@@ -193,3 +193,10 @@ Cette source n'est pas utilisée pour les résultats du jour ni pour les évalua
 ### Ajustement du rapprochement résultats — 2026-12-06
 
 Le premier passage du backfill a téléchargé les six fichiers mais n'a apparié aucun match : le filtre utilisait le libellé de ligue affiché, qui varie selon les fournisseurs. Aucun score n'a été importé ni modifié. Le rapprochement est corrigé pour utiliser la clé sport canonique `provider_sport_key` de The Odds API, puis les noms d'équipes normalisés avec quelques alias explicites et un rejet des correspondances ambiguës. Le test réel de couverture sera le prochain run ; aucun résultat n'est comptabilisé avant cette vérification.
+
+
+## Récupération ponctuelle des 34 résultats existants — plan d'exécution
+
+Le dernier audit montre 34 rencontres terminées avec un score et un horodatage de vérification, mais sans attribution historique de source (`UNSPECIFIED`). Les lignes sont conservées, mais leur provenance ancienne ne peut pas être reconstruite avec certitude.
+
+Pour les réattribuer proprement, une seule synchronisation forcée de l'endpoint Scores The Odds API est programmée sur le run collecteur #114. Elle contournera le checkpoint normal de trois jours une seule fois, puis rétablira un checkpoint de trois jours. Coût maximal attendu : 12 crédits pour six ligues ; aucun autre run ne sera forcé. Les résultats ne seront réattribués que si l'identifiant événement du fournisseur correspond à une fixture archivée. Le rapport indiquera le nombre réellement mis à jour et les événements non appariés.
