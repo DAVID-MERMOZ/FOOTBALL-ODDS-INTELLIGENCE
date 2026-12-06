@@ -2,7 +2,7 @@
 import json
 import os
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from database import connect, insert_odds
 from odds_api_client import OddsAPI, APIError, utc_now
 from config import LEAGUE_ALIASES, BOOKMAKERS
@@ -25,6 +25,92 @@ def filter_event_bookmakers(event, allowed_keys):
         if str(bookmaker.get("key") or "").strip().lower() in allowed
     ]
     return filtered
+
+
+def market_coverage(rows):
+    """Return parsed selections grouped by canonical market for Betclic."""
+    coverage = {}
+    for row in rows:
+        if len(row) >= 12 and row[10] == "betclic_fr" and row[11] == "the_odds_api":
+            coverage.setdefault(row[3], set()).add(row[4])
+    return coverage
+
+
+def missing_market_keys(rows):
+    """Return provider market keys needed to complete all five outcomes."""
+    coverage = market_coverage(rows)
+    missing = []
+    if not {"1", "X", "2"}.issubset(coverage.get("1X2", set())):
+        missing.append("h2h")
+    if not {"YES", "NO"}.issubset(coverage.get("BTTS", set())):
+        missing.append("btts")
+    return missing
+
+
+def merge_event_markets(primary, supplemental, allowed_keys):
+    """Merge supplemental markets without mixing bookmakers or losing better coverage."""
+    merged = dict(primary)
+    allowed = set(allowed_keys)
+    bookmakers = {}
+    for source in (primary, supplemental):
+        if not isinstance(source, dict):
+            continue
+        for bookmaker in source.get("bookmakers") or []:
+            key = str(bookmaker.get("key") or "").strip().lower()
+            if key not in allowed:
+                continue
+            target = bookmakers.setdefault(key, {
+                **bookmaker, "markets": {}, "title": bookmaker.get("title") or key
+            })
+            for market in bookmaker.get("markets") or []:
+                market_key = market.get("key")
+                if market_key not in ("h2h", "btts"):
+                    continue
+                old = target["markets"].get(market_key)
+                old_count = len((old or {}).get("outcomes") or [])
+                new_count = len(market.get("outcomes") or [])
+                old_update = str((old or {}).get("last_update") or "")
+                new_update = str(market.get("last_update") or "")
+                if old is None or new_count > old_count or new_update > old_update:
+                    target["markets"][market_key] = market
+    merged["bookmakers"] = [
+        {**item, "markets": list(item["markets"].values())}
+        for item in bookmakers.values()
+    ]
+    return merged
+
+
+def market_fallback_due(conn, event_id, phase, now, cooldown_minutes=30):
+    """Limit missing-market fallback calls to one attempt per event/phase per cooldown."""
+    key = f"market_fallback:{event_id}:{phase}"
+    row = conn.execute(
+        "SELECT state_value FROM sync_state WHERE state_key=?", (key,)
+    ).fetchone()
+    if not row:
+        return True
+    try:
+        state = json.loads(row["state_value"])
+        previous = datetime.fromisoformat(state["last_attempt_at"].replace("Z", "+00:00"))
+        if previous.tzinfo is None:
+            previous = previous.replace(tzinfo=timezone.utc)
+        current = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+        return current - previous >= timedelta(minutes=cooldown_minutes)
+    except (KeyError, TypeError, ValueError):
+        return True
+
+
+def mark_market_fallback(conn, event_id, phase, attempted_at, requested_markets, returned_markets):
+    key = f"market_fallback:{event_id}:{phase}"
+    conn.execute(
+        """INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+           ON CONFLICT(state_key) DO UPDATE SET
+             state_value=excluded.state_value,updated_at=excluded.updated_at""",
+        (key, json.dumps({
+            "last_attempt_at": attempted_at,
+            "requested_markets": sorted(requested_markets),
+            "returned_markets": sorted(returned_markets)
+        }), utc_now())
+    )
 
 
 # Wide windows tolerate a delayed 15-minute GitHub Actions run.
@@ -151,6 +237,8 @@ def run():
         "captures_saved": 0, "odds_rows_saved": 0,
         "already_captured": 0, "incomplete_markets": 0,
         "capture_diagnostics": [],
+        "market_fallbacks_attempted": 0, "market_fallbacks_completed": 0,
+        "market_fallbacks_skipped_cooldown": 0, "market_fallback_errors": [],
         "score_events_received": 0, "score_completed_received": 0,
         "score_results_saved": 0, "score_events_unmatched": 0,
         "score_completed_without_valid_score": 0,
@@ -217,15 +305,69 @@ def run():
                     )
                     if not isinstance(detail, dict):
                         raise APIError("Réponse event odds invalide: objet attendu.")
-                    # Timestamp after the provider response, not before network latency.
-                    captured_at = utc_now()
                     for key in ("id", "home_team", "away_team", "commence_time"):
                         detail.setdefault(key, event.get(key))
-                    # Enforce the requested bookmaker locally as well as through the API parameter.
                     filtered_detail = filter_event_bookmakers(detail, allowed_bookmakers)
                     for bookmaker in filtered_detail.get("bookmakers", []):
                         key = str(bookmaker.get("key") or "unknown")
                         report["bookmakers_seen"][key] = bookmaker.get("title") or key
+
+                    # If the combined response omits a market, request only that market.
+                    # The fallback is throttled per event/phase to protect API credits.
+                    initial_rows = parse_odds(filtered_detail, utc_now())
+                    missing_keys = missing_market_keys(initial_rows)
+                    fallback_diagnostic = {
+                        "requested_markets": missing_keys,
+                        "returned_markets": [],
+                        "attempted": False
+                    }
+                    if missing_keys and filtered_detail.get("bookmakers"):
+                        if market_fallback_due(conn, event_id, phase, now):
+                            fallback_diagnostic["attempted"] = True
+                            report["market_fallbacks_attempted"] += 1
+                            try:
+                                supplemental = api.get(
+                                    f"sports/{sport['key']}/events/{event_id}/odds",
+                                    {
+                                        "bookmakers": ",".join(allowed_bookmakers),
+                                        "markets": ",".join(missing_keys),
+                                        "oddsFormat": "decimal",
+                                        "dateFormat": "iso"
+                                    }
+                                )
+                                if not isinstance(supplemental, dict):
+                                    raise APIError("Réponse de récupération de marché invalide.")
+                                for key in ("id", "home_team", "away_team", "commence_time"):
+                                    supplemental.setdefault(key, event.get(key))
+                                supplemental = filter_event_bookmakers(supplemental, allowed_bookmakers)
+                                fallback_diagnostic["returned_markets"] = sorted({
+                                    str(m.get("key") or "")
+                                    for b in supplemental.get("bookmakers", [])
+                                    for m in (b.get("markets") or [])
+                                })
+                                filtered_detail = merge_event_markets(
+                                    filtered_detail, supplemental, allowed_bookmakers
+                                )
+                                if any(k in fallback_diagnostic["returned_markets"] for k in missing_keys):
+                                    report["market_fallbacks_completed"] += 1
+                            except APIError as fallback_error:
+                                fallback_diagnostic["error"] = str(fallback_error)
+                                report["market_fallback_errors"].append({
+                                    "event_id": event_id, "phase": phase,
+                                    "error": str(fallback_error)
+                                })
+                            finally:
+                                mark_market_fallback(
+                                    conn, event_id, phase, utc_now(), missing_keys,
+                                    fallback_diagnostic["returned_markets"]
+                                )
+                                conn.commit()
+                        else:
+                            report["market_fallbacks_skipped_cooldown"] += 1
+                            fallback_diagnostic["skipped_cooldown"] = True
+
+                    # One logical batch timestamp binds the primary and fallback responses.
+                    captured_at = utc_now()
                     rows = parse_odds(filtered_detail, captured_at)
                     rows = [tuple(list(row[:7]) + [phase] + list(row[8:])) for row in rows]
                     market_coverage = {}
@@ -236,6 +378,7 @@ def run():
                         "league": league_name, "home_team": event.get("home_team"),
                         "away_team": event.get("away_team"), "phase": phase,
                         "captured_at": captured_at,
+                        "market_fallback": fallback_diagnostic,
                         "bookmakers_returned": [
                             str(b.get("key") or "") for b in filtered_detail.get("bookmakers", [])
                         ],

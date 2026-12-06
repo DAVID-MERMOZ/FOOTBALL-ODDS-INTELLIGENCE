@@ -147,3 +147,16 @@ Validation GitHub sur le HEAD `53d6276c2c5d034b0a59df62a773b7c38e62f8da` :
 - Les tests sont hors ligne et ne consomment pas de crédits The Odds API.
 
 Cette correction améliore la fiabilité du futur échantillon statistique ; elle ne change pas le constat de couverture réel du run #94 : 3 lignes Betclic, zéro capture complète. Le moteur reste en attente de données suffisantes.
+
+
+## Diagnostic API et récupération ciblée des marchés — 2026-12-06
+
+Le run #98 (ID `47614625122`) a révélé la cause précise de la capture partielle :
+- Rencontre : Erzurum BB – Kocaelispor, Süper Lig, fenêtre H-5.
+- Bookmaker retourné : `betclic_fr`.
+- Réponse combinée : marché `h2h` uniquement.
+- Issues 1X2 : 1, X, 2 présentes.
+- Marché BTTS : absent ; YES et NO manquants.
+- 183 crédits restants après ce run.
+
+Un mécanisme de récupération ciblée est maintenant ajouté : si un marché manque, le collecteur demande uniquement ce marché supplémentaire, fusionne la réponse uniquement avec le même bookmaker Betclic et applique un délai minimal de 30 minutes par rencontre/phase. Les deux réponses sont enregistrées comme un seul lot de capture logique. Ce mécanisme doit être confirmé par un run réel avant de conclure à une amélioration de couverture.

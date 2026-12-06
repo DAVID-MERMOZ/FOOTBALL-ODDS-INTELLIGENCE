@@ -1,8 +1,11 @@
 import unittest
+import sqlite3
 from datetime import datetime, timezone, timedelta
 from snapshot_scheduler import (
     classify_phase, capture_state_key, capture_state_complete, parse_final_score,
-    parse_bookmaker_filter, filter_event_bookmakers
+    parse_bookmaker_filter, filter_event_bookmakers,
+    merge_event_markets, missing_market_keys, market_fallback_due,
+    mark_market_fallback
 )
 
 UTC = timezone.utc
@@ -92,6 +95,49 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertIsNone(parse_final_score({**event, "scores": [{"name": "Home", "score": "2"}]}))
         self.assertIsNone(parse_final_score({**event, "scores": [{"name": "Home", "score": "-1"}, {"name": "Away", "score": "0"}]}))
         self.assertIsNone(parse_final_score({**event, "completed": False}))
+
+
+    def test_missing_market_detection_identifies_only_missing_btts(self):
+        rows = [
+            (1, None, "Betclic", "1X2", selection, 2.0,
+             "2026-12-04T12:00:00+00:00", "H_MINUS_5", None, "h2h",
+             "betclic_fr", "the_odds_api")
+            for selection in ("1", "X", "2")
+        ]
+        self.assertEqual(missing_market_keys(rows), ["btts"])
+
+    def test_separate_market_response_merges_without_other_bookmakers(self):
+        primary = {"bookmakers": [{
+            "key": "betclic_fr", "title": "Betclic",
+            "markets": [{"key": "h2h", "outcomes": [
+                {"name": "Home", "price": 2.0},
+                {"name": "Draw", "price": 3.0},
+                {"name": "Away", "price": 4.0}
+            ]}]
+        }]}
+        supplemental = {"bookmakers": [
+            {"key": "betclic_fr", "title": "Betclic",
+             "markets": [{"key": "btts", "outcomes": [
+                 {"name": "Yes", "price": 1.8}, {"name": "No", "price": 2.0}
+             ]}]},
+            {"key": "pinnacle", "title": "Pinnacle",
+             "markets": [{"key": "btts", "outcomes": [
+                 {"name": "Yes", "price": 1.8}, {"name": "No", "price": 2.0}
+             ]}]}
+        ]}
+        merged = merge_event_markets(primary, supplemental, ["betclic_fr"])
+        self.assertEqual({m["key"] for m in merged["bookmakers"][0]["markets"]}, {"h2h", "btts"})
+        self.assertEqual([b["key"] for b in merged["bookmakers"]], ["betclic_fr"])
+
+    def test_market_fallback_has_thirty_minute_cooldown(self):
+        conn = sqlite3.connect(":memory:")
+        conn.execute("CREATE TABLE sync_state (state_key TEXT PRIMARY KEY, state_value TEXT, updated_at TEXT)")
+        now = datetime(2026, 12, 4, 12, 0, tzinfo=UTC)
+        self.assertTrue(market_fallback_due(conn, "event-1", "H_MINUS_5", now))
+        mark_market_fallback(conn, "event-1", "H_MINUS_5", now.isoformat(), ["btts"], [])
+        self.assertFalse(market_fallback_due(conn, "event-1", "H_MINUS_5", now + timedelta(minutes=15)))
+        self.assertTrue(market_fallback_due(conn, "event-1", "H_MINUS_5", now + timedelta(minutes=30)))
+        conn.close()
 
     def test_naive_datetimes_are_treated_as_utc(self):
         kickoff = datetime(2026, 12, 4, 17, 0)
