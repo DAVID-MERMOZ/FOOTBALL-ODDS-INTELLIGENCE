@@ -27,7 +27,7 @@
     },
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
-      "events": 22,
+      "events": 21,
       "fixtures_due": 0
     },
     "Bundesliga": {
@@ -37,12 +37,12 @@
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
-      "events": 23,
+      "events": 22,
       "fixtures_due": 0
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
-      "events": 10,
+      "events": 9,
       "fixtures_due": 0
     },
     "Süper Lig": {
@@ -51,7 +51,7 @@
       "fixtures_due": 0
     }
   },
-  "fixtures_seen": 102,
+  "fixtures_seen": 99,
   "fixtures_due": 0,
   "captures_saved": 0,
   "odds_rows_saved": 0,
