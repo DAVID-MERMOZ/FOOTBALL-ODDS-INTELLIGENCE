@@ -2,15 +2,418 @@
   "source": "Betclic public offering API via TapsHTS/betclic-api",
   "read_only": true,
   "target": "Erzurum BB - Kocaelispor",
-  "checked_at": "2026-12-06T06:03:24.967921+00:00",
-  "status": "MATCH_NOT_FOUND",
+  "checked_at": "2026-12-06T06:05:02.513199+00:00",
+  "status": "BTTS_FOUND",
   "search_results": 9,
-  "match_id": null,
-  "match_name": null,
-  "competition": null,
-  "match_date": null,
-  "all_market_names": [],
-  "one_x_two_markets": [],
-  "btts_markets": [],
-  "errors": []
+  "match_id": 1294121151004672,
+  "match_name": "BB Erzurumspor - Kocaelispor",
+  "competition": "Turquie Super Lig",
+  "match_date": "2026-12-06T10:30:00.0000000Z",
+  "all_market_names": [
+    "Résultat du match (t. rég)",
+    "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+    "Double chance (t. rég)",
+    "Nombre total de buts (t. rég)",
+    "Les 2 équipes marquent (t. rég)",
+    "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+    "Double chance buteur (t. rég)",
+    "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+    "Total de buts (t. rég) - BB Erzurumspor",
+    "Total de buts (t. rég) - Kocaelispor",
+    "Écart de buts (t. rég)",
+    "Résultat",
+    "Score exact (t. rég)",
+    "Équipe qui marque (t. rég)",
+    "1ère mi-temps (seule) - Nombre total de buts",
+    "2ème mi-temps (seule) - Nombre total de buts",
+    "Résultat & Nombre total de buts",
+    "1ère mi-temps (seule) - Nombre total de buts - BB Erzurumspor",
+    "1ère mi-temps (seule) - Nombre total de buts - Kocaelispor",
+    "2ème mi-temps (seule) - Nombre total de buts - BB Erzurumspor",
+    "2ème mi-temps (seule) - Nombre total de buts - Kocaelispor",
+    "1ère équipe à marquer",
+    "Résultat & les 2 équipes marquent",
+    "Les 2 équipes marquent & total de buts",
+    "Nombre total de buts (intervalle 4 choix)",
+    "Nombre exact de buts",
+    "Cage inviolée pour",
+    "Nombre exact de but de BB Erzurumspor",
+    "Nombre exact de but de Kocaelispor",
+    "BB Erzurumspor marque dans chaque mi-temps",
+    "Kocaelispor marque dans chaque mi-temps",
+    "1ère mi-temps (seule) - Cage inviolée pour BB Erzurumspor",
+    "1ère mi-temps (seule) - Cage inviolée pour Kocaelispor",
+    "2ème mi-temps (seule) - Cage inviolée pour BB Erzurumspor",
+    "2ème mi-temps (seule) - Cage inviolée pour Kocaelispor",
+    "Mi-temps avec le plus de buts",
+    "1ère mi-temps (seule) - Nombre total de buts",
+    "2ème mi-temps (seule) - Nombre total de buts",
+    "Plus d'0,5 but dans chaque mi-temps",
+    "Plus de 1,5 buts dans chaque mi-temps",
+    "Moins de 1,5 buts dans chaque mi-temps",
+    "Les 2 équipes marquent",
+    "Mi-temps avec le + de buts - BB Erzurumspor",
+    "Mi-temps avec le + de buts - Kocaelispor",
+    "Minute du premier but",
+    "Minute du premier but ",
+    "But marqué sur penalty",
+    "Les 2 équipes marquent un pénalty"
+  ],
+  "one_x_two_markets": [
+    {
+      "name": "Résultat du match (t. rég)",
+      "suspended": false,
+      "selections": [
+        {
+          "name": "BB Erzurumspor",
+          "odds": 2.6
+        },
+        {
+          "name": "Nul",
+          "odds": 2.95
+        },
+        {
+          "name": "Kocaelispor",
+          "odds": 2.52
+        }
+      ]
+    },
+    {
+      "name": "Résultat",
+      "suspended": true,
+      "selections": [
+        {
+          "name": "BB Erzurumspor",
+          "odds": 3.35
+        },
+        {
+          "name": "Kocaelispor",
+          "odds": 3.32
+        },
+        {
+          "name": "Nul",
+          "odds": 1.92
+        },
+        {
+          "name": "BB Erzurumspor",
+          "odds": 2.95
+        },
+        {
+          "name": "Nul",
+          "odds": 2.27
+        },
+        {
+          "name": "Kocaelispor",
+          "odds": 2.93
+        }
+      ]
+    },
+    {
+      "name": "Résultat & Nombre total de buts",
+      "suspended": false,
+      "selections": [
+        {
+          "name": "BB Erzurumspor & + de 2,5",
+          "odds": 4.9
+        },
+        {
+          "name": "BB Erzurumspor & + de 1,5",
+          "odds": 3.63
+        },
+        {
+          "name": "BB Erzurumspor & + de 3,5",
+          "odds": 11.25
+        },
+        {
+          "name": "BB Erzurumspor & - de 2,5",
+          "odds": 4.7
+        },
+        {
+          "name": "BB Erzurumspor & - de 1,5",
+          "odds": 7.25
+        },
+        {
+          "name": "BB Erzurumspor & - de 3,5",
+          "odds": 3.07
+        },
+        {
+          "name": "Nul & + de 2,5",
+          "odds": 15.25
+        },
+        {
+          "name": "Nul & + de 1,5",
+          "odds": 4.3
+        },
+        {
+          "name": "Nul & + de 3,5",
+          "odds": 15.25
+        },
+        {
+          "name": "Nul & - de 2,5",
+          "odds": 3.37
+        },
+        {
+          "name": "Nul & - de 1,5",
+          "odds": 7.5
+        },
+        {
+          "name": "Nul & - de 3,5",
+          "odds": 3.37
+        },
+        {
+          "name": "Kocaelispor & + de 2,5",
+          "odds": 4.85
+        },
+        {
+          "name": "Kocaelispor & + de 1,5",
+          "odds": 3.58
+        },
+        {
+          "name": "Kocaelispor & + de 3,5",
+          "odds": 11.0
+        },
+        {
+          "name": "Kocaelispor & - de 2,5",
+          "odds": 4.65
+        },
+        {
+          "name": "Kocaelispor & - de 1,5",
+          "odds": 7.25
+        },
+        {
+          "name": "Kocaelispor & - de 3,5",
+          "odds": 3.05
+        }
+      ]
+    },
+    {
+      "name": "Résultat & les 2 équipes marquent",
+      "suspended": false,
+      "selections": [
+        {
+          "name": "BB Erzurumspor / Oui",
+          "odds": 6.1
+        },
+        {
+          "name": "BB Erzurumspor / Non",
+          "odds": 4.0
+        },
+        {
+          "name": "Nul / Oui",
+          "odds": 4.3
+        },
+        {
+          "name": "Nul / Non",
+          "odds": 7.5
+        },
+        {
+          "name": "Kocaelispor / Oui",
+          "odds": 6.0
+        },
+        {
+          "name": "Kocaelispor / Non",
+          "odds": 3.95
+        }
+      ]
+    }
+  ],
+  "btts_markets": [
+    {
+      "name": "Les 2 équipes marquent (t. rég)",
+      "suspended": false,
+      "selections": [
+        {
+          "name": "Oui",
+          "odds": 1.88
+        },
+        {
+          "name": "Non",
+          "odds": 1.67
+        }
+      ]
+    },
+    {
+      "name": "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+      "suspended": false,
+      "selections": [
+        {
+          "name": "Oui",
+          "odds": 1.65
+        },
+        {
+          "name": "Non",
+          "odds": 2.05
+        }
+      ]
+    },
+    {
+      "name": "Résultat & les 2 équipes marquent",
+      "suspended": false,
+      "selections": [
+        {
+          "name": "BB Erzurumspor / Oui",
+          "odds": 6.1
+        },
+        {
+          "name": "BB Erzurumspor / Non",
+          "odds": 4.0
+        },
+        {
+          "name": "Nul / Oui",
+          "odds": 4.3
+        },
+        {
+          "name": "Nul / Non",
+          "odds": 7.5
+        },
+        {
+          "name": "Kocaelispor / Oui",
+          "odds": 6.0
+        },
+        {
+          "name": "Kocaelispor / Non",
+          "odds": 3.95
+        }
+      ]
+    },
+    {
+      "name": "Les 2 équipes marquent & total de buts",
+      "suspended": false,
+      "selections": [
+        {
+          "name": "Oui et + de 2,5 ",
+          "odds": 2.55
+        },
+        {
+          "name": "Oui et - de 2,5 ",
+          "odds": 5.5
+        },
+        {
+          "name": "Non et + de 2,5 ",
+          "odds": 11.5
+        },
+        {
+          "name": "Non et - de 2,5 ",
+          "odds": 1.86
+        }
+      ]
+    },
+    {
+      "name": "Les 2 équipes marquent",
+      "suspended": true,
+      "selections": [
+        {
+          "name": "Oui",
+          "odds": 4.2
+        },
+        {
+          "name": "Non",
+          "odds": 1.11
+        },
+        {
+          "name": "Oui",
+          "odds": 3.45
+        },
+        {
+          "name": "Non",
+          "odds": 1.18
+        }
+      ]
+    },
+    {
+      "name": "Les 2 équipes marquent un pénalty",
+      "suspended": false,
+      "selections": [
+        {
+          "name": "Oui",
+          "odds": 25.0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "candidate_matches": [
+    {
+      "id": 1294121151004672,
+      "name": "BB Erzurumspor - Kocaelispor",
+      "competition": "Turquie Super Lig",
+      "date": "2026-12-06T10:30:00.0000000Z",
+      "teams": [
+        "BB Erzurumspor",
+        "Kocaelispor"
+      ]
+    },
+    {
+      "id": 1294332690726927,
+      "name": "Kristiansund BK - Lillestrøm SK",
+      "competition": "Norvège Eliteserien",
+      "date": "2026-12-06T16:00:00.0000000Z",
+      "teams": [
+        "Kristiansund BK",
+        "Lillestrøm SK"
+      ]
+    },
+    {
+      "id": 1299054904508417,
+      "name": "BB Erzurumspor - Kasimpasa",
+      "competition": "Turquie Super Lig",
+      "date": "2026-12-12T10:30:00.0000000Z",
+      "teams": [
+        "BB Erzurumspor",
+        "Kasimpasa"
+      ]
+    },
+    {
+      "id": 1294349651447808,
+      "name": "Cologne - RB Leipzig",
+      "competition": "Allemagne Bundesliga",
+      "date": "2026-12-12T14:30:00.0000000Z",
+      "teams": [
+        "Cologne",
+        "RB Leipzig"
+      ]
+    },
+    {
+      "id": 1295067416383488,
+      "name": "Istanbul Basaksehir - BB Erzurumspor",
+      "competition": "Turquie Super Lig",
+      "date": "2026-12-19T13:00:00.0000000Z",
+      "teams": [
+        "Istanbul Basaksehir",
+        "BB Erzurumspor"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Turquie Super Lig",
+      "competition": null,
+      "date": null,
+      "teams": []
+    },
+    {
+      "id": 156,
+      "name": "Norvège Eliteserien",
+      "competition": null,
+      "date": null,
+      "teams": []
+    },
+    {
+      "id": 5,
+      "name": "Allemagne Bundesliga",
+      "competition": null,
+      "date": null,
+      "teams": []
+    },
+    {
+      "id": 1299855928487936,
+      "name": "Kocaelispor - Genclerbirligi",
+      "competition": "Turquie Super Lig",
+      "date": "2026-12-13T10:30:00.0000000Z",
+      "teams": [
+        "Kocaelispor",
+        "Genclerbirligi"
+      ]
+    }
+  ],
+  "target_match_found": true
 }
