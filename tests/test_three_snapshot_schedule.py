@@ -35,9 +35,12 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertEqual(classify_phase(self.now + timedelta(hours=24), self.now), "J_MINUS_1")
         self.assertEqual(classify_phase(self.now + timedelta(hours=18), self.now), "J_MINUS_1")
         self.assertEqual(classify_phase(self.now + timedelta(hours=30), self.now), "J_MINUS_1")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=17, minutes=50), self.now), "J_MINUS_1")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=30, minutes=10), self.now), "J_MINUS_1")
 
     def test_h_minus_5_window(self):
         self.assertEqual(classify_phase(self.now + timedelta(hours=5), self.now), "H_MINUS_5")
+        self.assertEqual(classify_phase(self.now + timedelta(hours=4, minutes=10), self.now), "H_MINUS_5")
         self.assertEqual(classify_phase(self.now + timedelta(hours=4, minutes=20), self.now), "H_MINUS_5")
         self.assertEqual(classify_phase(self.now + timedelta(hours=5, minutes=40), self.now), "H_MINUS_5")
         self.assertEqual(classify_phase(self.now + timedelta(hours=4, minutes=30), self.now), "H_MINUS_5")
@@ -53,7 +56,7 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         self.assertIsNone(classify_phase(self.now + timedelta(minutes=15), self.now))
 
     def test_outside_windows_is_not_captured(self):
-        for minutes in (31 * 60, 17 * 60, 6 * 60, 3 * 60, 76, 34, 16, -1):
+        for minutes in (31 * 60, 30 * 60 + 11, 17 * 60 + 49, 6 * 60, 5 * 60 + 41, 4 * 60 + 9, 3 * 60, 76, 34, 16, -1):
             self.assertIsNone(classify_phase(self.now + timedelta(minutes=minutes), self.now))
 
     def test_later_phase_is_independent_from_missed_earlier_phase(self):
