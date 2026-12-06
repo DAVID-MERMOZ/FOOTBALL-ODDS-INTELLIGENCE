@@ -212,7 +212,7 @@ def run(session=None, now=None):
         "errors": []
     }
     try:
-        last_check = _state(conn, "open_matchday_last_check_v2")
+        last_check = _state(conn, "open_matchday_last_check_v3")
         if last_check:
             try:
                 checked = datetime.fromisoformat(last_check.replace("Z", "+00:00"))
@@ -232,7 +232,7 @@ def run(session=None, now=None):
         except (requests.RequestException, ValueError) as exc:
             report["status"] = "SOURCE_UNAVAILABLE"
             report["errors"].append(str(exc))
-            _save_state(conn, "open_matchday_last_check_v2", now.isoformat(), now)
+            _save_state(conn, "open_matchday_last_check_v3", now.isoformat(), now)
             conn.commit()
             return _write_report(report)
 
@@ -244,8 +244,8 @@ def run(session=None, now=None):
         if build_time.tzinfo is None:
             build_time = build_time.replace(tzinfo=timezone.utc)
         report["build_timestamp"] = generated
-        _save_state(conn, "open_matchday_last_check_v2", now.isoformat(), now)
-        previous_build = _state(conn, "open_matchday_last_build_v2")
+        _save_state(conn, "open_matchday_last_check_v3", now.isoformat(), now)
+        previous_build = _state(conn, "open_matchday_last_build_v3")
         if previous_build == generated:
             report["status"] = "NO_NEW_BUILD"
             conn.commit()
@@ -341,7 +341,7 @@ def run(session=None, now=None):
                 report["leagues_processed"][league] = {"status": "FETCH_OR_PARSE_ERROR"}
 
         if not report["errors"]:
-            _save_state(conn, "open_matchday_last_build_v2", generated, now)
+            _save_state(conn, "open_matchday_last_build_v3", generated, now)
         conn.commit()
         report["status"] = "UPDATED_WITH_WARNINGS" if report["errors"] else "UPDATED"
         return _write_report(report)
