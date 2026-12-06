@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS fixtures (
     result_crosscheck_status TEXT,
     result_crosscheck_home_goals INTEGER,
     result_crosscheck_away_goals INTEGER,
+    betclic_match_id INTEGER,
     last_seen_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_fixtures_league_kickoff
@@ -48,6 +49,7 @@ CREATE TABLE IF NOT EXISTS odds_snapshots (
     raw_market_name TEXT,
     bookmaker_key TEXT,
     source_provider TEXT,
+    source_timestamp_kind TEXT,
     UNIQUE(fixture_id, bookmaker_name, market_key, selection, odd, captured_at)
 );
 CREATE INDEX IF NOT EXISTS idx_odds_fixture ON odds_snapshots(fixture_id);
@@ -96,6 +98,8 @@ def connect():
         conn.execute("ALTER TABLE odds_snapshots ADD COLUMN bookmaker_key TEXT")
     if "source_provider" not in columns:
         conn.execute("ALTER TABLE odds_snapshots ADD COLUMN source_provider TEXT")
+    if "source_timestamp_kind" not in columns:
+        conn.execute("ALTER TABLE odds_snapshots ADD COLUMN source_timestamp_kind TEXT")
     fixture_columns = {row[1] for row in conn.execute("PRAGMA table_info(fixtures)")}
     if "result_source_provider" not in fixture_columns:
         conn.execute("ALTER TABLE fixtures ADD COLUMN result_source_provider TEXT")
@@ -107,6 +111,7 @@ def connect():
         ("result_crosscheck_status", "TEXT"),
         ("result_crosscheck_home_goals", "INTEGER"),
         ("result_crosscheck_away_goals", "INTEGER"),
+        ("betclic_match_id", "INTEGER"),
     ):
         if column not in fixture_columns:
             conn.execute(f"ALTER TABLE fixtures ADD COLUMN {column} {sql_type}")
@@ -150,8 +155,11 @@ def insert_odds(conn, rows):
     normalized = []
     for row in rows:
         if len(row) == 10:
-            normalized.append(tuple(row) + (None, None))
+            normalized.append(tuple(row) + (None, None, None))
         elif len(row) == 12:
+            kind = "provider_updated_at" if row[11] == "the_odds_api" else "observed_at"
+            normalized.append(tuple(row) + (kind,))
+        elif len(row) == 13:
             normalized.append(tuple(row))
         else:
             raise ValueError("Invalid odds row width: " + str(len(row)))
@@ -160,7 +168,7 @@ def insert_odds(conn, rows):
       INSERT OR IGNORE INTO odds_snapshots(
         fixture_id, bookmaker_id, bookmaker_name, market_key, selection,
         odd, captured_at, phase, source_updated_at, raw_market_name,
-        bookmaker_key, source_provider
-      ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+        bookmaker_key, source_provider, source_timestamp_kind
+      ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
     """, normalized)
     return conn.total_changes - before
