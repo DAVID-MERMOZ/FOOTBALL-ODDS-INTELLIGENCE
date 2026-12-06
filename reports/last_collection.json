@@ -13,34 +13,34 @@
   ],
   "phase_window_fixtures": {
     "J_MINUS_1": 2,
-    "H_MINUS_5": 5,
+    "H_MINUS_5": 2,
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
-    "J_MINUS_1": 2,
-    "H_MINUS_5": 4,
+    "J_MINUS_1": 0,
+    "H_MINUS_5": 1,
     "H_MINUS_1": 0
   },
   "leagues": {
     "Premier League": {
       "sport_key": "soccer_epl",
       "events": 17,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 15,
-      "fixtures_due": 0
+      "fixtures_due": 1
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
       "events": 11,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
       "events": 16,
-      "fixtures_due": 2
+      "fixtures_due": 0
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
@@ -50,215 +50,25 @@
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
       "events": 13,
-      "fixtures_due": 2
+      "fixtures_due": 0
     }
   },
   "fixtures_seen": 84,
-  "fixtures_due": 6,
-  "captures_saved": 6,
-  "odds_rows_saved": 18,
-  "already_captured": 1,
-  "capture_retry_skipped_cooldown": 0,
-  "incomplete_markets": 6,
+  "fixtures_due": 1,
+  "captures_saved": 1,
+  "odds_rows_saved": 3,
+  "already_captured": 2,
+  "capture_retry_skipped_cooldown": 1,
+  "incomplete_markets": 1,
   "capture_diagnostics": [
     {
-      "fixture_id": -528510402055238478,
-      "provider_event_id": "cd691e8b28d5b604d02299341205b52c",
-      "league": "Premier League",
-      "home_team": "Tottenham Hotspur",
-      "away_team": "Arsenal",
+      "fixture_id": -131141817487898762,
+      "provider_event_id": "93deed2cc6f80d75270abbb13437c51c",
+      "league": "La Liga",
+      "home_team": "Getafe",
+      "away_team": "Valencia",
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T11:41:31+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -753085309637163220,
-      "provider_event_id": "a1b1684ab8d51cc6692d6337106459ce",
-      "league": "Bundesliga",
-      "home_team": "Elversberg",
-      "away_team": "VfB Stuttgart",
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T11:41:31+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -592330472842717878,
-      "provider_event_id": "7c5bfc26c8bcf7406d9ef8aa7dda19f1",
-      "league": "Serie A",
-      "home_team": "Juventus",
-      "away_team": "Udinese",
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T11:41:32+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -532549910302963743,
-      "provider_event_id": "b179b898dfd55412a2e75dfe42752adc",
-      "league": "Serie A",
-      "home_team": "Venezia",
-      "away_team": "Sassuolo",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T11:41:32+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -47911597520096518,
-      "provider_event_id": "0dc487aae976fbb79c150de91847dfad",
-      "league": "Süper Lig",
-      "home_team": "Trabzonspor",
-      "away_team": "Çorum FK",
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T11:41:32+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -234306767059452094,
-      "provider_event_id": "151b28716c53b3d5493e572e3825abb9",
-      "league": "Süper Lig",
-      "home_team": "Kasimpasa SK",
-      "away_team": "Goztepe",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T11:41:32+00:00",
+      "captured_at": "2026-12-06T12:34:48+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -290,7 +100,7 @@
       }
     }
   ],
-  "market_fallbacks_attempted": 6,
+  "market_fallbacks_attempted": 1,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -301,12 +111,7 @@
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
   "warnings": [
-    "Premier League Tottenham Hotspur - Arsenal: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Bundesliga Elversberg - VfB Stuttgart: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Serie A Juventus - Udinese: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Serie A Venezia - Sassuolo: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Süper Lig Trabzonspor - Çorum FK: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Süper Lig Kasimpasa SK - Goztepe: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+    "La Liga Getafe - Valencia: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
   ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
@@ -315,9 +120,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 19,
-  "credits_remaining": 149,
-  "credits_used_month": 351,
+  "api_calls": 9,
+  "credits_remaining": 148,
+  "credits_used_month": 352,
   "last_call_cost": 0,
   "status": "PARTIAL"
 }
