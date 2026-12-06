@@ -13,12 +13,12 @@
   ],
   "phase_window_fixtures": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 2,
+    "H_MINUS_5": 3,
     "H_MINUS_1": 1
   },
   "phase_pending_fixtures": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 1,
+    "H_MINUS_5": 2,
     "H_MINUS_1": 1
   },
   "leagues": {
@@ -30,7 +30,7 @@
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 15,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
@@ -40,35 +40,35 @@
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
       "events": 16,
-      "fixtures_due": 0
+      "fixtures_due": 1
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
       "events": 12,
-      "fixtures_due": 0
+      "fixtures_due": 1
     },
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
-      "events": 11,
+      "events": 13,
       "fixtures_due": 1
     }
   },
-  "fixtures_seen": 82,
-  "fixtures_due": 2,
-  "captures_saved": 2,
-  "odds_rows_saved": 6,
+  "fixtures_seen": 84,
+  "fixtures_due": 3,
+  "captures_saved": 3,
+  "odds_rows_saved": 9,
   "already_captured": 1,
   "capture_retry_skipped_cooldown": 0,
-  "incomplete_markets": 2,
+  "incomplete_markets": 3,
   "capture_diagnostics": [
     {
-      "fixture_id": -1151212394734232200,
-      "provider_event_id": "59e9722830fbf906910c1526eddf110c",
-      "league": "La Liga",
-      "home_team": "Athletic Bilbao",
-      "away_team": "Real Madrid",
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T09:52:13+00:00",
+      "fixture_id": -427697964700748418,
+      "provider_event_id": "388c70bbc3bc49af4a2245b4caebd730",
+      "league": "Serie A",
+      "home_team": "Genoa",
+      "away_team": "Torino",
+      "phase": "H_MINUS_1",
+      "captured_at": "2026-12-06T10:45:23+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -100,13 +100,51 @@
       }
     },
     {
-      "fixture_id": -150506669309155553,
-      "provider_event_id": "238dc538071aa9842fa51ade280e27f7",
+      "fixture_id": -451258412738670580,
+      "provider_event_id": "3160c4ebce077755037d4ff63025fca5",
+      "league": "Ligue 1",
+      "home_team": "Rennes",
+      "away_team": "Brest",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T10:45:23+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -47911597520096518,
+      "provider_event_id": "0dc487aae976fbb79c150de91847dfad",
       "league": "Süper Lig",
-      "home_team": "Erzurum BB",
-      "away_team": "Kocaelispor",
-      "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T09:52:13+00:00",
+      "home_team": "Trabzonspor",
+      "away_team": "Çorum FK",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T10:45:23+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -138,7 +176,7 @@
       }
     }
   ],
-  "market_fallbacks_attempted": 2,
+  "market_fallbacks_attempted": 3,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -149,8 +187,9 @@
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
   "warnings": [
-    "La Liga Athletic Bilbao - Real Madrid: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Süper Lig Erzurum BB - Kocaelispor: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+    "Serie A Genoa - Torino: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Ligue 1 Rennes - Brest: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Süper Lig Trabzonspor - Çorum FK: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
   ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
@@ -159,9 +198,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 11,
-  "credits_remaining": 158,
-  "credits_used_month": 342,
+  "api_calls": 13,
+  "credits_remaining": 155,
+  "credits_used_month": 345,
   "last_call_cost": 0,
   "status": "PARTIAL"
 }
