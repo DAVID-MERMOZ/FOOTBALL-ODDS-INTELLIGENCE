@@ -7,6 +7,7 @@ on:
       - ".github/workflows/collector.yml"
       - "snapshot_scheduler.py"
       - "result_backfill.py"
+      - "betclic_probe.py"
       - "audit_database.py"
       - "main.py"
       - "database.py"
@@ -50,6 +51,12 @@ jobs:
           DB_PATH: data/football_odds.db
           ODDS_REGIONS: eu
         run: python snapshot_scheduler.py
+      - name: One-time probe of Betclic public market feed
+        if: github.run_number == 116
+        continue-on-error: true
+        run: |
+          pip install --no-deps git+https://github.com/TapsHTS/betclic-api.git@5989c0936e17c98fff392dc20f5d2e8e4048c04e
+          python betclic_probe.py
       - name: Backfill and cross-check older completed results (provisional only)
         env:
           DB_PATH: data/football_odds.db
@@ -67,6 +74,7 @@ jobs:
             reports/last_collection.json
             reports/last_audit.json
             reports/last_result_backfill.json
+            reports/betclic_probe.json
           if-no-files-found: warn
           retention-days: 30
       - name: Export statistics only when the existing 20-day gate is satisfied

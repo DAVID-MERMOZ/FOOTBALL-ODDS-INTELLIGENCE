@@ -227,3 +227,10 @@ Le checkpoint normal de trois jours a été rétabli après cette exécution. La
 - Captures complètes des cinq issues : 0.
 - Rencontres avec les trois phases complètes : 0.
 - Le moteur statistique reste correctement en `INSUFFICIENT_SAMPLE`.
+
+
+## Test d'une source directe Betclic — run collecteur #116
+
+La réponse The Odds API ne fournit pas BTTS pour l'événement testé. Une sonde ponctuelle, en lecture seule, est donc ajoutée pour vérifier le backend public Betclic lui-même (`offering.begmedia.com`) via le client open source `TapsHTS/betclic-api`, épinglé sur le commit `5989c093`.
+
+La sonde ne place aucun pari. Elle recherche uniquement Erzurum BB – Kocaelispor, lit les marchés 1X2 et buts/BTTS, puis publie un rapport JSON. Si l'accès est bloqué, si le match est introuvable ou si BTTS n'est pas retourné, la collecte principale continue sans modifier les données. L'intégration permanente ne sera faite qu'après preuve d'accès et validation des sélections.
