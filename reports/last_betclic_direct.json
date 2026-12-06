@@ -3,34 +3,35 @@
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
   "status": "COMPLETED",
-  "fixtures_checked": 71,
-  "fixtures_due": 6,
+  "fixtures_checked": 66,
+  "fixtures_due": 9,
   "matches_found": 4,
   "captures_complete": 2,
   "captures_partial": 2,
   "rows_saved": 14,
-  "already_complete": 1,
+  "already_complete": 2,
   "retry_skipped": 0,
-  "match_not_found": 1,
+  "match_not_found": 3,
   "errors": [],
   "diagnostics": [
     {
-      "match_id": 1288182723272704,
-      "match_name": "Schalke 04 - Borussia Dortmund",
-      "competition": "Allemagne Bundesliga",
-      "match_date": "2026-12-06T14:30:00.0000000Z",
+      "match_id": 1288133740101632,
+      "match_name": "Athletic Bilbao - Real Madrid",
+      "competition": "Espagne LaLiga",
+      "match_date": "2026-12-06T15:15:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
         "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Joueur décisif 2 fois ou + (buteur ou passeur décisif dans le tps rég.)",
         "Double chance (t. rég)",
         "Nombre total de buts (t. rég)",
         "Les 2 équipes marquent (t. rég)",
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Schalke 04",
-        "Total de buts (t. rég) - Borussia Dortmund",
+        "Total de buts (t. rég) - Athletic Bilbao",
+        "Total de buts (t. rég) - Real Madrid",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
@@ -41,40 +42,59 @@
         "Les 2 équipes marquent (t. rég)"
       ],
       "complete": true,
-      "fixture_id": -1079849976514307307,
+      "fixture_id": -1151212394734232200,
       "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T13:47:25+00:00",
+      "captured_at": "2026-12-06T14:39:44+00:00",
       "rows_inserted": 5
     },
     {
-      "match_id": 1294291199623168,
-      "match_name": "Brondby IF - Odense BK",
-      "competition": "Danemark Superliga",
-      "match_date": "2026-12-06T15:00:00.0000000Z",
+      "fixture_id": -838431147909486490,
+      "phase": "H_MINUS_5",
+      "home_team": "AC Milan",
+      "away_team": "Parma",
+      "kickoff_utc": "2026-12-06T19:45:00Z",
+      "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "match_id": 1287942778683392,
+      "match_name": "Marseille - OGC Nice",
+      "competition": "Ligue 1 McDonald’s®",
+      "match_date": "2026-12-06T19:45:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Les deux joueurs sont décisifs (buteur ou passeur décisif)",
         "Double chance (t. rég)",
         "Nombre total de buts (t. rég)",
         "Les 2 équipes marquent (t. rég)",
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Brondby IF",
-        "Total de buts (t. rég) - Odense BK",
+        "Total de buts (t. rég) - Marseille",
+        "Total de buts (t. rég) - OGC Nice",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
         "Équipe qui marque (t. rég)"
       ],
       "markets_selected": [
+        "Résultat du match (t. rég)",
         "Les 2 équipes marquent (t. rég)"
       ],
-      "complete": false,
-      "fixture_id": -225842837101367701,
-      "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T13:47:31+00:00",
-      "rows_inserted": 2
+      "complete": true,
+      "fixture_id": -571506127940152643,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T14:40:09+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "fixture_id": -1019290796468422847,
+      "phase": "H_MINUS_5",
+      "home_team": "Atlético Madrid",
+      "away_team": "Real Betis",
+      "kickoff_utc": "2026-12-06T20:00:00Z",
+      "status": "MATCH_NOT_FOUND"
     },
     {
       "match_id": 1295032302735360,
@@ -103,7 +123,7 @@
       "complete": false,
       "fixture_id": -234306767059452094,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T13:47:37+00:00",
+      "captured_at": "2026-12-06T14:40:28+00:00",
       "rows_inserted": 2
     },
     {
@@ -115,10 +135,10 @@
       "status": "MATCH_NOT_FOUND"
     },
     {
-      "match_id": 1288120476667904,
-      "match_name": "Fiorentina - Cagliari",
-      "competition": "Italie Serie A",
-      "match_date": "2026-12-07T19:45:00.0000000Z",
+      "match_id": 1288136117215232,
+      "match_name": "Séville - Malaga",
+      "competition": "Espagne LaLiga",
+      "match_date": "2026-12-07T20:00:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
@@ -126,24 +146,24 @@
         "Double chance (t. rég)",
         "Nombre total de buts (t. rég)",
         "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Fiorentina",
-        "Total de buts (t. rég) - Cagliari",
+        "Total de buts (t. rég) - Séville",
+        "Total de buts (t. rég) - Malaga",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
         "Équipe qui marque (t. rég)"
       ],
       "markets_selected": [
-        "Résultat du match (t. rég)",
         "Les 2 équipes marquent (t. rég)"
       ],
-      "complete": true,
-      "fixture_id": -370466792956075574,
+      "complete": false,
+      "fixture_id": -559032851989281072,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T13:48:03+00:00",
-      "rows_inserted": 5
+      "captured_at": "2026-12-06T14:40:54+00:00",
+      "rows_inserted": 2
     }
   ]
 }

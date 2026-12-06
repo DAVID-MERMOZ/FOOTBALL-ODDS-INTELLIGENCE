@@ -12,13 +12,13 @@
     "H_MINUS_1"
   ],
   "phase_window_fixtures": {
-    "J_MINUS_1": 3,
-    "H_MINUS_5": 0,
+    "J_MINUS_1": 4,
+    "H_MINUS_5": 3,
     "H_MINUS_1": 1
   },
   "phase_pending_fixtures": {
     "J_MINUS_1": 1,
-    "H_MINUS_5": 0,
+    "H_MINUS_5": 3,
     "H_MINUS_1": 1
   },
   "leagues": {
@@ -30,12 +30,12 @@
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 15,
-      "fixtures_due": 0
+      "fixtures_due": 3
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
       "events": 11,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
@@ -45,7 +45,7 @@
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
       "events": 12,
-      "fixtures_due": 0
+      "fixtures_due": 1
     },
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
@@ -54,21 +54,21 @@
     }
   },
   "fixtures_seen": 82,
-  "fixtures_due": 2,
-  "captures_saved": 2,
-  "odds_rows_saved": 6,
-  "already_captured": 1,
+  "fixtures_due": 5,
+  "captures_saved": 5,
+  "odds_rows_saved": 15,
+  "already_captured": 2,
   "capture_retry_skipped_cooldown": 1,
-  "incomplete_markets": 2,
+  "incomplete_markets": 5,
   "capture_diagnostics": [
     {
-      "fixture_id": -1079849976514307307,
-      "provider_event_id": "cd4d6b19f7f06ffc538fbbb6984fb4c4",
-      "league": "Bundesliga",
-      "home_team": "FC Schalke 04",
-      "away_team": "Borussia Dortmund",
+      "fixture_id": -1151212394734232200,
+      "provider_event_id": "59e9722830fbf906910c1526eddf110c",
+      "league": "La Liga",
+      "home_team": "Athletic Bilbao",
+      "away_team": "Real Madrid",
       "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T13:47:18+00:00",
+      "captured_at": "2026-12-06T14:39:36+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -100,13 +100,127 @@
       }
     },
     {
-      "fixture_id": -370466792956075574,
-      "provider_event_id": "e14f8c52d44db0f33abb0c108145fb09",
-      "league": "Serie A",
-      "home_team": "Fiorentina",
-      "away_team": "Cagliari",
+      "fixture_id": -1019290796468422847,
+      "provider_event_id": "24d5861f7f820bd4e070deaaa063fac9",
+      "league": "La Liga",
+      "home_team": "Atlético Madrid",
+      "away_team": "Real Betis",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T14:39:37+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -559032851989281072,
+      "provider_event_id": "dce7c3c907eb304c1884dc9f87ecda2f",
+      "league": "La Liga",
+      "home_team": "Sevilla",
+      "away_team": "Málaga",
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T13:47:18+00:00",
+      "captured_at": "2026-12-06T14:39:37+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -838431147909486490,
+      "provider_event_id": "c392b1fa1b32963c5daf3a415a0dfc2a",
+      "league": "Serie A",
+      "home_team": "AC Milan",
+      "away_team": "Parma",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T14:39:37+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -571506127940152643,
+      "provider_event_id": "2c07c0c3ca22cd045e140f4054b91323",
+      "league": "Ligue 1",
+      "home_team": "Marseille",
+      "away_team": "Nice",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T14:39:38+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -138,7 +252,7 @@
       }
     }
   ],
-  "market_fallbacks_attempted": 2,
+  "market_fallbacks_attempted": 5,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -149,8 +263,11 @@
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
   "warnings": [
-    "Bundesliga FC Schalke 04 - Borussia Dortmund: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Serie A Fiorentina - Cagliari: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+    "La Liga Athletic Bilbao - Real Madrid: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "La Liga Atlético Madrid - Real Betis: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "La Liga Sevilla - Málaga: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Serie A AC Milan - Parma: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Ligue 1 Marseille - Nice: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
   ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
@@ -159,9 +276,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 11,
-  "credits_remaining": 146,
-  "credits_used_month": 354,
+  "api_calls": 17,
+  "credits_remaining": 141,
+  "credits_used_month": 359,
   "last_call_cost": 0,
   "status": "PARTIAL"
 }
