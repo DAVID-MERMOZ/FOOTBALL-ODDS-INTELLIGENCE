@@ -266,12 +266,13 @@ def run():
                 "SELECT state_value FROM sync_state WHERE state_key=?", (score_key,)
             ).fetchone()
             try:
-                last_sync = datetime.fromisoformat(score_state["state_value"]) if score_state else None
+                saved = json.loads(score_state["state_value"]) if score_state else {}
+                last_sync = datetime.fromisoformat(saved.get("next_retry_at") or saved.get("last_success_at") or score_state["state_value"]) if score_state else None
                 if last_sync and last_sync.tzinfo is None:
                     last_sync = last_sync.replace(tzinfo=timezone.utc)
             except (TypeError, ValueError):
                 last_sync = None
-            if last_sync and (now - last_sync).total_seconds() < 3 * 86400:
+            if last_sync and now < last_sync:
                 continue
 
             score_attempted += 1
@@ -302,6 +303,14 @@ def run():
                         (hg, ag, r1, rb, utc_now(), utc_now(), fid, scored["id"])
                     )
                 if league_missing_results:
+                    previous_failures = int(saved.get("failures", 0)) if isinstance(saved, dict) else 0
+                    retry_hours = min(6 * (2 ** min(previous_failures, 3)), 48)
+                    retry_at = now + __import__("datetime").timedelta(hours=retry_hours)
+                    conn.execute(
+                        """INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+                           ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
+                        (score_key, json.dumps({"last_attempt_at": now.isoformat(), "next_retry_at": retry_at.isoformat(), "failures": previous_failures + 1}), utc_now())
+                    )
                     score_missing_results.append({
                         "league": league_name,
                         "completed_events_without_valid_score": league_missing_results
@@ -317,12 +326,20 @@ def run():
                         (score_key, now.isoformat(), utc_now())
                     )
             except APIError as exc:
+                previous_failures = int(saved.get("failures", 0)) if isinstance(saved, dict) else 0
+                retry_hours = min(6 * (2 ** min(previous_failures, 3)), 48)
+                retry_at = now + __import__("datetime").timedelta(hours=retry_hours)
+                conn.execute(
+                    """INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+                       ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
+                    (score_key, json.dumps({"last_attempt_at": now.isoformat(), "next_retry_at": retry_at.isoformat(), "failures": previous_failures + 1}), utc_now())
+                )
                 score_failed.append(league_name)
                 report["warnings"].append(f"Synchronisation scores {league_name}: {exc}")
 
         if score_attempted == 0:
             report["scores_sync_state"] = "NOT_DUE"
-        elif score_failed or missing:
+        elif score_failed or score_missing_results or missing:
             report["scores_sync_state"] = "INCOMPLETE"
         else:
             report["scores_sync_state"] = "COMPLETED"
