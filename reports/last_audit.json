@@ -1,0 +1,24 @@
+{
+  "integrity_check": "ok",
+  "fixtures_total_all_sources": 118,
+  "odds_rows_total_all_sources": 61350,
+  "odds_rows_betclic_only": 9,
+  "legacy_or_unclassified_rows_preserved": 61341,
+  "betclic_rows_by_phase": {
+    "H_MINUS_5": 9
+  },
+  "betclic_complete_fixture_phase_pairs": {
+    "J_MINUS_1": 0,
+    "H_MINUS_5": 0,
+    "H_MINUS_1": 0
+  },
+  "betclic_fixtures_with_all_three_complete_phases": 0,
+  "betclic_triple_phase_fixture_ids": [],
+  "verified_final_results_with_betclic_history": 0,
+  "verified_final_results_by_source": {
+    "UNSPECIFIED": 34
+  },
+  "verified_final_results_with_complete_betclic_capture": 0,
+  "betclic_duplicate_groups": 0,
+  "completeness_definition": "Same Betclic snapshot timestamp must contain 1X2 selections 1/X/2 and BTTS selections YES/NO."
+}
