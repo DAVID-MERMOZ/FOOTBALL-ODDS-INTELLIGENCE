@@ -19,6 +19,9 @@
     "UNSPECIFIED": 34
   },
   "verified_final_results_with_complete_betclic_capture": 0,
+  "provisional_open_matchday_results_not_used_for_model_metrics": 0,
+  "result_crosscheck_status_counts": {},
+  "legacy_verified_results_without_source_attribution": 34,
   "betclic_duplicate_groups": 0,
   "completeness_definition": "Same Betclic snapshot timestamp must contain 1X2 selections 1/X/2 and BTTS selections YES/NO."
 }

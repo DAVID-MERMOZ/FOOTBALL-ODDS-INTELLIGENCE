@@ -1,0 +1,58 @@
+{
+  "provider": "open-matchday",
+  "mode": "historical_backfill_and_crosscheck_only",
+  "minimum_match_age_hours": 48,
+  "status": "UPDATED",
+  "build_timestamp": "2026-12-05T06:56:18Z",
+  "matches_provisional": 0,
+  "existing_results_matched": 0,
+  "existing_results_conflicted": 0,
+  "unmatched_or_ambiguous": 600,
+  "recent_matches_skipped": 0,
+  "leagues_processed": {
+    "Premier League": {
+      "status": "LEAGUE_DATA_STALE"
+    },
+    "La Liga": {
+      "rows_seen": 142,
+      "provisional": 0,
+      "matched": 0,
+      "conflicts": 0,
+      "unmatched_or_ambiguous": 142,
+      "recent_skipped": 0
+    },
+    "Bundesliga": {
+      "rows_seen": 100,
+      "provisional": 0,
+      "matched": 0,
+      "conflicts": 0,
+      "unmatched_or_ambiguous": 100,
+      "recent_skipped": 0
+    },
+    "Serie A": {
+      "rows_seen": 131,
+      "provisional": 0,
+      "matched": 0,
+      "conflicts": 0,
+      "unmatched_or_ambiguous": 131,
+      "recent_skipped": 0
+    },
+    "Ligue 1": {
+      "rows_seen": 109,
+      "provisional": 0,
+      "matched": 0,
+      "conflicts": 0,
+      "unmatched_or_ambiguous": 109,
+      "recent_skipped": 0
+    },
+    "Süper Lig": {
+      "rows_seen": 118,
+      "provisional": 0,
+      "matched": 0,
+      "conflicts": 0,
+      "unmatched_or_ambiguous": 118,
+      "recent_skipped": 0
+    }
+  },
+  "errors": []
+}
