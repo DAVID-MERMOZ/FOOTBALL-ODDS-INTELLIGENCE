@@ -296,3 +296,17 @@ Validation PR #3 :
 - Aucun appel de fournisseur ni crédit de cotes consommé par ces tests.
 
 Le collecteur post-fusion `47617263280` a été lancé automatiquement par GitHub Actions ; son résultat final doit être consulté avant de déclarer cette exécution terminée. Le dernier audit de données confirmé reste celui du run #132 : 2 captures complètes H-5, 0 J-1, 0 H-1.
+
+### Vérification post-fusion du statut collecteur — run #? (6 décembre 2026, 06:19 UTC)
+
+Le collecteur post-PR #3 `47617263280` s'est terminé avec SUCCESS :
+- Les 2 fixtures H-5 dues étaient déjà complètes ; 0 nouvel appel de marché Betclic, 0 ligne ajoutée.
+- Le rapport direct affiche correctement `ALREADY_COMPLETE` (au lieu de l'ancien faux statut `NO_COMPLETE_CAPTURE`).
+- Audit confirmé inchangé : 31 lignes Betclic, 2 captures complètes H-5, 0 J-1, 0 H-1, 0 rencontre complète sur les trois phases.
+- Provenance des timestamps : 10 `observed_at` et 21 `provider_updated_at`.
+- Intégrité SQLite : `ok` ; doublons Betclic : 0.
+- 168 crédits The Odds API restants ; 7 appels, dernier coût 0.
+- Backfill historique toujours en `CHECK_COOLDOWN`, sans résultat importé durant ce run.
+- Tests, audit, export protégé et publication des rapports : étapes terminées avec succès.
+
+Le succès de ce run confirme que les deux captures complètes restent archivées et que le collecteur ne les duplique pas. La collecte de J-1 et H-1 doit encore se produire dans leurs fenêtres respectives ; aucun résultat Betclic complet n'est encore disponible pour le backtesting.
