@@ -1,0 +1,16 @@
+{
+  "source": "Betclic public offering API via TapsHTS/betclic-api",
+  "read_only": true,
+  "target": "Erzurum BB - Kocaelispor",
+  "checked_at": "2026-12-06T06:03:24.967921+00:00",
+  "status": "MATCH_NOT_FOUND",
+  "search_results": 9,
+  "match_id": null,
+  "match_name": null,
+  "competition": null,
+  "match_date": null,
+  "all_market_names": [],
+  "one_x_two_markets": [],
+  "btts_markets": [],
+  "errors": []
+}
