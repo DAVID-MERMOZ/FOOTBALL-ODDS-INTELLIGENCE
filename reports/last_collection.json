@@ -67,7 +67,14 @@
       "home_team": "Erzurum BB",
       "away_team": "Kocaelispor",
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T05:46:32+00:00",
+      "captured_at": "2026-12-06T05:49:57+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
       "bookmakers_returned": [
         "betclic_fr"
       ],
@@ -92,6 +99,10 @@
       }
     }
   ],
+  "market_fallbacks_attempted": 1,
+  "market_fallbacks_completed": 0,
+  "market_fallbacks_skipped_cooldown": 0,
+  "market_fallback_errors": [],
   "score_events_received": 0,
   "score_completed_received": 0,
   "score_results_saved": 0,
@@ -107,9 +118,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 8,
-  "credits_remaining": 183,
-  "credits_used_month": 317,
-  "last_call_cost": 1,
+  "api_calls": 9,
+  "credits_remaining": 182,
+  "credits_used_month": 318,
+  "last_call_cost": 0,
   "status": "PARTIAL"
 }
