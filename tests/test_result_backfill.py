@@ -42,6 +42,11 @@ class ResultBackfillTests(unittest.TestCase):
     def test_team_alias_normalization(self):
         self.assertEqual(normalize_team("Man Utd"), normalize_team("Manchester United"))
 
+    def test_common_provider_team_aliases_normalize_consistently(self):
+        self.assertEqual(normalize_team("FC Bayern München"), normalize_team("Bayern Munich"))
+        self.assertEqual(normalize_team("Olympique de Marseille"), normalize_team("Marseille"))
+        self.assertEqual(normalize_team("R. Racing Club"), normalize_team("Racing Santander"))
+
     def test_parse_final_score_validates_result_code(self):
         self.assertEqual(parse_result_row({"ft_home":"2","ft_away":"1","ft_result":"H"}), (2,1))
         self.assertIsNone(parse_result_row({"ft_home":"2","ft_away":"1","ft_result":"D"}))
