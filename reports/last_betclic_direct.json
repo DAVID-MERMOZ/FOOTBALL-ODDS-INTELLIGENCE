@@ -3,79 +3,17 @@
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
   "status": "COMPLETED",
-  "fixtures_checked": 79,
-  "fixtures_due": 6,
-  "matches_found": 4,
-  "captures_complete": 2,
-  "captures_partial": 2,
-  "rows_saved": 14,
+  "fixtures_checked": 78,
+  "fixtures_due": 9,
+  "matches_found": 6,
+  "captures_complete": 3,
+  "captures_partial": 3,
+  "rows_saved": 21,
   "already_complete": 1,
   "retry_skipped": 0,
-  "match_not_found": 1,
+  "match_not_found": 2,
   "errors": [],
   "diagnostics": [
-    {
-      "match_id": 1288071345639424,
-      "match_name": "Genoa - Torino",
-      "competition": "Italie Serie A",
-      "match_date": "2026-12-06T11:30:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Genoa",
-        "Total de buts (t. rég) - Torino",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -427697964700748418,
-      "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T10:45:30+00:00",
-      "rows_inserted": 5
-    },
-    {
-      "match_id": 1294291199623168,
-      "match_name": "Brondby IF - Odense BK",
-      "competition": "Danemark Superliga",
-      "match_date": "2026-12-06T15:00:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Brondby IF",
-        "Total de buts (t. rég) - Odense BK",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "markets_selected": [
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": false,
-      "fixture_id": -225842837101367701,
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T10:45:36+00:00",
-      "rows_inserted": 2
-    },
     {
       "match_id": 1294237295468546,
       "match_name": "Sturm Graz - Austria Vienne",
@@ -102,7 +40,7 @@
       "complete": false,
       "fixture_id": -513065560342475768,
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T10:45:48+00:00",
+      "captured_at": "2026-12-06T11:41:39+00:00",
       "rows_inserted": 2
     },
     {
@@ -114,23 +52,61 @@
       "status": "MATCH_NOT_FOUND"
     },
     {
-      "match_id": 1287942580502536,
-      "match_name": "Rennes - Brest",
-      "competition": "Ligue 1 McDonald’s®",
-      "match_date": "2026-12-06T16:15:00.0000000Z",
+      "match_id": 1288182619471872,
+      "match_name": "Elversberg - Stuttgart",
+      "competition": "Allemagne Bundesliga",
+      "match_date": "2026-12-06T16:30:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
         "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Résultat & les 2 équipes marquent",
         "Double chance (t. rég)",
         "Nombre total de buts (t. rég)",
         "Les 2 équipes marquent (t. rég)",
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Rennes",
-        "Total de buts (t. rég) - Brest",
+        "Total de buts (t. rég) - Elversberg",
+        "Total de buts (t. rég) - Stuttgart",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -753085309637163220,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T11:42:08+00:00",
+      "rows_inserted": 2
+    },
+    {
+      "fixture_id": -528510402055238478,
+      "phase": "H_MINUS_5",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Arsenal",
+      "kickoff_utc": "2026-12-06T16:30:00Z",
+      "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "match_id": 1288072655302656,
+      "match_name": "Juventus - Udinese",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-06T17:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Juventus",
+        "Total de buts (t. rég) - Udinese",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
@@ -141,9 +117,101 @@
         "Les 2 équipes marquent (t. rég)"
       ],
       "complete": true,
-      "fixture_id": -451258412738670580,
+      "fixture_id": -592330472842717878,
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T10:46:18+00:00",
+      "captured_at": "2026-12-06T11:42:34+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "match_id": 1294367678562335,
+      "match_name": "AC Horsens - Copenhague",
+      "competition": "Danemark Superliga",
+      "match_date": "2026-12-06T17:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - AC Horsens",
+        "Total de buts (t. rég) - Copenhague",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -39302419020805142,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-06T11:42:46+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "match_id": 1295032302735360,
+      "match_name": "Kasimpasa - Goztepe",
+      "competition": "Turquie Super Lig",
+      "match_date": "2026-12-07T17:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Kasimpasa",
+        "Total de buts (t. rég) - Goztepe",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -234306767059452094,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-06T11:42:59+00:00",
+      "rows_inserted": 2
+    },
+    {
+      "match_id": 1288119850668032,
+      "match_name": "Venezia - Sassuolo",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-07T17:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Venezia",
+        "Total de buts (t. rég) - Sassuolo",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -532549910302963743,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-06T11:43:11+00:00",
       "rows_inserted": 5
     }
   ]
