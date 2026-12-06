@@ -3,7 +3,7 @@
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
   "status": "PARTIAL",
-  "fixtures_checked": 57,
+  "fixtures_checked": 56,
   "fixtures_due": 5,
   "matches_found": 2,
   "captures_complete": 0,
@@ -41,7 +41,7 @@
       "complete": false,
       "fixture_id": -234306767059452094,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T17:15:45+00:00",
+      "captured_at": "2026-12-06T18:11:39+00:00",
       "rows_inserted": 2
     },
     {
@@ -80,7 +80,7 @@
       "complete": false,
       "fixture_id": -559032851989281072,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T17:16:04+00:00",
+      "captured_at": "2026-12-06T18:11:58+00:00",
       "rows_inserted": 2
     }
   ]
