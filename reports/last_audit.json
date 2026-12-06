@@ -1,11 +1,11 @@
 {
   "integrity_check": "ok",
   "fixtures_total_all_sources": 118,
-  "odds_rows_total_all_sources": 61350,
-  "odds_rows_betclic_only": 9,
+  "odds_rows_total_all_sources": 61353,
+  "odds_rows_betclic_only": 12,
   "legacy_or_unclassified_rows_preserved": 61341,
   "betclic_rows_by_phase": {
-    "H_MINUS_5": 9
+    "H_MINUS_5": 12
   },
   "betclic_complete_fixture_phase_pairs": {
     "J_MINUS_1": 0,

@@ -67,7 +67,7 @@
       "home_team": "Erzurum BB",
       "away_team": "Kocaelispor",
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-06T05:46:07+00:00",
+      "captured_at": "2026-12-06T05:46:32+00:00",
       "bookmakers_returned": [
         "betclic_fr"
       ],
@@ -108,8 +108,8 @@
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
   "api_calls": 8,
-  "credits_remaining": 184,
-  "credits_used_month": 316,
+  "credits_remaining": 183,
+  "credits_used_month": 317,
   "last_call_cost": 1,
   "status": "PARTIAL"
 }
