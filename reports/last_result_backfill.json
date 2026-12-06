@@ -20,7 +20,86 @@
       "matched": 0,
       "conflicts": 0,
       "unmatched_or_ambiguous": 141,
-      "recent_skipped": 1
+      "recent_skipped": 1,
+      "db_fixture_samples": [
+        {
+          "home": "Athletic Bilbao",
+          "away": "Real Madrid",
+          "kickoff_utc": "2026-12-06T15:15:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "CA Osasuna",
+          "away": "Elche CF",
+          "kickoff_utc": "2026-12-06T13:00:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Levante",
+          "away": "Alavés",
+          "kickoff_utc": "2026-12-12T13:00:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Atlético Madrid",
+          "away": "Real Betis",
+          "kickoff_utc": "2026-12-06T20:00:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Real Sociedad",
+          "away": "Getafe",
+          "kickoff_utc": "2026-12-13T17:30:00Z",
+          "status": "NS"
+        }
+      ],
+      "unmatched_samples": [
+        {
+          "date": "2026-08-15",
+          "home": "Deportivo Alavés",
+          "away": "Getafe CF",
+          "score": [
+            "3",
+            "0"
+          ]
+        },
+        {
+          "date": "2026-08-15",
+          "home": "Sevilla FC",
+          "away": "Rayo Vallecano",
+          "score": [
+            "2",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-16",
+          "home": "R. Racing Club",
+          "away": "Villarreal CF",
+          "score": [
+            "2",
+            "2"
+          ]
+        },
+        {
+          "date": "2026-08-16",
+          "home": "RCD Espanyol de Barcelona",
+          "away": "Levante UD",
+          "score": [
+            "3",
+            "0"
+          ]
+        },
+        {
+          "date": "2026-08-17",
+          "home": "RC Deportivo",
+          "away": "Elche CF",
+          "score": [
+            "1",
+            "1"
+          ]
+        }
+      ]
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
@@ -29,7 +108,86 @@
       "matched": 0,
       "conflicts": 0,
       "unmatched_or_ambiguous": 100,
-      "recent_skipped": 0
+      "recent_skipped": 0,
+      "db_fixture_samples": [
+        {
+          "home": "FC Schalke 04",
+          "away": "Borussia Dortmund",
+          "kickoff_utc": "2026-12-06T14:30:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Bayer Leverkusen",
+          "away": "Borussia Monchengladbach",
+          "kickoff_utc": "2026-12-05T14:30:00Z",
+          "status": "FT"
+        },
+        {
+          "home": "VfB Stuttgart",
+          "away": "Union Berlin",
+          "kickoff_utc": "2026-12-12T14:30:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "TSG Hoffenheim",
+          "away": "Bayern Munich",
+          "kickoff_utc": "2026-12-13T16:30:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "SC Paderborn",
+          "away": "Elversberg",
+          "kickoff_utc": "2026-12-12T14:30:00Z",
+          "status": "NS"
+        }
+      ],
+      "unmatched_samples": [
+        {
+          "date": "2026-08-28",
+          "home": "FC Bayern München",
+          "away": "VfB Stuttgart",
+          "score": [
+            "5",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-29",
+          "home": "1. FC Köln",
+          "away": "TSG Hoffenheim",
+          "score": [
+            "3",
+            "2"
+          ]
+        },
+        {
+          "date": "2026-08-29",
+          "home": "1. FC Union Berlin",
+          "away": "Eintracht Frankfurt",
+          "score": [
+            "3",
+            "3"
+          ]
+        },
+        {
+          "date": "2026-08-29",
+          "home": "1. FSV Mainz 05",
+          "away": "SC Paderborn 07",
+          "score": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "date": "2026-08-29",
+          "home": "RB Leipzig",
+          "away": "Borussia Mönchengladbach",
+          "score": [
+            "3",
+            "0"
+          ]
+        }
+      ]
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
@@ -38,7 +196,86 @@
       "matched": 0,
       "conflicts": 0,
       "unmatched_or_ambiguous": 130,
-      "recent_skipped": 1
+      "recent_skipped": 1,
+      "db_fixture_samples": [
+        {
+          "home": "Cagliari",
+          "away": "Venezia",
+          "kickoff_utc": "2026-12-12T14:00:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Como",
+          "away": "Bologna",
+          "kickoff_utc": "2026-12-12T19:45:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Udinese",
+          "away": "Frosinone",
+          "kickoff_utc": "2026-12-11T19:45:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Juventus",
+          "away": "Monza",
+          "kickoff_utc": "2026-12-14T19:45:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Parma",
+          "away": "Fiorentina",
+          "kickoff_utc": "2026-12-13T17:00:00Z",
+          "status": "NS"
+        }
+      ],
+      "unmatched_samples": [
+        {
+          "date": "2026-08-22",
+          "home": "Internazionale",
+          "away": "Monza",
+          "score": [
+            "4",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "home": "Udinese",
+          "away": "Como",
+          "score": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "home": "Genoa",
+          "away": "Napoli",
+          "score": [
+            "0",
+            "2"
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "home": "Parma",
+          "away": "Cagliari",
+          "score": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-23",
+          "home": "Frosinone",
+          "away": "Juventus",
+          "score": [
+            "0",
+            "1"
+          ]
+        }
+      ]
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
@@ -47,7 +284,86 @@
       "matched": 0,
       "conflicts": 0,
       "unmatched_or_ambiguous": 108,
-      "recent_skipped": 1
+      "recent_skipped": 1,
+      "db_fixture_samples": [
+        {
+          "home": "Lyon",
+          "away": "Marseille",
+          "kickoff_utc": "2026-12-13T19:45:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Angers",
+          "away": "Strasbourg",
+          "kickoff_utc": "2026-12-12T19:45:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "AS Monaco",
+          "away": "Angers",
+          "kickoff_utc": "2026-12-05T19:45:00Z",
+          "status": "FT"
+        },
+        {
+          "home": "Auxerre",
+          "away": "Toulouse",
+          "kickoff_utc": "2026-12-11T19:45:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Troyes",
+          "away": "Lyon",
+          "kickoff_utc": "2026-12-06T14:00:00Z",
+          "status": "NS"
+        }
+      ],
+      "unmatched_samples": [
+        {
+          "date": "2026-08-21",
+          "home": "Olympique de Marseille",
+          "away": "RC Strasbourg Alsace",
+          "score": [
+            "4",
+            "0"
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "home": "RC Lens",
+          "away": "AJ Auxerre",
+          "score": [
+            "5",
+            "2"
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "home": "Estac Troyes",
+          "away": "Paris FC",
+          "score": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "home": "Le Mans FC",
+          "away": "Stade Brestois 29",
+          "score": [
+            "2",
+            "2"
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "home": "OGC Nice",
+          "away": "FC Lorient",
+          "score": [
+            "0",
+            "0"
+          ]
+        }
+      ]
     },
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
@@ -56,7 +372,86 @@
       "matched": 0,
       "conflicts": 0,
       "unmatched_or_ambiguous": 117,
-      "recent_skipped": 1
+      "recent_skipped": 1,
+      "db_fixture_samples": [
+        {
+          "home": "Besiktas JK",
+          "away": "Samsunspor",
+          "kickoff_utc": "2026-12-06T13:00:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Basaksehir",
+          "away": "Fenerbahce",
+          "kickoff_utc": "2026-12-05T16:00:00Z",
+          "status": "FT"
+        },
+        {
+          "home": "Genclerbirligi SK",
+          "away": "Eyüpspor",
+          "kickoff_utc": "2026-12-06T13:00:00Z",
+          "status": "NS"
+        },
+        {
+          "home": "Torku Konyaspor",
+          "away": "Gazişehir Gaziantep",
+          "kickoff_utc": "2026-12-05T10:30:00Z",
+          "status": "FT"
+        },
+        {
+          "home": "Galatasaray",
+          "away": "Çaykur Rizespor",
+          "kickoff_utc": "2026-12-04T17:00:00Z",
+          "status": "FT"
+        }
+      ],
+      "unmatched_samples": [
+        {
+          "date": "2026-08-14",
+          "home": "Galatasaray",
+          "away": "Çorum",
+          "score": [
+            "2",
+            "2"
+          ]
+        },
+        {
+          "date": "2026-08-15",
+          "home": "Kasimpasa",
+          "away": "Trabzonspor",
+          "score": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-15",
+          "home": "Konyaspor",
+          "away": "Çaykur Rizespor",
+          "score": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-15",
+          "home": "Gaziantep",
+          "away": "Alanyaspor",
+          "score": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-15",
+          "home": "Gençlerbirligi",
+          "away": "Fenerbahçe",
+          "score": [
+            "2",
+            "1"
+          ]
+        }
+      ]
     }
   },
   "errors": []
