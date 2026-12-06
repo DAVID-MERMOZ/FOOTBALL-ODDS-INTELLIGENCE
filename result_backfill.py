@@ -212,7 +212,7 @@ def run(session=None, now=None):
         "errors": []
     }
     try:
-        last_check = _state(conn, "open_matchday_last_check_v3")
+        last_check = _state(conn, "open_matchday_last_check_v4")
         if last_check:
             try:
                 checked = datetime.fromisoformat(last_check.replace("Z", "+00:00"))
@@ -232,7 +232,7 @@ def run(session=None, now=None):
         except (requests.RequestException, ValueError) as exc:
             report["status"] = "SOURCE_UNAVAILABLE"
             report["errors"].append(str(exc))
-            _save_state(conn, "open_matchday_last_check_v3", now.isoformat(), now)
+            _save_state(conn, "open_matchday_last_check_v4", now.isoformat(), now)
             conn.commit()
             return _write_report(report)
 
@@ -244,8 +244,8 @@ def run(session=None, now=None):
         if build_time.tzinfo is None:
             build_time = build_time.replace(tzinfo=timezone.utc)
         report["build_timestamp"] = generated
-        _save_state(conn, "open_matchday_last_check_v3", now.isoformat(), now)
-        previous_build = _state(conn, "open_matchday_last_build_v3")
+        _save_state(conn, "open_matchday_last_check_v4", now.isoformat(), now)
+        previous_build = _state(conn, "open_matchday_last_build_v4")
         if previous_build == generated:
             report["status"] = "NO_NEW_BUILD"
             conn.commit()
@@ -281,7 +281,7 @@ def run(session=None, now=None):
                 csv_response.raise_for_status()
                 reader = csv.DictReader(io.StringIO(csv_response.content.decode("utf-8-sig")))
                 fixtures = conn.execute(
-                    """SELECT fixture_id,league_name,kickoff_utc,home_team,away_team,
+                    """SELECT fixture_id,league_name,kickoff_utc,home_team,away_team,status_short,
                               home_goals,away_goals,result_verified_at,result_source_provider
                        FROM fixtures WHERE provider_sport_key=?""",
                     (sport_key,)
@@ -341,7 +341,7 @@ def run(session=None, now=None):
                 report["leagues_processed"][league] = {"status": "FETCH_OR_PARSE_ERROR"}
 
         if not report["errors"]:
-            _save_state(conn, "open_matchday_last_build_v3", generated, now)
+            _save_state(conn, "open_matchday_last_build_v4", generated, now)
         conn.commit()
         report["status"] = "UPDATED_WITH_WARNINGS" if report["errors"] else "UPDATED"
         return _write_report(report)
