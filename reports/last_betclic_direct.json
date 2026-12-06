@@ -41,7 +41,7 @@
       "complete": false,
       "fixture_id": -234306767059452094,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T20:57:20+00:00",
+      "captured_at": "2026-12-06T21:40:51+00:00",
       "rows_inserted": 2
     },
     {
@@ -80,7 +80,7 @@
       "complete": false,
       "fixture_id": -559032851989281072,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T20:57:39+00:00",
+      "captured_at": "2026-12-06T21:41:10+00:00",
       "rows_inserted": 2
     }
   ]
