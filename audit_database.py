@@ -95,7 +95,7 @@ def audit_database():
                 WHERE o.fixture_id=f.fixture_id
                   AND o.bookmaker_key='betclic_fr'
                   AND o.source_provider IN ('the_odds_api','betclic_public_api')
-                GROUP BY o.fixture_id,o.bookmaker_key,o.phase,o.captured_at
+                GROUP BY o.fixture_id,o.bookmaker_key,o.source_provider,o.phase,o.captured_at
                 HAVING COUNT(DISTINCT CASE
                          WHEN o.market_key='1X2' AND o.selection IN ('1','X','2')
                          THEN o.selection END)=3
