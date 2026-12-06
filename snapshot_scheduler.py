@@ -53,7 +53,14 @@ def capture_state_complete(state_value):
         state = json.loads(state_value)
     except (TypeError, ValueError):
         return False
-    return {"1X2", "BTTS"}.issubset(set(state.get("markets") or []))
+    required_1x2 = {"1", "X", "2"}
+    required_btts = {"YES", "NO"}
+    coverage = state.get("outcomes_by_bookmaker") or {}
+    return any(
+        required_1x2.issubset(set(values.get("1X2") or []))
+        and required_btts.issubset(set(values.get("BTTS") or []))
+        for values in coverage.values()
+    )
 
 def has_capture(conn, event_id, phase):
     row = conn.execute(
@@ -62,7 +69,7 @@ def has_capture(conn, event_id, phase):
     ).fetchone()
     return bool(row and capture_state_complete(row["state_value"]))
 
-def mark_capture(conn, event_id, phase, captured_at, row_count, markets):
+def mark_capture(conn, event_id, phase, captured_at, rows):
     key = capture_state_key(event_id, phase)
     previous = conn.execute(
         "SELECT state_value FROM sync_state WHERE state_key=?", (key,)
@@ -71,16 +78,37 @@ def mark_capture(conn, event_id, phase, captured_at, row_count, markets):
         old_state = json.loads(previous["state_value"]) if previous else {}
     except (TypeError, ValueError):
         old_state = {}
-    merged_markets = sorted(set(old_state.get("markets") or []) | set(markets))
+    coverage = {}
+    for row in rows:
+        # Canonical row shape includes bookmaker_key and provider at positions 10–11.
+        if len(row) < 12 or not row[10] or row[11] != "the_odds_api":
+            continue
+        market, selection = row[3], row[4]
+        if market in ("1X2", "BTTS"):
+            coverage.setdefault(row[10], {}).setdefault(market, set()).add(selection)
+    outcomes = {
+        key: {market: sorted(values) for market, values in markets.items()}
+        for key, markets in coverage.items()
+    }
+    merged_markets = sorted(
+        market for market in ("1X2", "BTTS")
+        if any(market in values for values in outcomes.values())
+    )
+    complete = any(
+        {"1", "X", "2"}.issubset(set(values.get("1X2", [])))
+        and {"YES", "NO"}.issubset(set(values.get("BTTS", [])))
+        for values in outcomes.values()
+    )
     conn.execute(
         """INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
            ON CONFLICT(state_key) DO UPDATE SET
              state_value=excluded.state_value, updated_at=excluded.updated_at""",
         (key, json.dumps({
             "captured_at": captured_at,
-            "rows": int(old_state.get("rows", 0)) + row_count,
+            "rows": int(old_state.get("rows", 0)) + len(rows),
             "markets": merged_markets,
-            "complete": {"1X2", "BTTS"}.issubset(set(merged_markets))
+            "outcomes_by_bookmaker": outcomes,
+            "complete": complete
         }), utc_now())
     )
 
@@ -194,7 +222,6 @@ def run():
                         report["bookmakers_seen"][key] = bookmaker.get("title") or key
                     rows = parse_odds(filtered_detail, captured_at)
                     rows = [tuple(list(row[:7]) + [phase] + list(row[8:])) for row in rows]
-                    markets = {row[3] for row in rows}
                     if not rows:
                         report["incomplete_markets"] += 1
                         report["warnings"].append(
@@ -204,7 +231,7 @@ def run():
                     inserted = insert_odds(conn, rows)
                     # Archive every available quote, but keep retrying this phase
                     # until both 1X2 and BTTS have been observed (or its window closes).
-                    mark_capture(conn, event_id, phase, captured_at, len(rows), markets)
+                    mark_capture(conn, event_id, phase, captured_at, rows)
                     conn.commit()
                     report["captures_saved"] += 1
                     report["odds_rows_saved"] += inserted
@@ -233,18 +260,23 @@ def run():
         score_attempted = 0
         score_failed = []
         score_missing_results = []
+        score_pending_leagues = []
         for league_name, sport in leagues.items():
             score_key = f"scores_last_sync:{sport['key']}"
             score_state = conn.execute(
                 "SELECT state_value FROM sync_state WHERE state_key=?", (score_key,)
             ).fetchone()
+            saved = {}
             try:
-                last_sync = datetime.fromisoformat(score_state["state_value"]) if score_state else None
+                saved = json.loads(score_state["state_value"]) if score_state else {}
+                last_sync = datetime.fromisoformat(saved.get("next_retry_at") or saved.get("last_success_at") or score_state["state_value"]) if score_state else None
                 if last_sync and last_sync.tzinfo is None:
                     last_sync = last_sync.replace(tzinfo=timezone.utc)
             except (TypeError, ValueError):
                 last_sync = None
-            if last_sync and (now - last_sync).total_seconds() < 3 * 86400:
+            if last_sync and now < last_sync:
+                if int(saved.get("failures", 0)) > 0:
+                    score_pending_leagues.append(league_name)
                 continue
 
             score_attempted += 1
@@ -275,6 +307,14 @@ def run():
                         (hg, ag, r1, rb, utc_now(), utc_now(), fid, scored["id"])
                     )
                 if league_missing_results:
+                    previous_failures = int(saved.get("failures", 0)) if isinstance(saved, dict) else 0
+                    retry_hours = min(6 * (2 ** min(previous_failures, 3)), 48)
+                    retry_at = now + __import__("datetime").timedelta(hours=retry_hours)
+                    conn.execute(
+                        """INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+                           ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
+                        (score_key, json.dumps({"last_attempt_at": now.isoformat(), "next_retry_at": retry_at.isoformat(), "failures": previous_failures + 1}), utc_now())
+                    )
                     score_missing_results.append({
                         "league": league_name,
                         "completed_events_without_valid_score": league_missing_results
@@ -287,15 +327,23 @@ def run():
                         """INSERT INTO sync_state(state_key,state_value,updated_at)
                            VALUES(?,?,?) ON CONFLICT(state_key) DO UPDATE SET
                            state_value=excluded.state_value, updated_at=excluded.updated_at""",
-                        (score_key, now.isoformat(), utc_now())
+                        (score_key, json.dumps({"last_success_at": now.isoformat(), "next_retry_at": (now + __import__("datetime").timedelta(days=3)).isoformat(), "failures": 0}), utc_now())
                     )
             except APIError as exc:
+                previous_failures = int(saved.get("failures", 0)) if isinstance(saved, dict) else 0
+                retry_hours = min(6 * (2 ** min(previous_failures, 3)), 48)
+                retry_at = now + __import__("datetime").timedelta(hours=retry_hours)
+                conn.execute(
+                    """INSERT INTO sync_state(state_key,state_value,updated_at) VALUES(?,?,?)
+                       ON CONFLICT(state_key) DO UPDATE SET state_value=excluded.state_value,updated_at=excluded.updated_at""",
+                    (score_key, json.dumps({"last_attempt_at": now.isoformat(), "next_retry_at": retry_at.isoformat(), "failures": previous_failures + 1}), utc_now())
+                )
                 score_failed.append(league_name)
                 report["warnings"].append(f"Synchronisation scores {league_name}: {exc}")
 
         if score_attempted == 0:
             report["scores_sync_state"] = "NOT_DUE"
-        elif score_failed or missing:
+        elif score_failed or score_missing_results or missing:
             report["scores_sync_state"] = "INCOMPLETE"
         else:
             report["scores_sync_state"] = "COMPLETED"
@@ -303,7 +351,8 @@ def run():
         report["scores_sync_failed_leagues"] = score_failed
         report["scores_sync_missing_results"] = score_missing_results
         report["scores_sync_missing_leagues"] = missing
-        report["scores_sync_complete"] = not score_failed and not score_missing_results and not missing
+        report["scores_sync_pending_leagues"] = score_pending_leagues
+        report["scores_sync_complete"] = not score_failed and not score_missing_results and not score_pending_leagues and not missing
         conn.commit()
 
         report.update({

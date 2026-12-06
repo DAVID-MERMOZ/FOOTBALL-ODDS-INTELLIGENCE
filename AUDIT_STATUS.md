@@ -84,3 +84,22 @@ La collecte automatisée réelle, l'archivage, le contrôle d'intégrité et la 
 - Les observations historiques sont conservées : elles peuvent contenir plusieurs bookmakers. Les nouvelles lignes sont filtrées à Betclic; les analyses dédiées doivent isoler Betclic des anciennes observations multi-bookmakers.
 - Tests hors ligne ajoutés pour le filtre strict et le refus d'une configuration vide. Aucune requête API manuelle n'est lancée afin de préserver les crédits.
 - État : CODE CONFIGURÉ — COUVERTURE RÉELLE BETCLIC EN ATTENTE DU PROCHAIN RUN PLANIFIÉ.
+
+
+## Correctifs de qualité de données — 2026-12-06 (branche de correction)
+
+Les défauts suivants ont été corrigés dans une branche dédiée, sans altérer l'historique SQLite existant :
+
+- Ajout des colonnes nullable `bookmaker_key` et `source_provider` à `odds_snapshots`, avec migration additive et index. Les anciennes lignes restent présentes et non classifiées ; aucune attribution rétroactive arbitraire de Betclic.
+- Les nouvelles lignes issues de The Odds API conservent la clé canonique du bookmaker et le fournisseur.
+- La complétude d'une capture est maintenant définie par les cinq issues requises, au même bookmaker : 1X2 = 1/X/2 et BTTS = YES/NO. Deux noms de marchés seuls ne suffisent plus.
+- L'audit distingue le volume global historique du sous-ensemble Betclic identifié canoniquement et mesure la complétude sur un même timestamp de capture.
+- Les statistiques descriptives sont isolées sur `bookmaker_key=betclic_fr` et `source_provider=the_odds_api`, imposent plus de 20 jours et au moins 30 résultats Betclic vérifiés, ainsi que des snapshots complets et des timestamps source non périmés (24 h maximum). Sinon : `INSUFFICIENT_SAMPLE`.
+- La synchronisation des scores utilise désormais un backoff par ligue lorsque des scores terminés sont incomplets ou que l'API échoue ; l'état global ne peut plus annoncer COMPLETED si des résultats manquent.
+
+### Limites qui restent ouvertes
+
+- Les lignes historiques multi-bookmakers ne peuvent pas être réattribuées à Betclic sans preuve de leur clé bookmaker. Elles restent volontairement exclues des statistiques Betclic.
+- La cadence GitHub Actions reste susceptible de retard ou de suppression par GitHub. Aucun ordonnanceur externe n'a été configuré : cela nécessite un service/secret externe et ne doit pas être prétendu actif.
+- Le code reste un collecteur et un moteur de statistiques descriptives, pas un modèle prédictif calibré. Brier, log-loss, calibration, CLV et validation chronologique ne sont pas encore implémentés/validés.
+- Les modifications sont en cours de revue et doivent passer les tests CI avant fusion. Aucun nouveau run de collecte payant n'a été déclenché manuellement.
