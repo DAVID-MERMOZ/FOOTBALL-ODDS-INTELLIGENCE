@@ -92,7 +92,6 @@ def report_rows(min_collection_days=20, min_verified_results=MIN_VERIFIED_RESULT
           JOIN complete_captures v
             ON v.fixture_id=e.fixture_id
            AND v.bookmaker_key=e.bookmaker_key
-           AND v.market_key=e.market_key
            AND v.captured_at=e.captured_at
         )
         SELECT league_name,country,bookmaker_key,bookmaker_name,market_key,selection,
