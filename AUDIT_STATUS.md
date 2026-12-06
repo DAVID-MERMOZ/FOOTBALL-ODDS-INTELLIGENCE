@@ -103,3 +103,30 @@ Les défauts suivants ont été corrigés dans une branche dédiée, sans altér
 - La cadence GitHub Actions reste susceptible de retard ou de suppression par GitHub. Aucun ordonnanceur externe n'a été configuré : cela nécessite un service/secret externe et ne doit pas être prétendu actif.
 - Le code reste un collecteur et un moteur de statistiques descriptives, pas un modèle prédictif calibré. Brier, log-loss, calibration, CLV et validation chronologique ne sont pas encore implémentés/validés.
 - Les modifications sont en cours de revue et doivent passer les tests CI avant fusion. Aucun nouveau run de collecte payant n'a été déclenché manuellement.
+
+## Vérification post-correctifs — 2026-12-06 05:26 UTC (run collecteur #94)
+
+Cette section remplace les chiffres antérieurs lorsqu'ils sont contradictoires.
+
+- Commit de code audité : `aa2e9438afc20bfc51dfa72a8436b6c4ae58d271`.
+- Commit de données publié après collecte : `306538f01936e7f246345354c643a8a3f88d86eb`.
+- Run GitHub Actions : `47613062226`, job `collect` terminé avec succès au niveau du workflow.
+- Tests hors ligne : **38 tests réussis**.
+- Le filtre effectif a bien retourné `betclic_fr` / « Betclic (FR) ».
+- Collecte : 82 rencontres examinées, 1 rencontre dans une fenêtre H-5, 3 lignes ajoutées. La capture est restée partielle et le scheduler l'a signalée comme telle.
+- Audit SQLite après collecte : `integrity_check=ok`; 118 rencontres au total ; 61 344 lignes toutes sources ; **3 lignes Betclic identifiées** ; 61 341 lignes historiques non classifiées préservées.
+- Lignes Betclic par phase : H-5 = 3 ; J-1 = 0 ; H-1 = 0.
+- Rencontres avec les cinq issues simultanément au même timestamp Betclic : **0 en J-1, 0 en H-5, 0 en H-1**.
+- Rencontres avec les trois phases complètes : **0**.
+- Résultats finaux vérifiés disposant d'un historique Betclic identifié : **0**.
+- Groupes de doublons Betclic détectés : 0.
+- Quota indiqué par le fournisseur dans ce run : 186 crédits restants, 314 utilisés ce mois ; dernier appel facturé 2 crédits.
+- L'étape d'export a correctement refusé de produire des statistiques : ancienneté Betclic 0,0 jour et 0 résultat vérifié, sous les seuils (>20 jours et >=30 résultats).
+
+### Interprétation opérationnelle
+
+Les 61 344 lignes ne représentent pas 61 344 cotes Betclic : seules 3 lignes ont une identité Betclic prouvée après migration. Les 61 341 lignes historiques restent volontairement non attribuées. Il n'existe donc encore **aucune rencontre Betclic avec les cinq issues complètes**, et aucun échantillon exploitable pour des statistiques ou un calibrage.
+
+Le run est techniquement réussi (tests, collecte, audit, publication), mais le résultat métier de collecte est **PARTIAL** : une capture H-5 n'a ramené que trois issues. Le workflow GitHub affiche néanmoins SUCCESS car le script signale une collecte partielle dans son rapport sans faire échouer le job. Cette différence entre succès technique et complétude métier doit rester visible dans les rapports.
+
+Aucune nouvelle collecte manuelle n'a été déclenchée pour préserver le quota. Le cron de 15 minutes reste le mécanisme de collecte ; les prochains runs doivent augmenter la couverture réelle avant toute analyse statistique.
