@@ -116,8 +116,8 @@ def mark_market_fallback(conn, event_id, phase, attempted_at, requested_markets,
 
 # Wide windows tolerate a delayed 15-minute GitHub Actions run.
 PHASE_WINDOWS = (
-    ("J_MINUS_1", 18 * 60, 30 * 60),
-    ("H_MINUS_5", 4 * 60 + 20, 5 * 60 + 40),
+    ("J_MINUS_1", 17 * 60 + 50, 30 * 60 + 10),
+    ("H_MINUS_5", 4 * 60 + 10, 5 * 60 + 40),
     ("H_MINUS_1", 35, 75),
 )
 
