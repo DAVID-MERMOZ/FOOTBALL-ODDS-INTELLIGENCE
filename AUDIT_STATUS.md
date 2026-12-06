@@ -160,3 +160,16 @@ Le run #98 (ID `47614625122`) a révélé la cause précise de la capture partie
 - 183 crédits restants après ce run.
 
 Un mécanisme de récupération ciblée est maintenant ajouté : si un marché manque, le collecteur demande uniquement ce marché supplémentaire, fusionne la réponse uniquement avec le même bookmaker Betclic et applique un délai minimal de 30 minutes par rencontre/phase. Les deux réponses sont enregistrées comme un seul lot de capture logique. Ce mécanisme doit être confirmé par un run réel avant de conclure à une amélioration de couverture.
+
+
+## Résultat du test de récupération BTTS et protection du quota — 2026-12-06
+
+Le run #100 (ID `47614905192`) a bien exécuté la récupération ciblée de `btts`, mais l'API n'a retourné aucun marché complémentaire pour Erzurum BB – Kocaelispor. Le run #101 (ID `47614917253`) a respecté le délai anti-répétition et n'a pas relancé cette récupération. Les cinq issues restent donc incomplètes pour cette rencontre. Le quota observé après ces passages était de 181 crédits restants.
+
+Le comportement est cohérent avec la documentation The Odds API : les marchés additionnels comme BTTS ne sont disponibles que pour une sélection de bookmakers et de sports, et le endpoint événementiel ne renvoie que les marchés effectivement disponibles. Une absence de BTTS dans la réponse ne doit donc jamais être compensée par une cote d'un autre bookmaker.
+
+Un second garde-fou limite désormais les nouvelles captures partielles :
+- J-1 : nouvelle tentative au plus tôt après 6 heures.
+- H-5 et H-1 : nouvelle tentative au plus tôt après 30 minutes.
+- Une capture complète arrête immédiatement les tentatives pour cette phase.
+Ce réglage protège le quota tout en conservant une nouvelle tentative dans les fenêtres courtes.

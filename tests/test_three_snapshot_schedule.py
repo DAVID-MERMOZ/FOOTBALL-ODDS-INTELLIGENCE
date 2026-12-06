@@ -5,7 +5,7 @@ from snapshot_scheduler import (
     classify_phase, capture_state_key, capture_state_complete, parse_final_score,
     parse_bookmaker_filter, filter_event_bookmakers,
     merge_event_markets, missing_market_keys, market_fallback_due,
-    mark_market_fallback
+    mark_market_fallback, capture_retry_due
 )
 
 UTC = timezone.utc
@@ -137,6 +137,28 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
         mark_market_fallback(conn, "event-1", "H_MINUS_5", now.isoformat(), ["btts"], [])
         self.assertFalse(market_fallback_due(conn, "event-1", "H_MINUS_5", now + timedelta(minutes=15)))
         self.assertTrue(market_fallback_due(conn, "event-1", "H_MINUS_5", now + timedelta(minutes=30)))
+        conn.close()
+
+
+    def test_partial_capture_retry_cooldown_is_phase_aware(self):
+        conn = sqlite3.connect(":memory:")
+        conn.execute("CREATE TABLE sync_state (state_key TEXT PRIMARY KEY, state_value TEXT, updated_at TEXT)")
+        now = datetime(2026, 12, 4, 12, 0, tzinfo=UTC)
+        self.assertTrue(capture_retry_due(conn, "event-1", "H_MINUS_5", now))
+        conn.execute(
+            "INSERT INTO sync_state VALUES(?,?,?)",
+            ("snapshot:event-1:H_MINUS_5",
+             json.dumps({"captured_at": now.isoformat()}), now.isoformat())
+        )
+        self.assertFalse(capture_retry_due(conn, "event-1", "H_MINUS_5", now + timedelta(minutes=15)))
+        self.assertTrue(capture_retry_due(conn, "event-1", "H_MINUS_5", now + timedelta(minutes=30)))
+        conn.execute(
+            "INSERT OR REPLACE INTO sync_state VALUES(?,?,?)",
+            ("snapshot:event-2:J_MINUS_1",
+             json.dumps({"captured_at": now.isoformat()}), now.isoformat())
+        )
+        self.assertFalse(capture_retry_due(conn, "event-2", "J_MINUS_1", now + timedelta(hours=5)))
+        self.assertTrue(capture_retry_due(conn, "event-2", "J_MINUS_1", now + timedelta(hours=6)))
         conn.close()
 
     def test_naive_datetimes_are_treated_as_utc(self):

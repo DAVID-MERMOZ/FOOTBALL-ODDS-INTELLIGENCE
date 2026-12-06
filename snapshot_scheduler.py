@@ -201,6 +201,27 @@ def mark_capture(conn, event_id, phase, captured_at, rows):
         }), utc_now())
     )
 
+def capture_retry_due(conn, event_id, phase, now):
+    """Throttle partial-capture retries while preserving a second chance inside each phase."""
+    row = conn.execute(
+        "SELECT state_value FROM sync_state WHERE state_key=?",
+        (capture_state_key(event_id, phase),)
+    ).fetchone()
+    if not row:
+        return True
+    try:
+        state_value = row["state_value"] if hasattr(row, "keys") else row[0]
+        state = json.loads(state_value)
+        previous = datetime.fromisoformat(state["captured_at"].replace("Z", "+00:00"))
+        if previous.tzinfo is None:
+            previous = previous.replace(tzinfo=timezone.utc)
+        current = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+        cooldown = timedelta(hours=6) if phase == "J_MINUS_1" else timedelta(minutes=30)
+        return current - previous >= cooldown
+    except (KeyError, TypeError, ValueError):
+        return True
+
+
 def parse_final_score(scored):
     """Return verified integer goals only for a completed, well-formed provider event."""
     if not isinstance(scored, dict) or not scored.get("completed"):
@@ -236,7 +257,8 @@ def run():
         "phase_pending_fixtures": {"J_MINUS_1": 0, "H_MINUS_5": 0, "H_MINUS_1": 0},
         "leagues": {}, "fixtures_seen": 0, "fixtures_due": 0,
         "captures_saved": 0, "odds_rows_saved": 0,
-        "already_captured": 0, "incomplete_markets": 0,
+        "already_captured": 0, "capture_retry_skipped_cooldown": 0,
+        "incomplete_markets": 0,
         "capture_diagnostics": [],
         "market_fallbacks_attempted": 0, "market_fallbacks_completed": 0,
         "market_fallbacks_skipped_cooldown": 0, "market_fallback_errors": [],
@@ -288,6 +310,9 @@ def run():
                     continue
                 if has_capture(conn, event_id, phase):
                     report["already_captured"] += 1
+                    continue
+                if not capture_retry_due(conn, event_id, phase, now):
+                    report["capture_retry_skipped_cooldown"] += 1
                     continue
 
                 report["phase_pending_fixtures"][phase] += 1
