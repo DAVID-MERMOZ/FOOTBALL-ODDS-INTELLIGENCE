@@ -260,6 +260,7 @@ def run():
         score_attempted = 0
         score_failed = []
         score_missing_results = []
+        score_pending_leagues = []
         for league_name, sport in leagues.items():
             score_key = f"scores_last_sync:{sport['key']}"
             score_state = conn.execute(
@@ -274,6 +275,8 @@ def run():
             except (TypeError, ValueError):
                 last_sync = None
             if last_sync and now < last_sync:
+                if int(saved.get("failures", 0)) > 0:
+                    score_pending_leagues.append(league_name)
                 continue
 
             score_attempted += 1
@@ -348,7 +351,8 @@ def run():
         report["scores_sync_failed_leagues"] = score_failed
         report["scores_sync_missing_results"] = score_missing_results
         report["scores_sync_missing_leagues"] = missing
-        report["scores_sync_complete"] = not score_failed and not score_missing_results and not missing
+        report["scores_sync_pending_leagues"] = score_pending_leagues
+        report["scores_sync_complete"] = not score_failed and not score_missing_results and not score_pending_leagues and not missing
         conn.commit()
 
         report.update({
