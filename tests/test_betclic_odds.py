@@ -1,5 +1,8 @@
 import unittest
+import sqlite3
 from types import SimpleNamespace
+
+from database import insert_odds
 
 from betclic_odds import find_betclic_match, parse_betclic_match
 
@@ -36,6 +39,24 @@ class BetclicOddsTests(unittest.TestCase):
         self.assertTrue(diag["complete"])
         self.assertTrue(all(r[10]=="betclic_fr" and r[11]=="betclic_public_api" for r in rows))
         self.assertTrue(all(r[12]=="observed_at" for r in rows))
+    def test_insert_odds_persists_source_timestamp_kind(self):
+        conn=sqlite3.connect(":memory:")
+        conn.execute("""CREATE TABLE odds_snapshots(
+            fixture_id INTEGER,bookmaker_id INTEGER,bookmaker_name TEXT,
+            market_key TEXT,selection TEXT,odd REAL,captured_at TEXT,phase TEXT,
+            source_updated_at TEXT,raw_market_name TEXT,bookmaker_key TEXT,
+            source_provider TEXT,source_timestamp_kind TEXT,
+            UNIQUE(fixture_id,bookmaker_name,market_key,selection,odd,captured_at)
+        )""")
+        rows,_=parse_betclic_match(self.fixture,self.match,"2026-12-06T06:07:00Z","H_MINUS_5")
+        inserted=insert_odds(conn,rows)
+        count=conn.execute("SELECT COUNT(*) FROM odds_snapshots").fetchone()[0]
+        kinds={r[0] for r in conn.execute("SELECT DISTINCT source_timestamp_kind FROM odds_snapshots")}
+        self.assertEqual(inserted,5)
+        self.assertEqual(count,5)
+        self.assertEqual(kinds,{"observed_at"})
+        conn.close()
+
     def test_suspended_markets_are_not_used(self):
         match=SimpleNamespace(id=1,name=self.match.name,date=self.match.date,teams=self.match.teams,
             markets=[market("Résultat du match",[("BB Erzurumspor",2.6),("Nul",2.9),("Kocaelispor",2.5)],True),
