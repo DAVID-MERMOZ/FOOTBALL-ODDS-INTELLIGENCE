@@ -288,7 +288,13 @@ def run(session=None, now=None):
                 ).fetchall()
                 league_stats = {"sport_key": sport_key, "rows_seen": 0, "provisional": 0, "matched": 0,
                                 "conflicts": 0, "unmatched_or_ambiguous": 0,
-                                "recent_skipped": 0}
+                                "recent_skipped": 0,
+                                "db_fixture_samples": [
+                                    {"home": x["home_team"], "away": x["away_team"],
+                                     "kickoff_utc": x["kickoff_utc"], "status": x["status_short"]}
+                                    for x in fixtures[:5]
+                                ],
+                                "unmatched_samples": []}
                 for row in reader:
                     league_stats["rows_seen"] += 1
                     score = parse_result_row(row)
@@ -298,6 +304,11 @@ def run(session=None, now=None):
                     if fixture is None:
                         league_stats["unmatched_or_ambiguous"] += 1
                         report["unmatched_or_ambiguous"] += 1
+                        if len(league_stats["unmatched_samples"]) < 5:
+                            league_stats["unmatched_samples"].append({
+                                "date": row.get("date"), "home": row.get("home"),
+                                "away": row.get("away"), "score": [row.get("ft_home"), row.get("ft_away")]
+                            })
                         continue
                     try:
                         match_kickoff = datetime.fromisoformat(
