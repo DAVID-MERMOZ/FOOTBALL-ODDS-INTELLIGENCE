@@ -84,7 +84,7 @@ def save_scores_sync_state(c, now, complete):
     return True
 
 def ensure_columns(c):
-    for t,col in [("fixtures","provider_event_id"),("fixtures","provider_sport_key"),("fixtures","source_provider"),("odds_snapshots","source_provider"),("odds_snapshots","bookmaker_key")]:
+    for t,col in [("fixtures","provider_event_id"),("fixtures","provider_sport_key"),("fixtures","source_provider"),("odds_snapshots","source_provider"),("odds_snapshots","bookmaker_key"),("odds_snapshots","source_timestamp_kind")]:
         if col not in {r[1] for r in c.execute(f"PRAGMA table_info({t})")}:
             c.execute(f"ALTER TABLE {t} ADD COLUMN {col} TEXT")
     c.commit()
