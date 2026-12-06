@@ -39,6 +39,23 @@ def _mark_direct_attempt(conn, fixture_id, phase, now, status, match_id=None):
     )
 
 
+def _final_status(report):
+    """Distinguish fresh captures from a healthy run where all due captures already exist."""
+    if report["captures_complete"]:
+        return "COMPLETED"
+    if report["captures_partial"] or report["errors"] or report["match_not_found"]:
+        return "PARTIAL"
+    if not report["fixtures_due"]:
+        return "NO_ELIGIBLE_FIXTURES"
+    if report["already_complete"] == report["fixtures_due"]:
+        return "ALREADY_COMPLETE"
+    if report["retry_skipped"] and (
+        report["already_complete"] + report["retry_skipped"] == report["fixtures_due"]
+    ):
+        return "RETRY_DEFERRED"
+    return "NO_COMPLETE_CAPTURE"
+
+
 def run(now=None, client=None):
     now = now or datetime.now(timezone.utc)
     conn = connect()
@@ -145,14 +162,7 @@ def run(now=None, client=None):
                 _mark_direct_attempt(conn, fixture["fixture_id"], phase, now, "ERROR", match_id)
                 conn.commit()
 
-        if report["captures_complete"]:
-            report["status"] = "COMPLETED"
-        elif report["captures_partial"] or report["errors"]:
-            report["status"] = "PARTIAL"
-        elif not report["fixtures_due"]:
-            report["status"] = "NO_ELIGIBLE_FIXTURES"
-        else:
-            report["status"] = "NO_COMPLETE_CAPTURE"
+        report["status"] = _final_status(report)
         return _write_report(report)
     finally:
         conn.close()
