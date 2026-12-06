@@ -60,7 +60,7 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
     def test_partial_market_state_is_retried(self):
         self.assertFalse(capture_state_complete('{"markets":["1X2"]}'))
         self.assertFalse(capture_state_complete('{"markets":[]}'))
-        self.assertTrue(capture_state_complete('{"markets":["1X2","BTTS"]}'))
+        self.assertFalse(capture_state_complete('{"markets":["1X2","BTTS"]}'))
 
     def test_market_names_without_all_outcomes_are_not_complete(self):
         from snapshot_scheduler import capture_state_complete
