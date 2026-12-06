@@ -53,6 +53,16 @@ jobs:
         env:
           DB_PATH: data/football_odds.db
         run: python audit_database.py
+      - name: Publish collection and audit diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-odds-diagnostics-${{ github.run_id }}
+          path: |
+            reports/last_collection.json
+            reports/last_audit.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Export statistics only when the existing 20-day gate is satisfied
         if: success()
         env:
