@@ -2,9 +2,7 @@
   "bookmaker_filter": [
     "betclic_fr"
   ],
-  "bookmakers_seen": {
-    "betclic_fr": "Betclic (FR)"
-  },
+  "bookmakers_seen": {},
   "provider": "The Odds API",
   "capture_windows": [
     "J_MINUS_1",
@@ -14,12 +12,12 @@
   "phase_window_fixtures": {
     "J_MINUS_1": 4,
     "H_MINUS_5": 0,
-    "H_MINUS_1": 2
+    "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
     "J_MINUS_1": 0,
     "H_MINUS_5": 0,
-    "H_MINUS_1": 2
+    "H_MINUS_1": 0
   },
   "leagues": {
     "Premier League": {
@@ -30,17 +28,17 @@
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 14,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
-      "events": 11,
+      "events": 10,
       "fixtures_due": 0
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
       "events": 14,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
@@ -53,92 +51,15 @@
       "fixtures_due": 0
     }
   },
-  "fixtures_seen": 75,
-  "fixtures_due": 2,
-  "captures_saved": 2,
-  "odds_rows_saved": 6,
+  "fixtures_seen": 74,
+  "fixtures_due": 0,
+  "captures_saved": 0,
+  "odds_rows_saved": 0,
   "already_captured": 2,
   "capture_retry_skipped_cooldown": 2,
-  "incomplete_markets": 2,
-  "capture_diagnostics": [
-    {
-      "fixture_id": -131141817487898762,
-      "provider_event_id": "93deed2cc6f80d75270abbb13437c51c",
-      "league": "La Liga",
-      "home_team": "Getafe",
-      "away_team": "Valencia",
-      "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T16:18:09+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -592330472842717878,
-      "provider_event_id": "7c5bfc26c8bcf7406d9ef8aa7dda19f1",
-      "league": "Serie A",
-      "home_team": "Juventus",
-      "away_team": "Udinese",
-      "phase": "H_MINUS_1",
-      "captured_at": "2026-12-06T16:18:10+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    }
-  ],
-  "market_fallbacks_attempted": 2,
+  "incomplete_markets": 0,
+  "capture_diagnostics": [],
+  "market_fallbacks_attempted": 0,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -148,10 +69,7 @@
   "score_results_saved": 0,
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
-  "warnings": [
-    "La Liga Getafe - Valencia: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Serie A Juventus - Udinese: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
-  ],
+  "warnings": [],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
   "scores_sync_failed_leagues": [],
@@ -159,9 +77,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 11,
+  "api_calls": 7,
   "credits_remaining": 134,
   "credits_used_month": 366,
   "last_call_cost": 0,
-  "status": "PARTIAL"
+  "status": "SUCCESS"
 }
