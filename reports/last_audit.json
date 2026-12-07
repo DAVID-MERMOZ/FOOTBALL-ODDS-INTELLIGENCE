@@ -51,7 +51,7 @@
   "verified_final_results_with_complete_betclic_capture": 0,
   "provisional_open_matchday_results_not_used_for_model_metrics": 0,
   "result_crosscheck_status_counts": {
-    "MATCHED": 1
+    "MATCHED": 5
   },
   "legacy_verified_results_without_source_attribution": 0,
   "betclic_duplicate_groups": 0,
