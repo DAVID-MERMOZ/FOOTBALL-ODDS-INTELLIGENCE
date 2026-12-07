@@ -349,3 +349,29 @@ La collecte The Odds API a effectué 11 appels ; le rapport du fournisseur indiq
 Priorités : (1) laisser le cron compléter les fenêtres J-1/H-5/H-1 sans dupliquer les captures ; (2) diagnostiquer au prochain passage éligible pourquoi le backfill Open Matchday reste sans résultats importés ; (3) suivre les 34 résultats The Odds API et les futures captures complètes Betclic sans mélanger les sources ; (4) n'ouvrir les statistiques qu'après les seuils réels. Les données historiques non classifiées ne doivent pas être réattribuées sans preuve.
 
 **Verdict actualisé : COLLECTE AUTOMATISÉE ACTIVE, COUVERTURE BETCLIC EN PROGRESSION, BACKFILL HISTORIQUE NON TERMINÉ, VALIDATION STATISTIQUE BLOQUÉE PAR INSUFFISANCE D'ÉCHANTILLON.**
+
+
+## Correctif parser Betclic 1X2 — 2026-12-07 13:42 UTC
+
+Analyse du diagnostic réel du run #163 (ID `47812370280`) : pour Kasimpasa–Goztepe, le flux Betclic listait bien le marché `Résultat du match (t. rég)`, mais le parseur n'avait retenu que le marché BTTS et n'avait sauvegardé que 2 sélections. Le diagnostic historique ne contenait pas les libellés des sélections, donc la cause exacte n'était pas prouvable ; l'une des causes plausibles était un format de sélections `1/N/2` non reconnu.
+
+Correctif livré et fusionné après tests :
+- PR #4 fusionnée dans `main` : https://github.com/DAVID-MERMOZ/FOOTBALL-ODDS-INTELLIGENCE/pull/4
+- Commit de merge : `68af2c02ce9ebe556c3aa0609672120be66431cd`.
+- Le parseur reconnaît maintenant les libellés compacts `1`, `N`, `2`, ainsi que `Domicile`, `Extérieur`, `Home`, `Away`, en conservant les contrôles de cote, de doublon, de trois issues et de marché suspendu.
+- Le diagnostic expose maintenant le nombre de sélections et les libellés des marchés 1X2, pour identifier la cause d'un rejet si le problème persiste.
+- Test de régression dédié aux libellés `1/N/2` ajouté.
+- CI hors ligne : les trois checks observés sur le commit de tête ont terminé SUCCESS. Aucun crédit The Odds API n'a été consommé par ces tests.
+- Aucune base SQLite, archive de données ni cadence de workflow n'a été modifiée.
+
+Le correctif est déployé dans le code de `main`, mais son efficacité sur un flux Betclic réel reste à confirmer par une prochaine collecte planifiée. Ne pas annoncer la capture 1X2 réparée avant d'observer un nouveau diagnostic complet.
+
+## Clarification du backfill historique — 2026-12-07
+
+L'audit du code montre que `result_backfill.py` ne crée pas de nouvelles fixtures historiques : il télécharge les résultats Open Matchday puis cherche une correspondance parmi les fixtures déjà présentes dans la base. Il peut donc compléter ou recouper les scores de rencontres déjà archivées, mais ne peut pas augmenter à lui seul le nombre de rencontres historiques qui possèdent des cotes pré-match. Cette limite est structurelle et explique pourquoi une source de résultats historique ne suffit pas à créer un jeu de données de backtesting Betclic.
+
+Le statut `CHECK_COOLDOWN` constaté au run #164 signifie seulement que le contrôle de cette source avait déjà été effectué dans les six heures précédentes. Le build public observé pendant l'audit indiquait `generated_utc=2026-12-07T07:11:58Z`, avec 140 résultats Premier League, 150 La Liga, 108 Bundesliga, 138 Serie A et 117 Ligue 1, et les métadonnées des six compétitions sans erreur bloquante. Cela confirme que le dépôt source publie des résultats historiques, mais ne prouve pas qu'ils correspondent aux 118 fixtures déjà stockées.
+
+Conséquence pour la suite : garder ce backfill comme mécanisme de cross-check des fixtures existantes ; pour augmenter le volume de backtesting, il faudra une source historique de cotes pré-match avec identité bookmaker Betclic et timestamps de capture vérifiables. Des résultats seuls ne peuvent pas reconstituer des cotes J-1/H-5/H-1.
+
+**Statut du correctif : FUSIONNÉ ET TESTÉ ; VALIDATION EN PRODUCTION EN ATTENTE DU PROCHAIN FLUX RÉEL.**
