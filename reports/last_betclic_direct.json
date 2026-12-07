@@ -4,24 +4,16 @@
   "mode": "read_only_odds_collection",
   "status": "PARTIAL",
   "fixtures_checked": 53,
-  "fixtures_due": 4,
+  "fixtures_due": 2,
   "matches_found": 1,
   "captures_complete": 0,
   "captures_partial": 1,
   "rows_saved": 2,
-  "already_complete": 2,
+  "already_complete": 1,
   "retry_skipped": 0,
-  "match_not_found": 1,
+  "match_not_found": 0,
   "errors": [],
   "diagnostics": [
-    {
-      "fixture_id": -592306028591452127,
-      "phase": "J_MINUS_1",
-      "home_team": "Viborg FF",
-      "away_team": "SonderjyskE",
-      "kickoff_utc": "2026-12-07T18:00:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
     {
       "match_id": 1288136117215232,
       "match_name": "Séville - Malaga",
@@ -50,7 +42,7 @@
       "complete": false,
       "fixture_id": -559032851989281072,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-06T23:16:03+00:00",
+      "captured_at": "2026-12-07T00:12:44+00:00",
       "rows_inserted": 2
     }
   ]
