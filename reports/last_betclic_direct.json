@@ -2,16 +2,16 @@
   "provider": "betclic_public_api",
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
-  "status": "PARTIAL",
+  "status": "COMPLETED",
   "fixtures_checked": 53,
-  "fixtures_due": 1,
-  "matches_found": 1,
-  "captures_complete": 0,
+  "fixtures_due": 3,
+  "matches_found": 2,
+  "captures_complete": 1,
   "captures_partial": 1,
-  "rows_saved": 2,
+  "rows_saved": 7,
   "already_complete": 0,
   "retry_skipped": 0,
-  "match_not_found": 0,
+  "match_not_found": 1,
   "errors": [],
   "diagnostics": [
     {
@@ -41,8 +41,47 @@
       "complete": false,
       "fixture_id": -234306767059452094,
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-07T11:40:54+00:00",
+      "captured_at": "2026-12-07T12:39:28+00:00",
       "rows_inserted": 2
+    },
+    {
+      "match_id": 1288119850668032,
+      "match_name": "Venezia - Sassuolo",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-07T17:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Venezia",
+        "Total de buts (t. rég) - Sassuolo",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -532549910302963743,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-07T12:39:35+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "fixture_id": -592306028591452127,
+      "phase": "H_MINUS_5",
+      "home_team": "Viborg FF",
+      "away_team": "SonderjyskE",
+      "kickoff_utc": "2026-12-07T18:00:00Z",
+      "status": "MATCH_NOT_FOUND"
     }
   ]
 }
