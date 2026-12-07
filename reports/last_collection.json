@@ -13,13 +13,13 @@
   ],
   "phase_window_fixtures": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 2,
-    "H_MINUS_1": 0
+    "H_MINUS_5": 0,
+    "H_MINUS_1": 1
   },
   "phase_pending_fixtures": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 2,
-    "H_MINUS_1": 0
+    "H_MINUS_5": 0,
+    "H_MINUS_1": 1
   },
   "leagues": {
     "Premier League": {
@@ -30,7 +30,7 @@
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 21,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
@@ -54,59 +54,21 @@
     }
   },
   "fixtures_seen": 100,
-  "fixtures_due": 2,
-  "captures_saved": 2,
-  "odds_rows_saved": 6,
+  "fixtures_due": 1,
+  "captures_saved": 1,
+  "odds_rows_saved": 3,
   "already_captured": 0,
   "capture_retry_skipped_cooldown": 0,
-  "incomplete_markets": 2,
+  "incomplete_markets": 1,
   "capture_diagnostics": [
     {
-      "fixture_id": -559032851989281072,
-      "provider_event_id": "dce7c3c907eb304c1884dc9f87ecda2f",
-      "league": "La Liga",
-      "home_team": "Sevilla",
-      "away_team": "Málaga",
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-07T15:16:50+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -370466792956075574,
-      "provider_event_id": "e14f8c52d44db0f33abb0c108145fb09",
+      "fixture_id": -532549910302963743,
+      "provider_event_id": "b179b898dfd55412a2e75dfe42752adc",
       "league": "Serie A",
-      "home_team": "Fiorentina",
-      "away_team": "Cagliari",
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-07T15:16:50+00:00",
+      "home_team": "Venezia",
+      "away_team": "Sassuolo",
+      "phase": "H_MINUS_1",
+      "captured_at": "2026-12-07T16:32:33+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -138,7 +100,7 @@
       }
     }
   ],
-  "market_fallbacks_attempted": 2,
+  "market_fallbacks_attempted": 1,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -149,8 +111,7 @@
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
   "warnings": [
-    "La Liga Sevilla - Málaga: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Serie A Fiorentina - Cagliari: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+    "Serie A Venezia - Sassuolo: capture H_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
   ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
@@ -159,9 +120,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 11,
-  "credits_remaining": 126,
-  "credits_used_month": 374,
+  "api_calls": 9,
+  "credits_remaining": 125,
+  "credits_used_month": 375,
   "last_call_cost": 0,
   "status": "PARTIAL"
 }
