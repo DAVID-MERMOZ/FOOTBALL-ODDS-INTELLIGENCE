@@ -310,3 +310,42 @@ Le collecteur post-PR #3 `47617263280` s'est terminé avec SUCCESS :
 - Tests, audit, export protégé et publication des rapports : étapes terminées avec succès.
 
 Le succès de ce run confirme que les deux captures complètes restent archivées et que le collecteur ne les duplique pas. La collecte de J-1 et H-1 doit encore se produire dans leurs fenêtres respectives ; aucun résultat Betclic complet n'est encore disponible pour le backtesting.
+
+
+## Audit opérationnel actualisé — 2026-12-07 12:39 UTC
+
+Run GitHub Actions : [47822233888](https://github.com/DAVID-MERMOZ/FOOTBALL-ODDS-INTELLIGENCE/actions/runs/47822233888), job `collect`, terminé SUCCESS. Les étapes de collecte, backfill, audit, export protégé et publication de l'archive ont toutes abouti. Le succès du workflow ne signifie pas que chaque fixture est complète : les statuts métier sont détaillés ci-dessous.
+
+### Collecte directe Betclic
+
+- Fournisseur : `betclic_public_api`; bookmaker : `betclic_fr`; mode lecture seule.
+- 53 fixtures examinées, 3 dues, 2 événements retrouvés.
+- 1 capture complète, 1 capture partielle, 1 match introuvable.
+- 7 lignes sauvegardées : 5 pour Venezia–Sassuolo (H-5, capture complète) et 2 pour Kasimpasa–Goztepe (H-5, BTTS seulement, capture partielle).
+- Viborg FF–SonderjyskE n'a pas été retrouvé sur Betclic.
+- 0 erreur technique du collecteur.
+
+### Archive SQLite après le run
+
+- `integrity_check=ok` ; 118 fixtures.
+- 61 687 lignes toutes sources, dont 346 lignes Betclic identifiées et 61 341 lignes historiques non classifiées préservées.
+- Lignes Betclic par source : 205 `betclic_public_api`, 141 `the_odds_api`.
+- Lignes Betclic par phase : J-1 72, H-5 187, H-1 87.
+- Captures complètes fixture/phase (mêmes 5 sélections, même bookmaker, source, phase et timestamp) : J-1 2 ; H-5 14 ; H-1 9 ; total 25.
+- 0 fixture avec les trois phases complètes ; 0 résultat final vérifié associé à une capture Betclic complète.
+- 34 résultats finaux vérifiés par The Odds API ; ils ne sont pas encore liés à une capture Betclic complète.
+- 5 rapprochements de contrôle marqués MATCHED ; 0 groupe de doublons Betclic.
+
+### Résultats historiques et limites
+
+Le backfill `open-matchday` était en `CHECK_COOLDOWN` : aucun nouveau résultat provisoire ni rapprochement n'a été traité lors de ce run. Ce statut signifie que la vérification périodique n'était pas encore due ; il ne prouve pas que l'archive externe est vide ou que la récupération est terminée.
+
+L'export statistique a correctement refusé de produire des métriques : ancienneté de collecte Betclic 1,3 jour (seuil >20 jours) et 0 résultat Betclic vérifié (minimum 30). Le moteur reste donc en `INSUFFICIENT_SAMPLE`. Aucun Brier, log-loss, calibration ou CLV ne peut être revendiqué.
+
+### Quota et prochaine priorité
+
+La collecte The Odds API a effectué 11 appels ; le rapport du fournisseur indique 128 crédits restants et 372 utilisés ce mois. Une capture H-5 Kasimpasa–Goztepe est restée partielle côté The Odds API car les marchés cumulés étaient insuffisants ; le prochain passage planifié pourra réessayer selon les garde-fous existants. Ne pas forcer de collecte manuelle payante.
+
+Priorités : (1) laisser le cron compléter les fenêtres J-1/H-5/H-1 sans dupliquer les captures ; (2) diagnostiquer au prochain passage éligible pourquoi le backfill Open Matchday reste sans résultats importés ; (3) suivre les 34 résultats The Odds API et les futures captures complètes Betclic sans mélanger les sources ; (4) n'ouvrir les statistiques qu'après les seuils réels. Les données historiques non classifiées ne doivent pas être réattribuées sans preuve.
+
+**Verdict actualisé : COLLECTE AUTOMATISÉE ACTIVE, COUVERTURE BETCLIC EN PROGRESSION, BACKFILL HISTORIQUE NON TERMINÉ, VALIDATION STATISTIQUE BLOQUÉE PAR INSUFFISANCE D'ÉCHANTILLON.**
