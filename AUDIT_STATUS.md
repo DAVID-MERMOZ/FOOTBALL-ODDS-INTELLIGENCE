@@ -375,3 +375,16 @@ Le statut `CHECK_COOLDOWN` constaté au run #164 signifie seulement que le contr
 Conséquence pour la suite : garder ce backfill comme mécanisme de cross-check des fixtures existantes ; pour augmenter le volume de backtesting, il faudra une source historique de cotes pré-match avec identité bookmaker Betclic et timestamps de capture vérifiables. Des résultats seuls ne peuvent pas reconstituer des cotes J-1/H-5/H-1.
 
 **Statut du correctif : FUSIONNÉ ET TESTÉ ; VALIDATION EN PRODUCTION EN ATTENTE DU PROCHAIN FLUX RÉEL.**
+
+
+## Premier run après fusion du correctif — 2026-12-07 13:41 UTC
+
+Run #165 : `47833221277`, commit de code audité `68af2c02ce9ebe556c3aa0609672120be66431cd`, workflow SUCCESS.
+
+- Tests hors ligne, collecte, audit, publication des diagnostics et archivage terminés sans erreur technique.
+- The Odds API : 7 appels, 128 crédits restants, 372 crédits utilisés ce mois, 0 capture enregistrée dans ce passage. Le quota restant est inchangé par rapport au précédent audit.
+- Collecteur direct Betclic : 53 fixtures vérifiées, 1 fixture due, match Viborg FF–SonderjyskE introuvable sur Betclic ; 0 capture complète ou partielle, 0 ligne ajoutée. Le parseur corrigé n'a donc pas reçu de nouveau match à analyser : son comportement sur des libellés réels `1/N/2` reste non confirmé en production.
+- Backfill : `NO_NEW_BUILD`, build déjà traité `2026-12-07T07:11:58Z`, aucune nouvelle donnée provisoire.
+- Archive : 118 fixtures ; 61 687 lignes totales ; 346 lignes Betclic identifiées ; 61 341 anciennes lignes non classifiées conservées ; 25 captures fixture/phase complètes (J-1 2, H-5 14, H-1 9) ; 0 fixture avec les trois phases ; 0 résultat final vérifié lié à une capture Betclic complète ; 34 résultats vérifiés The Odds API ; doublons Betclic 0 ; intégrité SQLite OK.
+
+Interprétation : le code correctif est en place et les tests passent, mais le run post-fusion n'a pas validé le parseur en conditions réelles car le match dû n'a pas été trouvé. La collecte The Odds API n'a pas augmenté la couverture au cours de ce passage. Garder le prochain contrôle sur une rencontre Betclic effectivement retrouvée, puis vérifier dans `market_selection_diagnostics` les libellés et la complétude des cinq issues avant de conclure.
