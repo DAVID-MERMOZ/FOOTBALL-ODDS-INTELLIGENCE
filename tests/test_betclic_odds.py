@@ -39,6 +39,27 @@ class BetclicOddsTests(unittest.TestCase):
         self.assertTrue(diag["complete"])
         self.assertTrue(all(r[10]=="betclic_fr" and r[11]=="betclic_public_api" for r in rows))
         self.assertTrue(all(r[12]=="observed_at" for r in rows))
+    def test_parser_accepts_numeric_1n2_labels(self):
+        numeric = SimpleNamespace(
+            id=7, name=self.match.name, competition=self.match.competition,
+            date=self.match.date, teams=self.match.teams,
+            markets=[
+                market("Résultat du match (t. rég)", [("1",2.10),("N",3.20),("2",3.60)]),
+                market("Les 2 équipes marquent (t. rég)", [("Oui",1.80),("Non",1.95)])
+            ])
+        rows, diag = parse_betclic_match(
+            self.fixture, numeric, "2026-12-06T06:07:00Z", "H_MINUS_5"
+        )
+        self.assertEqual(len(rows), 5)
+        self.assertEqual({(r[3],r[4],r[5]) for r in rows},
+            {("1X2","1",2.10),("1X2","X",3.20),("1X2","2",3.60),
+             ("BTTS","YES",1.80),("BTTS","NO",1.95)})
+        self.assertTrue(diag["complete"])
+        self.assertEqual(
+            diag["market_selection_diagnostics"][0]["selection_labels"],
+            ["1", "N", "2"]
+        )
+
     def test_insert_odds_persists_source_timestamp_kind(self):
         conn=sqlite3.connect(":memory:")
         conn.execute("""CREATE TABLE odds_snapshots(

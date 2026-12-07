@@ -63,8 +63,14 @@ def _map_1x2(market, fixture):
     mapped = {}
     for selection in selections:
         compact = _compact(selection.name)
-        if compact in ("nul", "matchnul", "draw", "tie", "x"):
+        # Betclic's public feed can expose either team names or compact 1/N/2
+        # labels for the same three-way result market.
+        if compact in ("nul", "n", "matchnul", "draw", "tie", "x"):
             key = "X"
+        elif compact in ("1", "domicile", "home"):
+            key = "1"
+        elif compact in ("2", "exterieur", "away"):
+            key = "2"
         elif team_similarity(selection.name, fixture["home_team"]) >= 0.88:
             key = "1"
         elif team_similarity(selection.name, fixture["away_team"]) >= 0.88:
@@ -152,6 +158,19 @@ def parse_betclic_match(fixture, match, captured_at, phase):
         "competition": getattr(match, "competition", None),
         "match_date": getattr(match, "date", None),
         "markets_seen": [getattr(m, "name", "") for m in markets],
+        "market_selection_diagnostics": [
+            {
+                "name": getattr(m, "name", ""),
+                "suspended": bool(getattr(m, "suspended", False)),
+                "selection_count": len(getattr(m, "selections", []) or []),
+                "selection_labels": [
+                    str(getattr(selection, "name", ""))
+                    for selection in (getattr(m, "selections", []) or [])
+                ],
+            }
+            for m in markets
+            if "resultat" in _compact(getattr(m, "name", "")) or "vainqueur" in _compact(getattr(m, "name", ""))
+        ],
         "markets_selected": chosen,
         "complete": len(rows) == 5
     }
