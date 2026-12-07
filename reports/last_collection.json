@@ -2,7 +2,9 @@
   "bookmaker_filter": [
     "betclic_fr"
   ],
-  "bookmakers_seen": {},
+  "bookmakers_seen": {
+    "betclic_fr": "Betclic (FR)"
+  },
   "provider": "The Odds API",
   "capture_windows": [
     "J_MINUS_1",
@@ -11,12 +13,12 @@
   ],
   "phase_window_fixtures": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 0,
+    "H_MINUS_5": 1,
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
     "J_MINUS_1": 0,
-    "H_MINUS_5": 0,
+    "H_MINUS_5": 1,
     "H_MINUS_1": 0
   },
   "leagues": {
@@ -48,18 +50,57 @@
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
       "events": 10,
-      "fixtures_due": 0
+      "fixtures_due": 1
     }
   },
   "fixtures_seen": 100,
-  "fixtures_due": 0,
-  "captures_saved": 0,
-  "odds_rows_saved": 0,
+  "fixtures_due": 1,
+  "captures_saved": 1,
+  "odds_rows_saved": 3,
   "already_captured": 0,
   "capture_retry_skipped_cooldown": 0,
-  "incomplete_markets": 0,
-  "capture_diagnostics": [],
-  "market_fallbacks_attempted": 0,
+  "incomplete_markets": 1,
+  "capture_diagnostics": [
+    {
+      "fixture_id": -234306767059452094,
+      "provider_event_id": "151b28716c53b3d5493e572e3825abb9",
+      "league": "Süper Lig",
+      "home_team": "Kasimpasa SK",
+      "away_team": "Goztepe",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-07T11:40:47+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    }
+  ],
+  "market_fallbacks_attempted": 1,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -69,7 +110,9 @@
   "score_results_saved": 0,
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
-  "warnings": [],
+  "warnings": [
+    "Süper Lig Kasimpasa SK - Goztepe: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+  ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
   "scores_sync_failed_leagues": [],
@@ -77,9 +120,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 7,
-  "credits_remaining": 131,
-  "credits_used_month": 369,
+  "api_calls": 9,
+  "credits_remaining": 130,
+  "credits_used_month": 370,
   "last_call_cost": 0,
-  "status": "SUCCESS"
+  "status": "PARTIAL"
 }
