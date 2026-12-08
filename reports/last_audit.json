@@ -57,9 +57,10 @@
     "the_odds_api": 34
   },
   "verified_final_results_with_complete_betclic_capture": 0,
-  "provisional_open_matchday_results_not_used_for_model_metrics": 0,
+  "provisional_open_matchday_results_not_used_for_model_metrics": 8,
   "result_crosscheck_status_counts": {
-    "MATCHED": 5
+    "MATCHED": 20,
+    "PROVISIONAL": 8
   },
   "legacy_verified_results_without_source_attribution": 0,
   "betclic_duplicate_groups": 0,
