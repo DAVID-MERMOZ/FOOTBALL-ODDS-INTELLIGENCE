@@ -27,7 +27,7 @@
     },
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
-      "events": 20,
+      "events": 21,
       "fixtures_due": 0
     },
     "Bundesliga": {
@@ -51,7 +51,7 @@
       "fixtures_due": 0
     }
   },
-  "fixtures_seen": 105,
+  "fixtures_seen": 106,
   "fixtures_due": 0,
   "captures_saved": 0,
   "odds_rows_saved": 0,
