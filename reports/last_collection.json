@@ -42,7 +42,7 @@
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
-      "events": 9,
+      "events": 18,
       "fixtures_due": 0
     },
     "Süper Lig": {
@@ -51,7 +51,7 @@
       "fixtures_due": 0
     }
   },
-  "fixtures_seen": 96,
+  "fixtures_seen": 105,
   "fixtures_due": 0,
   "captures_saved": 0,
   "odds_rows_saved": 0,
