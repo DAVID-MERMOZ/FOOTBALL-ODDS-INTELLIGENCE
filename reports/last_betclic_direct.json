@@ -2,16 +2,25 @@
   "provider": "betclic_public_api",
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
-  "status": "NO_ELIGIBLE_FIXTURES",
-  "fixtures_checked": 48,
-  "fixtures_due": 0,
+  "status": "PARTIAL",
+  "fixtures_checked": 49,
+  "fixtures_due": 1,
   "matches_found": 0,
   "captures_complete": 0,
   "captures_partial": 0,
   "rows_saved": 0,
   "already_complete": 0,
   "retry_skipped": 0,
-  "match_not_found": 0,
+  "match_not_found": 1,
   "errors": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "fixture_id": -742316907534908349,
+      "phase": "J_MINUS_1",
+      "home_team": "Çorum FK",
+      "away_team": "Amed SK",
+      "kickoff_utc": "2026-12-11T17:00:00Z",
+      "status": "MATCH_NOT_FOUND"
+    }
+  ]
 }
