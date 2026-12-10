@@ -2,9 +2,7 @@
   "bookmaker_filter": [
     "betclic_fr"
   ],
-  "bookmakers_seen": {
-    "betclic_fr": "Betclic (FR)"
-  },
+  "bookmakers_seen": {},
   "provider": "The Odds API",
   "capture_windows": [
     "J_MINUS_1",
@@ -17,7 +15,7 @@
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
-    "J_MINUS_1": 4,
+    "J_MINUS_1": 0,
     "H_MINUS_5": 0,
     "H_MINUS_1": 0
   },
@@ -30,22 +28,22 @@
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 20,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
       "events": 18,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
       "events": 20,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
       "events": 18,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
@@ -54,167 +52,14 @@
     }
   },
   "fixtures_seen": 105,
-  "fixtures_due": 4,
-  "captures_saved": 4,
-  "odds_rows_saved": 12,
-  "already_captured": 0,
-  "capture_retry_skipped_cooldown": 1,
-  "incomplete_markets": 4,
-  "capture_diagnostics": [
-    {
-      "fixture_id": -756545848839528995,
-      "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
-      "league": "La Liga",
-      "home_team": "Elche CF",
-      "away_team": "Sevilla",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-10T13:57:33+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -481132703856704035,
-      "provider_event_id": "dd58d91fd38ea068041fc37be366c5eb",
-      "league": "Bundesliga",
-      "home_team": "Hamburger SV",
-      "away_team": "FC Schalke 04",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-10T13:57:33+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -1092851800831988570,
-      "provider_event_id": "1b63a3566be0565c98f62582f98a34e3",
-      "league": "Serie A",
-      "home_team": "Udinese",
-      "away_team": "Frosinone",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-10T13:57:34+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -996817237934536588,
-      "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
-      "league": "Ligue 1",
-      "home_team": "Auxerre",
-      "away_team": "Toulouse",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-10T13:57:34+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    }
-  ],
-  "market_fallbacks_attempted": 4,
+  "fixtures_due": 0,
+  "captures_saved": 0,
+  "odds_rows_saved": 0,
+  "already_captured": 2,
+  "capture_retry_skipped_cooldown": 3,
+  "incomplete_markets": 0,
+  "capture_diagnostics": [],
+  "market_fallbacks_attempted": 0,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -224,12 +69,7 @@
   "score_results_saved": 0,
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
-  "warnings": [
-    "La Liga Elche CF - Sevilla: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Bundesliga Hamburger SV - FC Schalke 04: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Serie A Udinese - Frosinone: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Ligue 1 Auxerre - Toulouse: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
-  ],
+  "warnings": [],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
   "scores_sync_failed_leagues": [],
@@ -237,9 +77,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 15,
+  "api_calls": 7,
   "credits_remaining": 107,
   "credits_used_month": 393,
   "last_call_cost": 0,
-  "status": "PARTIAL"
+  "status": "SUCCESS"
 }

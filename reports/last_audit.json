@@ -1,27 +1,27 @@
 {
   "integrity_check": "ok",
   "fixtures_total_all_sources": 119,
-  "odds_rows_total_all_sources": 61745,
-  "odds_rows_betclic_only": 404,
+  "odds_rows_total_all_sources": 61749,
+  "odds_rows_betclic_only": 408,
   "legacy_or_unclassified_rows_preserved": 61341,
   "betclic_rows_by_phase_and_source": {
     "H_MINUS_1|betclic_public_api": 61,
     "H_MINUS_5|betclic_public_api": 101,
-    "J_MINUS_1|betclic_public_api": 74,
+    "J_MINUS_1|betclic_public_api": 78,
     "H_MINUS_1|the_odds_api": 42,
     "H_MINUS_5|the_odds_api": 99,
     "J_MINUS_1|the_odds_api": 27
   },
   "betclic_rows_by_source": {
-    "betclic_public_api": 236,
+    "betclic_public_api": 240,
     "the_odds_api": 168
   },
   "betclic_source_timestamp_kinds": {
-    "observed_at": 236,
+    "observed_at": 240,
     "provider_updated_at": 168
   },
   "betclic_rows_by_phase": {
-    "J_MINUS_1": 101,
+    "J_MINUS_1": 105,
     "H_MINUS_5": 200,
     "H_MINUS_1": 103
   },
