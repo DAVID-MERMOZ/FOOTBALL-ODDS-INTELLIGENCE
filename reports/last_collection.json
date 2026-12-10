@@ -2,9 +2,7 @@
   "bookmaker_filter": [
     "betclic_fr"
   ],
-  "bookmakers_seen": {
-    "betclic_fr": "Betclic (FR)"
-  },
+  "bookmakers_seen": {},
   "provider": "The Odds API",
   "capture_windows": [
     "J_MINUS_1",
@@ -17,7 +15,7 @@
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
-    "J_MINUS_1": 1,
+    "J_MINUS_1": 0,
     "H_MINUS_5": 0,
     "H_MINUS_1": 0
   },
@@ -50,57 +48,18 @@
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
       "events": 9,
-      "fixtures_due": 1
+      "fixtures_due": 0
     }
   },
   "fixtures_seen": 105,
-  "fixtures_due": 1,
-  "captures_saved": 1,
-  "odds_rows_saved": 3,
+  "fixtures_due": 0,
+  "captures_saved": 0,
+  "odds_rows_saved": 0,
   "already_captured": 2,
-  "capture_retry_skipped_cooldown": 2,
-  "incomplete_markets": 1,
-  "capture_diagnostics": [
-    {
-      "fixture_id": -742316907534908349,
-      "provider_event_id": "7d708975904b236fd85b683792334805",
-      "league": "Süper Lig",
-      "home_team": "Çorum FK",
-      "away_team": "Amed SK",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-10T18:38:44+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    }
-  ],
-  "market_fallbacks_attempted": 1,
+  "capture_retry_skipped_cooldown": 3,
+  "incomplete_markets": 0,
+  "capture_diagnostics": [],
+  "market_fallbacks_attempted": 0,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -110,9 +69,7 @@
   "score_results_saved": 0,
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
-  "warnings": [
-    "Süper Lig Çorum FK - Amed SK: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
-  ],
+  "warnings": [],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
   "scores_sync_failed_leagues": [],
@@ -120,9 +77,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 9,
+  "api_calls": 7,
   "credits_remaining": 106,
   "credits_used_month": 394,
   "last_call_cost": 0,
-  "status": "PARTIAL"
+  "status": "SUCCESS"
 }
