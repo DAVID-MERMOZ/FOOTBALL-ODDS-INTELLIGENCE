@@ -4,24 +4,16 @@
   "mode": "read_only_odds_collection",
   "status": "PARTIAL",
   "fixtures_checked": 49,
-  "fixtures_due": 5,
+  "fixtures_due": 4,
   "matches_found": 2,
   "captures_complete": 0,
   "captures_partial": 2,
   "rows_saved": 4,
   "already_complete": 2,
   "retry_skipped": 0,
-  "match_not_found": 1,
+  "match_not_found": 0,
   "errors": [],
   "diagnostics": [
-    {
-      "fixture_id": -742316907534908349,
-      "phase": "J_MINUS_1",
-      "home_team": "Çorum FK",
-      "away_team": "Amed SK",
-      "kickoff_utc": "2026-12-11T17:00:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
     {
       "match_id": 1294287351336960,
       "match_name": "AJ Auxerre - Toulouse FC",
@@ -85,7 +77,7 @@
       "complete": false,
       "fixture_id": -996817237934536588,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-10T22:48:09+00:00",
+      "captured_at": "2026-12-10T23:59:39+00:00",
       "rows_inserted": 2
     },
     {
@@ -150,7 +142,7 @@
       "complete": false,
       "fixture_id": -756545848839528995,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-10T22:48:15+00:00",
+      "captured_at": "2026-12-10T23:59:45+00:00",
       "rows_inserted": 2
     }
   ]
