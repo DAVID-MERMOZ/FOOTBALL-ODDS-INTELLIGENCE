@@ -2,13 +2,13 @@
   "provider": "betclic_public_api",
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
-  "status": "PARTIAL",
+  "status": "COMPLETED",
   "fixtures_checked": 49,
-  "fixtures_due": 1,
-  "matches_found": 0,
-  "captures_complete": 0,
-  "captures_partial": 0,
-  "rows_saved": 0,
+  "fixtures_due": 5,
+  "matches_found": 4,
+  "captures_complete": 2,
+  "captures_partial": 2,
+  "rows_saved": 14,
   "already_complete": 0,
   "retry_skipped": 0,
   "match_not_found": 1,
@@ -21,6 +21,269 @@
       "away_team": "Amed SK",
       "kickoff_utc": "2026-12-11T17:00:00Z",
       "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "match_id": 1294347759804416,
+      "match_name": "Hamburger SV - Schalke 04",
+      "competition": "Allemagne Bundesliga",
+      "match_date": "2026-12-11T19:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Hamburger SV",
+        "Total de buts (t. rég) - Schalke 04",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Hamburger SV",
+            "Nul",
+            "Schalke 04"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "Hamburger SV",
+            "Schalke 04"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Hamburger SV",
+            "Nul",
+            "Schalke 04",
+            "Hamburger SV",
+            "Nul",
+            "Schalke 04"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -481132703856704035,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-10T13:57:59+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "match_id": 1294233965203456,
+      "match_name": "Udinese - Frosinone",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-11T19:45:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Udinese",
+        "Total de buts (t. rég) - Frosinone",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Udinese",
+            "Nul",
+            "Frosinone"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "Udinese",
+            "Frosinone"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Udinese",
+            "Nul",
+            "Frosinone",
+            "Udinese",
+            "Nul",
+            "Frosinone"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -1092851800831988570,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-10T13:58:12+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "match_id": 1294287351336960,
+      "match_name": "AJ Auxerre - Toulouse FC",
+      "competition": "Ligue 1 McDonald’s®",
+      "match_date": "2026-12-11T19:45:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Le duo marque + de 1,5 buts",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - AJ Auxerre",
+        "Total de buts (t. rég) - Toulouse FC",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "AJ Auxerre",
+            "Nul",
+            "Toulouse FC"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "AJ Auxerre",
+            "Toulouse FC"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "AJ Auxerre",
+            "Nul",
+            "Toulouse FC",
+            "AJ Auxerre",
+            "Nul",
+            "Toulouse FC"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -996817237934536588,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-10T13:58:24+00:00",
+      "rows_inserted": 2
+    },
+    {
+      "match_id": 1294232081956864,
+      "match_name": "Elche - Séville",
+      "competition": "Espagne LaLiga",
+      "match_date": "2026-12-11T20:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Nombre total de buts (t. rég)",
+        "Double chance (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Elche",
+        "Total de buts (t. rég) - Séville",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Elche",
+            "Nul",
+            "Séville"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "Elche",
+            "Séville"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Elche",
+            "Nul",
+            "Séville",
+            "Elche",
+            "Nul",
+            "Séville"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -756545848839528995,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-10T13:58:36+00:00",
+      "rows_inserted": 2
     }
   ]
 }
