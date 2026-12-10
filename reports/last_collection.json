@@ -47,11 +47,11 @@
     },
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
-      "events": 9,
+      "events": 10,
       "fixtures_due": 0
     }
   },
-  "fixtures_seen": 105,
+  "fixtures_seen": 106,
   "fixtures_due": 0,
   "captures_saved": 0,
   "odds_rows_saved": 0,
