@@ -4,24 +4,16 @@
   "mode": "read_only_odds_collection",
   "status": "PARTIAL",
   "fixtures_checked": 47,
-  "fixtures_due": 10,
+  "fixtures_due": 6,
   "matches_found": 0,
   "captures_complete": 0,
   "captures_partial": 0,
   "rows_saved": 0,
-  "already_complete": 5,
+  "already_complete": 2,
   "retry_skipped": 0,
-  "match_not_found": 5,
+  "match_not_found": 4,
   "errors": [],
   "diagnostics": [
-    {
-      "fixture_id": -571317023240595178,
-      "phase": "J_MINUS_1",
-      "home_team": "Borussia Monchengladbach",
-      "away_team": "Eintracht Frankfurt",
-      "kickoff_utc": "2026-12-12T17:30:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
     {
       "fixture_id": -1115713346300946052,
       "phase": "J_MINUS_1",
