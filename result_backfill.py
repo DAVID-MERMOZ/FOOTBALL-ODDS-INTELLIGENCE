@@ -249,10 +249,12 @@ def run(session=None, now=None):
         report["build_timestamp"] = generated
         _save_state(conn, "open_matchday_last_check_v5", now.isoformat(), now)
         previous_build = _state(conn, "open_matchday_last_build_v5")
-        if previous_build == generated:
-            report["status"] = "NO_NEW_BUILD"
-            conn.commit()
-            return _write_report(report)
+        # Reprocess an unchanged source build on the normal six-hour cadence.
+        # A previous pass may have skipped a result because the fixture was not
+        # yet in SQLite, the result was still inside the 48h safety window, or
+        # team/date matching was ambiguous. Skipping identical builds forever
+        # would make those records permanently unrecoverable.
+        report["source_build_unchanged"] = previous_build == generated
         if now - build_time > timedelta(hours=MAX_BUILD_AGE_HOURS):
             report["status"] = "STALE_SOURCE"
             conn.commit()
