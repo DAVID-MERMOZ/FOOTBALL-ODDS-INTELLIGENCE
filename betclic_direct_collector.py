@@ -39,6 +39,21 @@ def _mark_direct_attempt(conn, fixture_id, phase, now, status, match_id=None):
     )
 
 
+def filter_due_fixtures(conn, due, now):
+    """Return only work-ready fixtures and count completed/cooling-down entries."""
+    eligible, already_complete, retry_skipped = [], 0, 0
+    for item in due:
+        _, fixture, phase = item
+        event_id = fixture["provider_event_id"]
+        if has_capture(conn, event_id, phase):
+            already_complete += 1
+        elif not _direct_retry_due(conn, fixture["fixture_id"], phase, now):
+            retry_skipped += 1
+        else:
+            eligible.append(item)
+    return eligible, already_complete, retry_skipped
+
+
 def _final_status(report):
     """Distinguish fresh captures from a healthy run where all due captures already exist."""
     if report["captures_complete"]:
@@ -82,7 +97,7 @@ def run(now=None, client=None):
                    kickoff_utc,betclic_match_id,status_short
             FROM fixtures
             WHERE kickoff_utc>? AND status_short NOT IN ('FT','AET','PEN')
-            ORDER BY kickoff_utc LIMIT 500
+            ORDER BY kickoff_utc
         """, (now.isoformat(),)).fetchall()
         due = []
         for fixture in fixtures:
@@ -96,14 +111,17 @@ def run(now=None, client=None):
         due.sort(key=lambda item: item[0])
         report["fixtures_due"] = len(due)
 
-        for kickoff, fixture, phase in due[:MAX_FIXTURES_PER_RUN]:
+        # Remove completed and cooling-down entries BEFORE applying the per-run
+        # batch limit, preventing the first ten fixtures from starving later work.
+        eligible, complete_count, retry_count = filter_due_fixtures(conn, due, now)
+        report["already_complete"] += complete_count
+        report["retry_skipped"] += retry_count
+
+        report["fixtures_deferred_by_batch_limit"] = max(
+            0, len(eligible) - MAX_FIXTURES_PER_RUN
+        )
+        for kickoff, fixture, phase in eligible[:MAX_FIXTURES_PER_RUN]:
             event_id = fixture["provider_event_id"]
-            if has_capture(conn, event_id, phase):
-                report["already_complete"] += 1
-                continue
-            if not _direct_retry_due(conn, fixture["fixture_id"], phase, now):
-                report["retry_skipped"] += 1
-                continue
             match_id = fixture["betclic_match_id"]
             try:
                 detail = None

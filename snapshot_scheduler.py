@@ -309,13 +309,20 @@ def run():
                     )
                     continue
 
+                # Fixture discovery is independent from odds-capture windows:
+                # persist every valid upcoming event now, so it is already tracked
+                # when J-1/H-5/H-1 arrives.
+                event_id = event.get("id")
+                if not event_id:
+                    report["warnings"].append("Événement sans identifiant fournisseur ignoré.")
+                    continue
+                fid = upsert_event(conn, event, sport)
+                conn.commit()
+
                 phase = classify_phase(kickoff, now)
                 if phase is None:
                     continue
                 report["phase_window_fixtures"][phase] += 1
-                event_id = event.get("id")
-                if not event_id:
-                    continue
                 if has_capture(conn, event_id, phase):
                     report["already_captured"] += 1
                     continue
