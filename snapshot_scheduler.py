@@ -121,6 +121,15 @@ PHASE_WINDOWS = (
     ("H_MINUS_1", 35, 75),
 )
 
+def is_upcoming_fixture(kickoff, now):
+    """Whether a fixture belongs in the forward schedule, independent of capture phase."""
+    if kickoff.tzinfo is None:
+        kickoff = kickoff.replace(tzinfo=timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    return kickoff > now
+
+
 def classify_phase(kickoff, now):
     """Return the one active capture phase, or None outside all windows."""
     if kickoff.tzinfo is None:
@@ -323,7 +332,7 @@ def run():
                     continue
                 # Discover and persist every upcoming fixture independently of
                 # J-1/H-5/H-1; odds requests remain restricted to capture windows.
-                if kickoff > now:
+                if is_upcoming_fixture(kickoff, now):
                     upsert_event(conn, event, sport)
                 phase = classify_phase(kickoff, now)
                 if phase is None:
