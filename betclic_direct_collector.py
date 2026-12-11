@@ -96,7 +96,12 @@ def run(now=None, client=None):
         due.sort(key=lambda item: item[0])
         report["fixtures_due"] = len(due)
 
-        for kickoff, fixture, phase in due[:MAX_FIXTURES_PER_RUN]:
+        # Remove completed and cooling-down entries BEFORE applying the per-run
+        # batch limit. Otherwise the same first ten fixtures can occupy every
+        # run and starve later eligible fixtures throughout their capture window.
+        eligible = []
+        for item in due:
+            kickoff, fixture, phase = item
             event_id = fixture["provider_event_id"]
             if has_capture(conn, event_id, phase):
                 report["already_complete"] += 1
@@ -104,6 +109,13 @@ def run(now=None, client=None):
             if not _direct_retry_due(conn, fixture["fixture_id"], phase, now):
                 report["retry_skipped"] += 1
                 continue
+            eligible.append(item)
+
+        report["fixtures_deferred_by_batch_limit"] = max(
+            0, len(eligible) - MAX_FIXTURES_PER_RUN
+        )
+        for kickoff, fixture, phase in eligible[:MAX_FIXTURES_PER_RUN]:
+            event_id = fixture["provider_event_id"]
             match_id = fixture["betclic_match_id"]
             try:
                 detail = None
