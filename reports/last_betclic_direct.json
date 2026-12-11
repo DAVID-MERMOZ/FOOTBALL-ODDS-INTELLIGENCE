@@ -3,72 +3,17 @@
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
   "status": "PARTIAL",
-  "fixtures_checked": 52,
-  "fixtures_due": 24,
-  "matches_found": 3,
+  "fixtures_checked": 51,
+  "fixtures_due": 23,
+  "matches_found": 2,
   "captures_complete": 0,
-  "captures_partial": 3,
-  "rows_saved": 6,
+  "captures_partial": 2,
+  "rows_saved": 4,
   "already_complete": 5,
   "retry_skipped": 0,
-  "match_not_found": 2,
+  "match_not_found": 3,
   "errors": [],
   "diagnostics": [
-    {
-      "match_id": 1299054904508417,
-      "match_name": "BB Erzurumspor - Kasimpasa",
-      "competition": "Turquie Super Lig",
-      "match_date": "2026-12-12T10:30:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - BB Erzurumspor",
-        "Total de buts (t. rég) - Kasimpasa",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "BB Erzurumspor",
-            "Nul",
-            "Kasimpasa"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "BB Erzurumspor",
-            "Nul",
-            "Kasimpasa",
-            "BB Erzurumspor",
-            "Nul",
-            "Kasimpasa"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": false,
-      "fixture_id": -675904292839706589,
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T16:28:19+00:00",
-      "rows_inserted": 2
-    },
     {
       "match_id": 1294349720653824,
       "match_name": "Stuttgart - Union Berlin",
@@ -131,7 +76,7 @@
       "complete": false,
       "fixture_id": -848481105508464081,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T16:28:25+00:00",
+      "captured_at": "2026-12-11T17:59:00+00:00",
       "rows_inserted": 2
     },
     {
@@ -196,7 +141,7 @@
       "complete": false,
       "fixture_id": -797857841202709808,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T16:28:31+00:00",
+      "captured_at": "2026-12-11T17:59:06+00:00",
       "rows_inserted": 2
     },
     {
@@ -212,6 +157,14 @@
       "phase": "J_MINUS_1",
       "home_team": "Ipswich Town",
       "away_team": "Newcastle United",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "fixture_id": -566812079011368547,
+      "phase": "J_MINUS_1",
+      "home_team": "Liverpool",
+      "away_team": "Leeds United",
       "kickoff_utc": "2026-12-12T15:00:00Z",
       "status": "MATCH_NOT_FOUND"
     }
