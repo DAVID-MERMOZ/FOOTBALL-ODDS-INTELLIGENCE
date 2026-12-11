@@ -9,7 +9,6 @@ from snapshot_scheduler import classify_phase, has_capture, mark_capture, captur
 from betclic_odds import find_betclic_match, match_quality, parse_betclic_match
 
 RETRY_MINUTES = 30
-MAX_FIXTURES_PER_RUN = 10
 FINAL = ("FT", "AET", "PEN")
 
 
@@ -82,7 +81,7 @@ def run(now=None, client=None):
                    kickoff_utc,betclic_match_id,status_short
             FROM fixtures
             WHERE kickoff_utc>? AND status_short NOT IN ('FT','AET','PEN')
-            ORDER BY kickoff_utc LIMIT 500
+            ORDER BY kickoff_utc
         """, (now.isoformat(),)).fetchall()
         due = []
         for fixture in fixtures:
@@ -96,7 +95,8 @@ def run(now=None, client=None):
         due.sort(key=lambda item: item[0])
         report["fixtures_due"] = len(due)
 
-        for kickoff, fixture, phase in due[:MAX_FIXTURES_PER_RUN]:
+        # Process the entire due queue: a fixed prefix cap starves later fixtures.
+        for kickoff, fixture, phase in due:
             event_id = fixture["provider_event_id"]
             if has_capture(conn, event_id, phase):
                 report["already_complete"] += 1
