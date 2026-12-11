@@ -2,18 +2,26 @@
   "provider": "betclic_public_api",
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
-  "status": "COMPLETED",
+  "status": "PARTIAL",
   "fixtures_checked": 52,
-  "fixtures_due": 14,
-  "matches_found": 4,
-  "captures_complete": 1,
+  "fixtures_due": 19,
+  "matches_found": 3,
+  "captures_complete": 0,
   "captures_partial": 3,
-  "rows_saved": 11,
-  "already_complete": 4,
+  "rows_saved": 6,
+  "already_complete": 5,
   "retry_skipped": 0,
   "match_not_found": 2,
   "errors": [],
   "diagnostics": [
+    {
+      "fixture_id": -742316907534908349,
+      "phase": "H_MINUS_5",
+      "home_team": "Çorum FK",
+      "away_team": "Amed SK",
+      "kickoff_utc": "2026-12-11T17:00:00Z",
+      "status": "MATCH_NOT_FOUND"
+    },
     {
       "match_id": 1299054904508417,
       "match_name": "BB Erzurumspor - Kasimpasa",
@@ -66,7 +74,7 @@
       "complete": false,
       "fixture_id": -675904292839706589,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T10:13:31+00:00",
+      "captured_at": "2026-12-11T11:47:55+00:00",
       "rows_inserted": 2
     },
     {
@@ -131,7 +139,7 @@
       "complete": false,
       "fixture_id": -848481105508464081,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T10:13:38+00:00",
+      "captured_at": "2026-12-11T11:48:01+00:00",
       "rows_inserted": 2
     },
     {
@@ -196,7 +204,7 @@
       "complete": false,
       "fixture_id": -797857841202709808,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T10:13:45+00:00",
+      "captured_at": "2026-12-11T11:48:07+00:00",
       "rows_inserted": 2
     },
     {
@@ -205,80 +213,6 @@
       "home_team": "1. FC Köln",
       "away_team": "RB Leipzig",
       "kickoff_utc": "2026-12-12T14:30:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "match_id": 1294253593485320,
-      "match_name": "Fulham - Brentford",
-      "competition": "Angl. Premier League",
-      "match_date": "2026-12-12T15:00:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Fulham",
-        "Total de buts (t. rég) - Brentford",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Fulham",
-            "Nul",
-            "Brentford"
-          ]
-        },
-        {
-          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-          "suspended": false,
-          "selection_count": 2,
-          "selection_labels": [
-            "Fulham",
-            "Brentford"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Fulham",
-            "Nul",
-            "Brentford",
-            "Fulham",
-            "Nul",
-            "Brentford"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -1119096320104931278,
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T10:14:10+00:00",
-      "rows_inserted": 5
-    },
-    {
-      "fixture_id": -734662212906165907,
-      "phase": "J_MINUS_1",
-      "home_team": "Ipswich Town",
-      "away_team": "Newcastle United",
-      "kickoff_utc": "2026-12-12T15:00:00Z",
       "status": "MATCH_NOT_FOUND"
     }
   ]
