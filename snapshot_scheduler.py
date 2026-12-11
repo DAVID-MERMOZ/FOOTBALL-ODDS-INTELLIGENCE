@@ -167,9 +167,15 @@ def mark_capture(conn, event_id, phase, captured_at, rows):
         old_state = json.loads(previous["state_value"]) if previous else {}
     except (TypeError, ValueError):
         old_state = {}
+    # Merge outcome coverage across retries for the SAME bookmaker/provider only.
+    # A later BTTS response can complete an earlier 1X2 response without
+    # combining different sources or bookmakers.
     coverage = {}
+    for scope, markets in (old_state.get("outcomes_by_bookmaker") or {}).items():
+        coverage[scope] = {
+            market: set(values or []) for market, values in (markets or {}).items()
+        }
     for row in rows:
-        # Canonical row shape includes bookmaker_key and provider at positions 10–11.
         if len(row) < 12 or not row[10] or row[11] not in ("the_odds_api", "betclic_public_api"):
             continue
         market, selection = row[3], row[4]
@@ -177,8 +183,8 @@ def mark_capture(conn, event_id, phase, captured_at, rows):
             scope = f"{row[10]}|{row[11]}"
             coverage.setdefault(scope, {}).setdefault(market, set()).add(selection)
     outcomes = {
-        key: {market: sorted(values) for market, values in markets.items()}
-        for key, markets in coverage.items()
+        scope: {market: sorted(values) for market, values in markets.items()}
+        for scope, markets in coverage.items()
     }
     merged_markets = sorted(
         market for market in ("1X2", "BTTS")
@@ -309,13 +315,20 @@ def run():
                     )
                     continue
 
+                event_id = event.get("id")
+                if not event_id:
+                    report["warnings"].append(
+                        f"Événement sans identifiant fournisseur dans {league_name}; fixture non enregistrable."
+                    )
+                    continue
+                # Discover and persist every upcoming fixture independently of
+                # J-1/H-5/H-1; odds requests remain restricted to capture windows.
+                if kickoff > now:
+                    upsert_event(conn, event, sport)
                 phase = classify_phase(kickoff, now)
                 if phase is None:
                     continue
                 report["phase_window_fixtures"][phase] += 1
-                event_id = event.get("id")
-                if not event_id:
-                    continue
                 if has_capture(conn, event_id, phase):
                     report["already_captured"] += 1
                     continue
@@ -324,7 +337,7 @@ def run():
                     continue
 
                 report["phase_pending_fixtures"][phase] += 1
-                fid = upsert_event(conn, event, sport)
+                fid = fixture_id(event_id)
                 league_due += 1
                 report["fixtures_due"] += 1
                 try:
