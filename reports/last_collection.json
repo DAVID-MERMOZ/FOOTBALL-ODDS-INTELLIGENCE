@@ -2,7 +2,9 @@
   "bookmaker_filter": [
     "betclic_fr"
   ],
-  "bookmakers_seen": {},
+  "bookmakers_seen": {
+    "betclic_fr": "Betclic (FR)"
+  },
   "provider": "The Odds API",
   "capture_windows": [
     "J_MINUS_1",
@@ -10,13 +12,13 @@
     "H_MINUS_1"
   ],
   "phase_window_fixtures": {
-    "J_MINUS_1": 18,
-    "H_MINUS_5": 0,
+    "J_MINUS_1": 24,
+    "H_MINUS_5": 4,
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
-    "J_MINUS_1": 0,
-    "H_MINUS_5": 0,
+    "J_MINUS_1": 7,
+    "H_MINUS_5": 4,
     "H_MINUS_1": 0
   },
   "leagues": {
@@ -28,22 +30,22 @@
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 20,
-      "fixtures_due": 0
+      "fixtures_due": 2
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
       "events": 18,
-      "fixtures_due": 0
+      "fixtures_due": 2
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
       "events": 20,
-      "fixtures_due": 0
+      "fixtures_due": 2
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
       "events": 18,
-      "fixtures_due": 0
+      "fixtures_due": 5
     },
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
@@ -52,14 +54,433 @@
     }
   },
   "fixtures_seen": 107,
-  "fixtures_due": 0,
-  "captures_saved": 0,
-  "odds_rows_saved": 0,
+  "fixtures_due": 11,
+  "captures_saved": 11,
+  "odds_rows_saved": 33,
   "already_captured": 5,
-  "capture_retry_skipped_cooldown": 13,
-  "incomplete_markets": 0,
-  "capture_diagnostics": [],
-  "market_fallbacks_attempted": 0,
+  "capture_retry_skipped_cooldown": 12,
+  "incomplete_markets": 11,
+  "capture_diagnostics": [
+    {
+      "fixture_id": -756545848839528995,
+      "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+      "league": "La Liga",
+      "home_team": "Elche CF",
+      "away_team": "Sevilla",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-11T14:57:46+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -536383069889248237,
+      "provider_event_id": "52a005e23716872fc40b6471bdfcc80f",
+      "league": "La Liga",
+      "home_team": "Real Betis",
+      "away_team": "Real Racing Club de Santander",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-11T14:57:47+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -481132703856704035,
+      "provider_event_id": "dd58d91fd38ea068041fc37be366c5eb",
+      "league": "Bundesliga",
+      "home_team": "Hamburger SV",
+      "away_team": "FC Schalke 04",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-11T14:57:47+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -102102887466677497,
+      "provider_event_id": "3baadc83020fffc88db62884a1069b73",
+      "league": "Bundesliga",
+      "home_team": "1. FC Köln",
+      "away_team": "RB Leipzig",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-11T14:57:48+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -1092851800831988570,
+      "provider_event_id": "1b63a3566be0565c98f62582f98a34e3",
+      "league": "Serie A",
+      "home_team": "Udinese",
+      "away_team": "Frosinone",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-11T14:57:48+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -1115713346300946052,
+      "provider_event_id": "2b8890e5bd604e0c0a81a306d2e26db5",
+      "league": "Serie A",
+      "home_team": "Como",
+      "away_team": "Bologna",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-11T14:57:48+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -996817237934536588,
+      "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+      "league": "Ligue 1",
+      "home_team": "Auxerre",
+      "away_team": "Toulouse",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-11T14:57:49+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -1111655679365438659,
+      "provider_event_id": "937d5d2a271843f9e36240ad5adde19d",
+      "league": "Ligue 1",
+      "home_team": "Angers",
+      "away_team": "Strasbourg",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-11T14:57:49+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -898547235208164632,
+      "provider_event_id": "a8e014bd2e0d084e5f8aacd32f7e046f",
+      "league": "Ligue 1",
+      "home_team": "Brest",
+      "away_team": "Troyes",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-11T14:57:50+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -601139528575600971,
+      "provider_event_id": "3a0779ac46ba3e73bb7dda80861e555d",
+      "league": "Ligue 1",
+      "home_team": "Le Havre",
+      "away_team": "Le Mans FC",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-11T14:57:50+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -936147026231232173,
+      "provider_event_id": "bec1ad503aced23244a12656112a1292",
+      "league": "Ligue 1",
+      "home_team": "Nice",
+      "away_team": "RC Lens",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-11T14:57:50+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    }
+  ],
+  "market_fallbacks_attempted": 11,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -69,7 +490,19 @@
   "score_results_saved": 0,
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
-  "warnings": [],
+  "warnings": [
+    "La Liga Elche CF - Sevilla: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "La Liga Real Betis - Real Racing Club de Santander: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Bundesliga Hamburger SV - FC Schalke 04: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Bundesliga 1. FC Köln - RB Leipzig: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Serie A Udinese - Frosinone: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Serie A Como - Bologna: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Ligue 1 Auxerre - Toulouse: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Ligue 1 Angers - Strasbourg: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Ligue 1 Brest - Troyes: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Ligue 1 Le Havre - Le Mans FC: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Ligue 1 Nice - RC Lens: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+  ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
   "scores_sync_failed_leagues": [],
@@ -77,9 +510,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 7,
-  "credits_remaining": 87,
-  "credits_used_month": 413,
+  "api_calls": 29,
+  "credits_remaining": 76,
+  "credits_used_month": 424,
   "last_call_cost": 0,
-  "status": "SUCCESS"
+  "status": "PARTIAL"
 }

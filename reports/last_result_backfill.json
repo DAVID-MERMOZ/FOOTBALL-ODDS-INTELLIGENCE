@@ -2,13 +2,218 @@
   "provider": "open-matchday",
   "mode": "historical_backfill_and_crosscheck_only",
   "minimum_match_age_hours": 48,
-  "status": "CHECK_COOLDOWN",
-  "build_timestamp": null,
+  "status": "UPDATED",
+  "build_timestamp": "2026-12-11T14:23:10Z",
   "matches_provisional": 0,
-  "existing_results_matched": 0,
+  "existing_results_matched": 7,
   "existing_results_conflicted": 0,
-  "unmatched_or_ambiguous": 0,
+  "unmatched_or_ambiguous": 145,
   "recent_matches_skipped": 0,
-  "leagues_processed": {},
+  "leagues_processed": {
+    "Premier League": {
+      "status": "LEAGUE_DATA_STALE"
+    },
+    "La Liga": {
+      "sport_key": "soccer_spain_la_liga",
+      "rows_seen": 152,
+      "provisional": 0,
+      "matched": 7,
+      "conflicts": 0,
+      "unmatched_or_ambiguous": 145,
+      "recent_skipped": 0,
+      "db_fixture_samples": [
+        {
+          "league": "La Liga - Spain",
+          "sport_key": "soccer_spain_la_liga",
+          "home": "Athletic Bilbao",
+          "away": "Real Madrid",
+          "kickoff_utc": "2026-12-06T15:15:00Z",
+          "status": "FT"
+        },
+        {
+          "league": "La Liga - Spain",
+          "sport_key": "soccer_spain_la_liga",
+          "home": "CA Osasuna",
+          "away": "Elche CF",
+          "kickoff_utc": "2026-12-06T13:00:00Z",
+          "status": "FT"
+        },
+        {
+          "league": "Ligue 1 - France",
+          "sport_key": "soccer_france_ligue_one",
+          "home": "Lyon",
+          "away": "Marseille",
+          "kickoff_utc": "2026-12-13T19:45:00Z",
+          "status": "NS"
+        },
+        {
+          "league": "EPL",
+          "sport_key": "soccer_epl",
+          "home": "Manchester City",
+          "away": "Chelsea",
+          "kickoff_utc": "2026-12-12T17:30:00Z",
+          "status": "NS"
+        },
+        {
+          "league": "EPL",
+          "sport_key": "soccer_epl",
+          "home": "Fulham",
+          "away": "Brentford",
+          "kickoff_utc": "2026-12-12T15:00:00Z",
+          "status": "NS"
+        }
+      ],
+      "final_fixture_count": 58,
+      "final_fixture_samples": [
+        {
+          "league": "La Liga - Spain",
+          "sport_key": "soccer_spain_la_liga",
+          "home": "Athletic Bilbao",
+          "away": "Real Madrid",
+          "kickoff_utc": "2026-12-06T15:15:00Z",
+          "score": [
+            1,
+            1
+          ]
+        },
+        {
+          "league": "La Liga - Spain",
+          "sport_key": "soccer_spain_la_liga",
+          "home": "CA Osasuna",
+          "away": "Elche CF",
+          "kickoff_utc": "2026-12-06T13:00:00Z",
+          "score": [
+            2,
+            0
+          ]
+        },
+        {
+          "league": "EPL",
+          "sport_key": "soccer_epl",
+          "home": "Leeds United",
+          "away": "Ipswich Town",
+          "kickoff_utc": "2026-12-05T15:00:00Z",
+          "score": [
+            2,
+            1
+          ]
+        },
+        {
+          "league": "Ligue 1 - France",
+          "sport_key": "soccer_france_ligue_one",
+          "home": "AS Monaco",
+          "away": "Angers",
+          "kickoff_utc": "2026-12-05T19:45:00Z",
+          "score": [
+            2,
+            1
+          ]
+        },
+        {
+          "league": "Bundesliga - Germany",
+          "sport_key": "soccer_germany_bundesliga",
+          "home": "FC Schalke 04",
+          "away": "Borussia Dortmund",
+          "kickoff_utc": "2026-12-06T14:30:00Z",
+          "score": [
+            0,
+            1
+          ]
+        },
+        {
+          "league": "La Liga - Spain",
+          "sport_key": "soccer_spain_la_liga",
+          "home": "Atlético Madrid",
+          "away": "Real Betis",
+          "kickoff_utc": "2026-12-06T20:00:00Z",
+          "score": [
+            5,
+            6
+          ]
+        },
+        {
+          "league": "Ligue 1 - France",
+          "sport_key": "soccer_france_ligue_one",
+          "home": "Troyes",
+          "away": "Lyon",
+          "kickoff_utc": "2026-12-06T14:00:00Z",
+          "score": [
+            1,
+            2
+          ]
+        },
+        {
+          "league": "Bundesliga - Germany",
+          "sport_key": "soccer_germany_bundesliga",
+          "home": "Bayer Leverkusen",
+          "away": "Borussia Monchengladbach",
+          "kickoff_utc": "2026-12-05T14:30:00Z",
+          "score": [
+            3,
+            1
+          ]
+        }
+      ],
+      "unmatched_samples": [
+        {
+          "date": "2026-08-15",
+          "home": "Deportivo Alavés",
+          "away": "Getafe CF",
+          "score": [
+            "3",
+            "0"
+          ]
+        },
+        {
+          "date": "2026-08-15",
+          "home": "Sevilla FC",
+          "away": "Rayo Vallecano",
+          "score": [
+            "2",
+            "1"
+          ]
+        },
+        {
+          "date": "2026-08-16",
+          "home": "R. Racing Club",
+          "away": "Villarreal CF",
+          "score": [
+            "2",
+            "2"
+          ]
+        },
+        {
+          "date": "2026-08-16",
+          "home": "RCD Espanyol de Barcelona",
+          "away": "Levante UD",
+          "score": [
+            "3",
+            "0"
+          ]
+        },
+        {
+          "date": "2026-08-17",
+          "home": "RC Deportivo",
+          "away": "Elche CF",
+          "score": [
+            "1",
+            "1"
+          ]
+        }
+      ]
+    },
+    "Bundesliga": {
+      "status": "LEAGUE_DATA_STALE"
+    },
+    "Serie A": {
+      "status": "LEAGUE_DATA_STALE"
+    },
+    "Ligue 1": {
+      "status": "LEAGUE_DATA_STALE"
+    },
+    "Süper Lig": {
+      "status": "LEAGUE_DATA_STALE"
+    }
+  },
   "errors": []
 }
