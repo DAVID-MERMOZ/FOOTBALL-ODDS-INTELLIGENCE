@@ -6,7 +6,8 @@ from snapshot_scheduler import (
     classify_phase, capture_state_key, capture_state_complete, parse_final_score,
     parse_bookmaker_filter, filter_event_bookmakers,
     merge_event_markets, missing_market_keys, market_fallback_due,
-    mark_market_fallback, capture_retry_due, score_sync_due
+    mark_market_fallback, capture_retry_due, score_sync_due, mark_capture,
+    is_upcoming_fixture
 )
 
 UTC = timezone.utc
@@ -58,6 +59,39 @@ class ThreeSnapshotScheduleTests(unittest.TestCase):
     def test_outside_windows_is_not_captured(self):
         for minutes in (31 * 60, 30 * 60 + 11, 17 * 60 + 49, 6 * 60, 5 * 60 + 41, 4 * 60 + 9, 3 * 60, 76, 34, 16, -1):
             self.assertIsNone(classify_phase(self.now + timedelta(minutes=minutes), self.now))
+
+    def test_future_fixture_is_discovered_outside_capture_windows(self):
+        kickoff = self.now + timedelta(days=4)
+        self.assertTrue(is_upcoming_fixture(kickoff, self.now))
+        self.assertIsNone(classify_phase(kickoff, self.now))
+        self.assertFalse(is_upcoming_fixture(self.now - timedelta(minutes=1), self.now))
+
+    def test_partial_market_coverage_accumulates_across_retries_same_source(self):
+        conn = sqlite3.connect(":memory:")
+        conn.row_factory = sqlite3.Row
+        conn.execute("CREATE TABLE sync_state (state_key TEXT PRIMARY KEY, state_value TEXT, updated_at TEXT)")
+        first = [
+            (1, None, "Betclic", "1X2", selection, 2.0, self.now.isoformat(),
+             "H_MINUS_5", None, "h2h", "betclic_fr", "the_odds_api")
+            for selection in ("1", "X", "2")
+        ]
+        second = [
+            (1, None, "Betclic", "BTTS", selection, 2.0, self.now.isoformat(),
+             "H_MINUS_5", None, "btts", "betclic_fr", "the_odds_api")
+            for selection in ("YES", "NO")
+        ]
+        mark_capture(conn, "event-merge", "H_MINUS_5", self.now.isoformat(), first)
+        self.assertFalse(capture_state_complete(conn.execute(
+            "SELECT state_value FROM sync_state WHERE state_key=?",
+            (capture_state_key("event-merge", "H_MINUS_5"),)
+        ).fetchone()["state_value"]))
+        mark_capture(conn, "event-merge", "H_MINUS_5", (self.now + timedelta(minutes=15)).isoformat(), second)
+        saved = conn.execute(
+            "SELECT state_value FROM sync_state WHERE state_key=?",
+            (capture_state_key("event-merge", "H_MINUS_5"),)
+        ).fetchone()["state_value"]
+        self.assertTrue(capture_state_complete(saved))
+        conn.close()
 
     def test_later_phase_is_independent_from_missed_earlier_phase(self):
         # Phase keys are independent: missing J-1 cannot suppress H-5 or H_MINUS_1.
