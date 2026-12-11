@@ -2,159 +2,18 @@
   "provider": "betclic_public_api",
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
-  "status": "COMPLETED",
+  "status": "PARTIAL",
   "fixtures_checked": 47,
-  "fixtures_due": 12,
-  "matches_found": 5,
-  "captures_complete": 5,
+  "fixtures_due": 10,
+  "matches_found": 0,
+  "captures_complete": 0,
   "captures_partial": 0,
-  "rows_saved": 25,
-  "already_complete": 1,
+  "rows_saved": 0,
+  "already_complete": 5,
   "retry_skipped": 0,
-  "match_not_found": 4,
+  "match_not_found": 5,
   "errors": [],
   "diagnostics": [
-    {
-      "fixture_id": -219794007299996575,
-      "phase": "J_MINUS_1",
-      "home_team": "Paris Saint Germain",
-      "away_team": "Paris FC",
-      "kickoff_utc": "2026-12-12T16:15:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "match_id": 1294234754781184,
-      "match_name": "Lecce - Sassuolo",
-      "competition": "Italie Serie A",
-      "match_date": "2026-12-12T17:00:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Lecce",
-        "Total de buts (t. rég) - Sassuolo",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Lecce",
-            "Nul",
-            "Sassuolo"
-          ]
-        },
-        {
-          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-          "suspended": false,
-          "selection_count": 2,
-          "selection_labels": [
-            "Lecce",
-            "Sassuolo"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Lecce",
-            "Nul",
-            "Sassuolo",
-            "Lecce",
-            "Nul",
-            "Sassuolo"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -126943901686840381,
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:45:39+00:00",
-      "rows_inserted": 5
-    },
-    {
-      "match_id": 1294255255490560,
-      "match_name": "Manchester City - Chelsea",
-      "competition": "Angl. Premier League",
-      "match_date": "2026-12-12T17:30:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Buteur & son équipe Gagne",
-        "Nombre total de buts (t. rég)",
-        "Double chance (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Manchester City",
-        "Total de buts (t. rég) - Chelsea",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Manchester City",
-            "Nul",
-            "Chelsea"
-          ]
-        },
-        {
-          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-          "suspended": false,
-          "selection_count": 2,
-          "selection_labels": [
-            "Manchester City",
-            "Chelsea"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Manchester City",
-            "Nul",
-            "Chelsea",
-            "Manchester City",
-            "Nul",
-            "Chelsea"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -1134854751331783350,
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:45:51+00:00",
-      "rows_inserted": 5
-    },
     {
       "fixture_id": -571317023240595178,
       "phase": "J_MINUS_1",
@@ -162,63 +21,6 @@
       "away_team": "Eintracht Frankfurt",
       "kickoff_utc": "2026-12-12T17:30:00Z",
       "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "match_id": 1294192760348672,
-      "match_name": "Malaga - Barcelone",
-      "competition": "Espagne LaLiga",
-      "match_date": "2026-12-12T17:30:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Le joueur inscrit plus de buts que l'équipe adverse (tps rég.)",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Malaga",
-        "Total de buts (t. rég) - Barcelone",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Malaga",
-            "Nul",
-            "Barcelone"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Malaga",
-            "Nul",
-            "Barcelone",
-            "Malaga",
-            "Nul",
-            "Barcelone"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -446722008866158281,
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:46:17+00:00",
-      "rows_inserted": 5
     },
     {
       "fixture_id": -1115713346300946052,
@@ -237,137 +39,20 @@
       "status": "MATCH_NOT_FOUND"
     },
     {
-      "match_id": 1294286907797504,
-      "match_name": "OGC Nice - RC Lens",
-      "competition": "Ligue 1 McDonald’s®",
-      "match_date": "2026-12-12T19:45:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Double chance buteur (t. rég)",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - OGC Nice",
-        "Total de buts (t. rég) - RC Lens",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "OGC Nice",
-            "Nul",
-            "RC Lens"
-          ]
-        },
-        {
-          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-          "suspended": false,
-          "selection_count": 2,
-          "selection_labels": [
-            "OGC Nice",
-            "RC Lens"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "OGC Nice",
-            "Nul",
-            "RC Lens",
-            "OGC Nice",
-            "Nul",
-            "RC Lens"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -936147026231232173,
+      "fixture_id": -601139528575600971,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:46:49+00:00",
-      "rows_inserted": 5
+      "home_team": "Le Havre",
+      "away_team": "Le Mans FC",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "status": "MATCH_NOT_FOUND"
     },
     {
-      "match_id": 1294287414251520,
-      "match_name": "Brest - Troyes",
-      "competition": "Ligue 1 McDonald’s®",
-      "match_date": "2026-12-12T19:45:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Brest",
-        "Total de buts (t. rég) - Troyes",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Brest",
-            "Nul",
-            "Troyes"
-          ]
-        },
-        {
-          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-          "suspended": false,
-          "selection_count": 2,
-          "selection_labels": [
-            "Brest",
-            "Troyes"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Brest",
-            "Nul",
-            "Troyes",
-            "Brest",
-            "Nul",
-            "Troyes"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -898547235208164632,
+      "fixture_id": -536383069889248237,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:47:02+00:00",
-      "rows_inserted": 5
+      "home_team": "Real Betis",
+      "away_team": "Real Racing Club de Santander",
+      "kickoff_utc": "2026-12-12T20:00:00Z",
+      "status": "MATCH_NOT_FOUND"
     }
   ]
 }

@@ -2,9 +2,7 @@
   "bookmaker_filter": [
     "betclic_fr"
   ],
-  "bookmakers_seen": {
-    "betclic_fr": "Betclic (FR)"
-  },
+  "bookmakers_seen": {},
   "provider": "The Odds API",
   "capture_windows": [
     "J_MINUS_1",
@@ -12,12 +10,12 @@
     "H_MINUS_1"
   ],
   "phase_window_fixtures": {
-    "J_MINUS_1": 12,
+    "J_MINUS_1": 10,
     "H_MINUS_5": 0,
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
-    "J_MINUS_1": 6,
+    "J_MINUS_1": 0,
     "H_MINUS_5": 0,
     "H_MINUS_1": 0
   },
@@ -29,8 +27,8 @@
     },
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
-      "events": 20,
-      "fixtures_due": 1
+      "events": 19,
+      "fixtures_due": 0
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
@@ -39,13 +37,13 @@
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
-      "events": 20,
-      "fixtures_due": 1
+      "events": 19,
+      "fixtures_due": 0
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
-      "events": 18,
-      "fixtures_due": 4
+      "events": 17,
+      "fixtures_due": 0
     },
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
@@ -53,244 +51,15 @@
       "fixtures_due": 0
     }
   },
-  "fixtures_seen": 107,
-  "fixtures_due": 6,
-  "captures_saved": 6,
-  "odds_rows_saved": 18,
-  "already_captured": 1,
+  "fixtures_seen": 104,
+  "fixtures_due": 0,
+  "captures_saved": 0,
+  "odds_rows_saved": 0,
+  "already_captured": 5,
   "capture_retry_skipped_cooldown": 5,
-  "incomplete_markets": 6,
-  "capture_diagnostics": [
-    {
-      "fixture_id": -536383069889248237,
-      "provider_event_id": "52a005e23716872fc40b6471bdfcc80f",
-      "league": "La Liga",
-      "home_team": "Real Betis",
-      "away_team": "Real Racing Club de Santander",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:45:11+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -1115713346300946052,
-      "provider_event_id": "2b8890e5bd604e0c0a81a306d2e26db5",
-      "league": "Serie A",
-      "home_team": "Como",
-      "away_team": "Bologna",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:45:12+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -1111655679365438659,
-      "provider_event_id": "937d5d2a271843f9e36240ad5adde19d",
-      "league": "Ligue 1",
-      "home_team": "Angers",
-      "away_team": "Strasbourg",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:45:12+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -898547235208164632,
-      "provider_event_id": "a8e014bd2e0d084e5f8aacd32f7e046f",
-      "league": "Ligue 1",
-      "home_team": "Brest",
-      "away_team": "Troyes",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:45:12+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -601139528575600971,
-      "provider_event_id": "3a0779ac46ba3e73bb7dda80861e555d",
-      "league": "Ligue 1",
-      "home_team": "Le Havre",
-      "away_team": "Le Mans FC",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:45:13+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -936147026231232173,
-      "provider_event_id": "bec1ad503aced23244a12656112a1292",
-      "league": "Ligue 1",
-      "home_team": "Nice",
-      "away_team": "RC Lens",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T21:45:13+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    }
-  ],
-  "market_fallbacks_attempted": 6,
+  "incomplete_markets": 0,
+  "capture_diagnostics": [],
+  "market_fallbacks_attempted": 0,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -300,14 +69,7 @@
   "score_results_saved": 0,
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
-  "warnings": [
-    "La Liga Real Betis - Real Racing Club de Santander: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Serie A Como - Bologna: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Ligue 1 Angers - Strasbourg: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Ligue 1 Brest - Troyes: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Ligue 1 Le Havre - Le Mans FC: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Ligue 1 Nice - RC Lens: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
-  ],
+  "warnings": [],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
   "scores_sync_failed_leagues": [],
@@ -315,9 +77,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 19,
+  "api_calls": 7,
   "credits_remaining": 60,
   "credits_used_month": 440,
   "last_call_cost": 0,
-  "status": "PARTIAL"
+  "status": "SUCCESS"
 }
