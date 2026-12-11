@@ -4,7 +4,7 @@
   "mode": "read_only_odds_collection",
   "status": "PARTIAL",
   "fixtures_checked": 52,
-  "fixtures_due": 19,
+  "fixtures_due": 18,
   "matches_found": 3,
   "captures_complete": 0,
   "captures_partial": 3,
@@ -14,14 +14,6 @@
   "match_not_found": 2,
   "errors": [],
   "diagnostics": [
-    {
-      "fixture_id": -742316907534908349,
-      "phase": "H_MINUS_5",
-      "home_team": "Çorum FK",
-      "away_team": "Amed SK",
-      "kickoff_utc": "2026-12-11T17:00:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
     {
       "match_id": 1299054904508417,
       "match_name": "BB Erzurumspor - Kasimpasa",
@@ -74,7 +66,7 @@
       "complete": false,
       "fixture_id": -675904292839706589,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T11:47:55+00:00",
+      "captured_at": "2026-12-11T13:14:12+00:00",
       "rows_inserted": 2
     },
     {
@@ -139,7 +131,7 @@
       "complete": false,
       "fixture_id": -848481105508464081,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T11:48:01+00:00",
+      "captured_at": "2026-12-11T13:14:19+00:00",
       "rows_inserted": 2
     },
     {
@@ -204,7 +196,7 @@
       "complete": false,
       "fixture_id": -797857841202709808,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T11:48:07+00:00",
+      "captured_at": "2026-12-11T13:14:25+00:00",
       "rows_inserted": 2
     },
     {
@@ -213,6 +205,14 @@
       "home_team": "1. FC Köln",
       "away_team": "RB Leipzig",
       "kickoff_utc": "2026-12-12T14:30:00Z",
+      "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "fixture_id": -734662212906165907,
+      "phase": "J_MINUS_1",
+      "home_team": "Ipswich Town",
+      "away_team": "Newcastle United",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
       "status": "MATCH_NOT_FOUND"
     }
   ]

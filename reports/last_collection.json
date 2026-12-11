@@ -2,9 +2,7 @@
   "bookmaker_filter": [
     "betclic_fr"
   ],
-  "bookmakers_seen": {
-    "betclic_fr": "Betclic (FR)"
-  },
+  "bookmakers_seen": {},
   "provider": "The Odds API",
   "capture_windows": [
     "J_MINUS_1",
@@ -13,34 +11,34 @@
   ],
   "phase_window_fixtures": {
     "J_MINUS_1": 18,
-    "H_MINUS_5": 1,
+    "H_MINUS_5": 0,
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
-    "J_MINUS_1": 4,
-    "H_MINUS_5": 1,
+    "J_MINUS_1": 0,
+    "H_MINUS_5": 0,
     "H_MINUS_1": 0
   },
   "leagues": {
     "Premier League": {
       "sport_key": "soccer_epl",
       "events": 20,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 20,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
       "events": 18,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
       "events": 20,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
@@ -50,209 +48,18 @@
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
       "events": 11,
-      "fixtures_due": 1
+      "fixtures_due": 0
     }
   },
   "fixtures_seen": 107,
-  "fixtures_due": 5,
-  "captures_saved": 5,
-  "odds_rows_saved": 15,
+  "fixtures_due": 0,
+  "captures_saved": 0,
+  "odds_rows_saved": 0,
   "already_captured": 5,
-  "capture_retry_skipped_cooldown": 9,
-  "incomplete_markets": 5,
-  "capture_diagnostics": [
-    {
-      "fixture_id": -1134854751331783350,
-      "provider_event_id": "6f104e29ae14ebba34d3b1059afbb51b",
-      "league": "Premier League",
-      "home_team": "Manchester City",
-      "away_team": "Chelsea",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T11:47:28+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -446722008866158281,
-      "provider_event_id": "a0779dbc294bff027431b9ab20c1ef45",
-      "league": "La Liga",
-      "home_team": "Málaga",
-      "away_team": "Barcelona",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T11:47:28+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -571317023240595178,
-      "provider_event_id": "0ee7d2de961840b4b4d87dbb1ba3655f",
-      "league": "Bundesliga",
-      "home_team": "Borussia Monchengladbach",
-      "away_team": "Eintracht Frankfurt",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T11:47:28+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -126943901686840381,
-      "provider_event_id": "56d607f7a2c1f59158ac8ebddcad0d49",
-      "league": "Serie A",
-      "home_team": "Lecce",
-      "away_team": "Sassuolo",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-11T11:47:28+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    },
-    {
-      "fixture_id": -742316907534908349,
-      "provider_event_id": "7d708975904b236fd85b683792334805",
-      "league": "Süper Lig",
-      "home_team": "Çorum FK",
-      "away_team": "Amed SK",
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-11T11:47:34+00:00",
-      "market_fallback": {
-        "requested_markets": [
-          "btts"
-        ],
-        "returned_markets": [],
-        "attempted": true
-      },
-      "bookmakers_returned": [
-        "betclic_fr"
-      ],
-      "market_keys_returned": {
-        "betclic_fr": [
-          "h2h"
-        ]
-      },
-      "parsed_outcomes": {
-        "1X2": [
-          "1",
-          "2",
-          "X"
-        ]
-      },
-      "missing_outcomes": {
-        "1X2": [],
-        "BTTS": [
-          "NO",
-          "YES"
-        ]
-      }
-    }
-  ],
-  "market_fallbacks_attempted": 5,
+  "capture_retry_skipped_cooldown": 13,
+  "incomplete_markets": 0,
+  "capture_diagnostics": [],
+  "market_fallbacks_attempted": 0,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -262,13 +69,7 @@
   "score_results_saved": 0,
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
-  "warnings": [
-    "Premier League Manchester City - Chelsea: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "La Liga Málaga - Barcelona: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Bundesliga Borussia Monchengladbach - Eintracht Frankfurt: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Serie A Lecce - Sassuolo: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Süper Lig Çorum FK - Amed SK: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
-  ],
+  "warnings": [],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
   "scores_sync_failed_leagues": [],
@@ -276,9 +77,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 18,
+  "api_calls": 7,
   "credits_remaining": 87,
   "credits_used_month": 413,
   "last_call_cost": 0,
-  "status": "PARTIAL"
+  "status": "SUCCESS"
 }
