@@ -10,7 +10,7 @@
     "H_MINUS_1"
   ],
   "phase_window_fixtures": {
-    "J_MINUS_1": 6,
+    "J_MINUS_1": 0,
     "H_MINUS_5": 0,
     "H_MINUS_1": 0
   },
@@ -55,8 +55,8 @@
   "fixtures_due": 0,
   "captures_saved": 0,
   "odds_rows_saved": 0,
-  "already_captured": 2,
-  "capture_retry_skipped_cooldown": 4,
+  "already_captured": 0,
+  "capture_retry_skipped_cooldown": 0,
   "incomplete_markets": 0,
   "capture_diagnostics": [],
   "market_fallbacks_attempted": 0,

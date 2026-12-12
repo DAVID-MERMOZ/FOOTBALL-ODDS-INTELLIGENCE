@@ -2,49 +2,16 @@
   "provider": "betclic_public_api",
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
-  "status": "PARTIAL",
+  "status": "NO_ELIGIBLE_FIXTURES",
   "fixtures_checked": 47,
-  "fixtures_due": 6,
+  "fixtures_due": 0,
   "matches_found": 0,
   "captures_complete": 0,
   "captures_partial": 0,
   "rows_saved": 0,
-  "already_complete": 2,
+  "already_complete": 0,
   "retry_skipped": 0,
-  "match_not_found": 4,
+  "match_not_found": 0,
   "errors": [],
-  "diagnostics": [
-    {
-      "fixture_id": -1115713346300946052,
-      "phase": "J_MINUS_1",
-      "home_team": "Como",
-      "away_team": "Bologna",
-      "kickoff_utc": "2026-12-12T19:45:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "fixture_id": -1111655679365438659,
-      "phase": "J_MINUS_1",
-      "home_team": "Angers",
-      "away_team": "Strasbourg",
-      "kickoff_utc": "2026-12-12T19:45:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "fixture_id": -601139528575600971,
-      "phase": "J_MINUS_1",
-      "home_team": "Le Havre",
-      "away_team": "Le Mans FC",
-      "kickoff_utc": "2026-12-12T19:45:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "fixture_id": -536383069889248237,
-      "phase": "J_MINUS_1",
-      "home_team": "Real Betis",
-      "away_team": "Real Racing Club de Santander",
-      "kickoff_utc": "2026-12-12T20:00:00Z",
-      "status": "MATCH_NOT_FOUND"
-    }
-  ]
+  "diagnostics": []
 }
