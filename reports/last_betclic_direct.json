@@ -4,77 +4,21 @@
   "mode": "read_only_odds_collection",
   "status": "COMPLETED",
   "fixtures_checked": 50,
-  "fixtures_due": 7,
-  "matches_found": 3,
+  "fixtures_due": 17,
+  "matches_found": 5,
   "captures_complete": 2,
-  "captures_partial": 1,
-  "rows_saved": 12,
+  "captures_partial": 3,
+  "rows_saved": 16,
   "already_complete": 2,
   "retry_skipped": 0,
-  "match_not_found": 2,
+  "match_not_found": 3,
   "errors": [],
   "diagnostics": [
     {
-      "match_id": 1299055176089600,
-      "match_name": "Alanyaspor - Samsunspor",
-      "competition": "Turquie Super Lig",
-      "match_date": "2026-12-12T13:00:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Alanyaspor",
-        "Total de buts (t. rég) - Samsunspor",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Alanyaspor",
-            "Nul",
-            "Samsunspor"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Alanyaspor",
-            "Nul",
-            "Samsunspor",
-            "Alanyaspor",
-            "Nul",
-            "Samsunspor"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -1117543277978381976,
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-12T07:43:47+00:00",
-      "rows_inserted": 5
-    },
-    {
-      "match_id": 1294192912388096,
-      "match_name": "Levante - Alaves",
-      "competition": "Espagne LaLiga",
-      "match_date": "2026-12-12T13:00:00.0000000Z",
+      "match_id": 1294233875025920,
+      "match_name": "Cagliari - Venezia",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-12T14:00:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
@@ -85,8 +29,8 @@
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Levante",
-        "Total de buts (t. rég) - Alaves",
+        "Total de buts (t. rég) - Cagliari",
+        "Total de buts (t. rég) - Venezia",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
@@ -98,9 +42,9 @@
           "suspended": false,
           "selection_count": 3,
           "selection_labels": [
-            "Levante",
+            "Cagliari",
             "Nul",
-            "Alaves"
+            "Venezia"
           ]
         },
         {
@@ -108,8 +52,8 @@
           "suspended": false,
           "selection_count": 2,
           "selection_labels": [
-            "Levante",
-            "Alaves"
+            "Cagliari",
+            "Venezia"
           ]
         },
         {
@@ -117,12 +61,12 @@
           "suspended": true,
           "selection_count": 6,
           "selection_labels": [
-            "Levante",
+            "Cagliari",
             "Nul",
-            "Alaves",
-            "Levante",
+            "Venezia",
+            "Cagliari",
             "Nul",
-            "Alaves"
+            "Venezia"
           ]
         }
       ],
@@ -131,10 +75,214 @@
         "Les 2 équipes marquent (t. rég)"
       ],
       "complete": true,
-      "fixture_id": -1111890027730718523,
+      "fixture_id": -1117068985400407033,
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-12T07:43:53+00:00",
+      "captured_at": "2026-12-12T09:07:06+00:00",
       "rows_inserted": 5
+    },
+    {
+      "match_id": 1294349720653824,
+      "match_name": "Stuttgart - Union Berlin",
+      "competition": "Allemagne Bundesliga",
+      "match_date": "2026-12-12T14:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Stuttgart",
+        "Total de buts (t. rég) - Union Berlin",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Stuttgart",
+            "Nul",
+            "Union Berlin"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "Stuttgart",
+            "Union Berlin"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Stuttgart",
+            "Nul",
+            "Union Berlin",
+            "Stuttgart",
+            "Nul",
+            "Union Berlin"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -848481105508464081,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-12T09:07:12+00:00",
+      "rows_inserted": 2
+    },
+    {
+      "match_id": 1294349040123906,
+      "match_name": "SC Paderborn 07 - Elversberg",
+      "competition": "Allemagne Bundesliga",
+      "match_date": "2026-12-12T14:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - SC Paderborn 07",
+        "Total de buts (t. rég) - Elversberg",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "SC Paderborn 07",
+            "Nul",
+            "Elversberg"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "SC Paderborn 07",
+            "Elversberg"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "SC Paderborn 07",
+            "Nul",
+            "Elversberg",
+            "SC Paderborn 07",
+            "Nul",
+            "Elversberg"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -797857841202709808,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-12T09:07:18+00:00",
+      "rows_inserted": 2
+    },
+    {
+      "match_id": 1294347752476672,
+      "match_name": "Borussia Dortmund - Augsbourg",
+      "competition": "Allemagne Bundesliga",
+      "match_date": "2026-12-12T14:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Borussia Dortmund",
+        "Total de buts (t. rég) - Augsbourg",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Borussia Dortmund",
+            "Nul",
+            "Augsbourg"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "Borussia Dortmund",
+            "Augsbourg"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Borussia Dortmund",
+            "Nul",
+            "Augsbourg",
+            "Borussia Dortmund",
+            "Nul",
+            "Augsbourg"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -202302567082000264,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-12T09:07:25+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "fixture_id": -102102887466677497,
+      "phase": "H_MINUS_5",
+      "home_team": "1. FC Köln",
+      "away_team": "RB Leipzig",
+      "kickoff_utc": "2026-12-12T14:30:00Z",
+      "status": "MATCH_NOT_FOUND"
     },
     {
       "match_id": 1294192443686912,
@@ -197,7 +345,7 @@
       "complete": false,
       "fixture_id": -670712881197353748,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-12T07:44:06+00:00",
+      "captured_at": "2026-12-12T09:07:43+00:00",
       "rows_inserted": 2
     },
     {
