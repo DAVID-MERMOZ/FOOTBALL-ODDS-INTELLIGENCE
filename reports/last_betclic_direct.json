@@ -4,21 +4,21 @@
   "mode": "read_only_odds_collection",
   "status": "COMPLETED",
   "fixtures_checked": 48,
-  "fixtures_due": 1,
-  "matches_found": 1,
+  "fixtures_due": 3,
+  "matches_found": 2,
   "captures_complete": 1,
-  "captures_partial": 0,
-  "rows_saved": 5,
-  "already_complete": 0,
+  "captures_partial": 1,
+  "rows_saved": 7,
+  "already_complete": 1,
   "retry_skipped": 0,
   "match_not_found": 0,
   "errors": [],
   "diagnostics": [
     {
-      "match_id": 1299855928487936,
-      "match_name": "Kocaelispor - Genclerbirligi",
+      "match_id": 1299054904508417,
+      "match_name": "BB Erzurumspor - Kasimpasa",
       "competition": "Turquie Super Lig",
-      "match_date": "2026-12-13T10:30:00.0000000Z",
+      "match_date": "2026-12-12T10:30:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
@@ -28,8 +28,8 @@
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Kocaelispor",
-        "Total de buts (t. rég) - Genclerbirligi",
+        "Total de buts (t. rég) - BB Erzurumspor",
+        "Total de buts (t. rég) - Kasimpasa",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
@@ -41,9 +41,9 @@
           "suspended": false,
           "selection_count": 3,
           "selection_labels": [
-            "Kocaelispor",
+            "BB Erzurumspor",
             "Nul",
-            "Genclerbirligi"
+            "Kasimpasa"
           ]
         },
         {
@@ -51,12 +51,78 @@
           "suspended": true,
           "selection_count": 6,
           "selection_labels": [
-            "Kocaelispor",
+            "BB Erzurumspor",
             "Nul",
-            "Genclerbirligi",
-            "Kocaelispor",
+            "Kasimpasa",
+            "BB Erzurumspor",
             "Nul",
-            "Genclerbirligi"
+            "Kasimpasa"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -675904292839706589,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-12T06:01:00+00:00",
+      "rows_inserted": 2
+    },
+    {
+      "match_id": 1294258440015872,
+      "match_name": "Lazio - Roma",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-13T11:30:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance & les deux équipes marquent",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Lazio",
+        "Total de buts (t. rég) - Roma",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Lazio",
+            "Nul",
+            "Roma"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "Lazio",
+            "Roma"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Lazio",
+            "Nul",
+            "Roma",
+            "Lazio",
+            "Nul",
+            "Roma"
           ]
         }
       ],
@@ -65,9 +131,9 @@
         "Les 2 équipes marquent (t. rég)"
       ],
       "complete": true,
-      "fixture_id": -479118587346834536,
+      "fixture_id": -597953085641493388,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-12T04:28:37+00:00",
+      "captured_at": "2026-12-12T06:01:13+00:00",
       "rows_inserted": 5
     }
   ]

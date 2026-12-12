@@ -12,13 +12,13 @@
     "H_MINUS_1"
   ],
   "phase_window_fixtures": {
-    "J_MINUS_1": 1,
-    "H_MINUS_5": 0,
+    "J_MINUS_1": 2,
+    "H_MINUS_5": 1,
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
     "J_MINUS_1": 1,
-    "H_MINUS_5": 0,
+    "H_MINUS_5": 1,
     "H_MINUS_1": 0
   },
   "leagues": {
@@ -40,7 +40,7 @@
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
       "events": 19,
-      "fixtures_due": 0
+      "fixtures_due": 1
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
@@ -54,21 +54,59 @@
     }
   },
   "fixtures_seen": 104,
-  "fixtures_due": 1,
-  "captures_saved": 1,
-  "odds_rows_saved": 3,
-  "already_captured": 0,
+  "fixtures_due": 2,
+  "captures_saved": 2,
+  "odds_rows_saved": 6,
+  "already_captured": 1,
   "capture_retry_skipped_cooldown": 0,
-  "incomplete_markets": 1,
+  "incomplete_markets": 2,
   "capture_diagnostics": [
     {
-      "fixture_id": -479118587346834536,
-      "provider_event_id": "54b31bc083b69dd4ee852c07153fc05c",
-      "league": "Süper Lig",
-      "home_team": "Kocaelispor",
-      "away_team": "Genclerbirligi SK",
+      "fixture_id": -597953085641493388,
+      "provider_event_id": "e13b3fcbc90c658c72551d15ac24dbff",
+      "league": "Serie A",
+      "home_team": "Lazio",
+      "away_team": "AS Roma",
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-12T04:28:25+00:00",
+      "captured_at": "2026-12-12T06:00:53+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -675904292839706589,
+      "provider_event_id": "3d638be17e2915d1d80ad916bd21aaf3",
+      "league": "Süper Lig",
+      "home_team": "Erzurum BB",
+      "away_team": "Kasimpasa SK",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-12T06:00:54+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -100,7 +138,7 @@
       }
     }
   ],
-  "market_fallbacks_attempted": 1,
+  "market_fallbacks_attempted": 2,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
@@ -111,7 +149,8 @@
   "score_events_unmatched": 0,
   "score_completed_without_valid_score": 0,
   "warnings": [
-    "Süper Lig Kocaelispor - Genclerbirligi SK: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+    "Serie A Lazio - AS Roma: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Süper Lig Erzurum BB - Kasimpasa SK: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
   ],
   "scores_sync_state": "NOT_DUE",
   "scores_sync_attempted_leagues": 0,
@@ -120,9 +159,9 @@
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 9,
-  "credits_remaining": 59,
-  "credits_used_month": 441,
+  "api_calls": 11,
+  "credits_remaining": 57,
+  "credits_used_month": 443,
   "last_call_cost": 0,
   "status": "PARTIAL"
 }
