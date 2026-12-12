@@ -1,33 +1,33 @@
 {
   "integrity_check": "ok",
-  "fixtures_total_all_sources": 123,
-  "odds_rows_total_all_sources": 62067,
-  "odds_rows_betclic_only": 726,
+  "fixtures_total_all_sources": 125,
+  "odds_rows_total_all_sources": 62094,
+  "odds_rows_betclic_only": 753,
   "legacy_or_unclassified_rows_preserved": 61341,
   "betclic_rows_by_phase_and_source": {
     "H_MINUS_1|betclic_public_api": 63,
-    "H_MINUS_5|betclic_public_api": 117,
-    "J_MINUS_1|betclic_public_api": 228,
+    "H_MINUS_5|betclic_public_api": 127,
+    "J_MINUS_1|betclic_public_api": 230,
     "H_MINUS_1|the_odds_api": 45,
-    "H_MINUS_5|the_odds_api": 117,
-    "J_MINUS_1|the_odds_api": 156
+    "H_MINUS_5|the_odds_api": 123,
+    "J_MINUS_1|the_odds_api": 165
   },
   "betclic_rows_by_source": {
-    "betclic_public_api": 408,
-    "the_odds_api": 318
+    "betclic_public_api": 420,
+    "the_odds_api": 333
   },
   "betclic_source_timestamp_kinds": {
-    "observed_at": 408,
-    "provider_updated_at": 318
+    "observed_at": 420,
+    "provider_updated_at": 333
   },
   "betclic_rows_by_phase": {
-    "J_MINUS_1": 384,
-    "H_MINUS_5": 234,
+    "J_MINUS_1": 395,
+    "H_MINUS_5": 250,
     "H_MINUS_1": 108
   },
   "betclic_complete_fixture_phase_pairs": {
     "J_MINUS_1": 18,
-    "H_MINUS_5": 17,
+    "H_MINUS_5": 19,
     "H_MINUS_1": 11
   },
   "betclic_fixtures_with_all_three_complete_phases": 2,
@@ -46,17 +46,17 @@
       "betclic_public_api": 18
     },
     "H_MINUS_5": {
-      "betclic_public_api": 17
+      "betclic_public_api": 19
     },
     "H_MINUS_1": {
       "betclic_public_api": 11
     }
   },
-  "verified_final_results_with_betclic_history": 24,
+  "verified_final_results_with_betclic_history": 29,
   "verified_final_results_by_source": {
-    "the_odds_api": 58
+    "the_odds_api": 63
   },
-  "verified_final_results_with_complete_betclic_capture": 12,
+  "verified_final_results_with_complete_betclic_capture": 14,
   "provisional_open_matchday_results_not_used_for_model_metrics": 0,
   "result_crosscheck_status_counts": {
     "MATCHED": 30,

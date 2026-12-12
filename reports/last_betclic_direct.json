@@ -3,22 +3,22 @@
   "bookmaker_key": "betclic_fr",
   "mode": "read_only_odds_collection",
   "status": "COMPLETED",
-  "fixtures_checked": 48,
-  "fixtures_due": 3,
-  "matches_found": 2,
-  "captures_complete": 1,
+  "fixtures_checked": 50,
+  "fixtures_due": 7,
+  "matches_found": 3,
+  "captures_complete": 2,
   "captures_partial": 1,
-  "rows_saved": 7,
-  "already_complete": 1,
+  "rows_saved": 12,
+  "already_complete": 2,
   "retry_skipped": 0,
-  "match_not_found": 0,
+  "match_not_found": 2,
   "errors": [],
   "diagnostics": [
     {
-      "match_id": 1299054904508417,
-      "match_name": "BB Erzurumspor - Kasimpasa",
+      "match_id": 1299055176089600,
+      "match_name": "Alanyaspor - Samsunspor",
       "competition": "Turquie Super Lig",
-      "match_date": "2026-12-12T10:30:00.0000000Z",
+      "match_date": "2026-12-12T13:00:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
@@ -28,8 +28,8 @@
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - BB Erzurumspor",
-        "Total de buts (t. rég) - Kasimpasa",
+        "Total de buts (t. rég) - Alanyaspor",
+        "Total de buts (t. rég) - Samsunspor",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
@@ -41,9 +41,9 @@
           "suspended": false,
           "selection_count": 3,
           "selection_labels": [
-            "BB Erzurumspor",
+            "Alanyaspor",
             "Nul",
-            "Kasimpasa"
+            "Samsunspor"
           ]
         },
         {
@@ -51,78 +51,12 @@
           "suspended": true,
           "selection_count": 6,
           "selection_labels": [
-            "BB Erzurumspor",
+            "Alanyaspor",
             "Nul",
-            "Kasimpasa",
-            "BB Erzurumspor",
+            "Samsunspor",
+            "Alanyaspor",
             "Nul",
-            "Kasimpasa"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": false,
-      "fixture_id": -675904292839706589,
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-12T06:01:00+00:00",
-      "rows_inserted": 2
-    },
-    {
-      "match_id": 1294258440015872,
-      "match_name": "Lazio - Roma",
-      "competition": "Italie Serie A",
-      "match_date": "2026-12-13T11:30:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Double chance & les deux équipes marquent",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Lazio",
-        "Total de buts (t. rég) - Roma",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Lazio",
-            "Nul",
-            "Roma"
-          ]
-        },
-        {
-          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-          "suspended": false,
-          "selection_count": 2,
-          "selection_labels": [
-            "Lazio",
-            "Roma"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Lazio",
-            "Nul",
-            "Roma",
-            "Lazio",
-            "Nul",
-            "Roma"
+            "Samsunspor"
           ]
         }
       ],
@@ -131,10 +65,156 @@
         "Les 2 équipes marquent (t. rég)"
       ],
       "complete": true,
-      "fixture_id": -597953085641493388,
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-12T06:01:13+00:00",
+      "fixture_id": -1117543277978381976,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-12T07:43:47+00:00",
       "rows_inserted": 5
+    },
+    {
+      "match_id": 1294192912388096,
+      "match_name": "Levante - Alaves",
+      "competition": "Espagne LaLiga",
+      "match_date": "2026-12-12T13:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Levante",
+        "Total de buts (t. rég) - Alaves",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Levante",
+            "Nul",
+            "Alaves"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "Levante",
+            "Alaves"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Levante",
+            "Nul",
+            "Alaves",
+            "Levante",
+            "Nul",
+            "Alaves"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -1111890027730718523,
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-12T07:43:53+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "match_id": 1294192443686912,
+      "match_name": "Atlético Madrid - Valence",
+      "competition": "Espagne LaLiga",
+      "match_date": "2026-12-13T13:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Atlético Madrid",
+        "Total de buts (t. rég) - Valence",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Atlético Madrid",
+            "Nul",
+            "Valence"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 1,
+          "selection_labels": [
+            "Valence"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Atlético Madrid",
+            "Nul",
+            "Valence",
+            "Atlético Madrid",
+            "Nul",
+            "Valence"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": false,
+      "fixture_id": -670712881197353748,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-12T07:44:06+00:00",
+      "rows_inserted": 2
+    },
+    {
+      "fixture_id": -486666378138732881,
+      "phase": "J_MINUS_1",
+      "home_team": "Çaykur Rizespor",
+      "away_team": "Basaksehir",
+      "kickoff_utc": "2026-12-13T13:00:00Z",
+      "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "fixture_id": -313534760862381978,
+      "phase": "J_MINUS_1",
+      "home_team": "Goztepe",
+      "away_team": "Torku Konyaspor",
+      "kickoff_utc": "2026-12-13T13:00:00Z",
+      "status": "MATCH_NOT_FOUND"
     }
   ]
 }

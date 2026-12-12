@@ -12,13 +12,13 @@
     "H_MINUS_1"
   ],
   "phase_window_fixtures": {
-    "J_MINUS_1": 2,
-    "H_MINUS_5": 1,
+    "J_MINUS_1": 5,
+    "H_MINUS_5": 2,
     "H_MINUS_1": 0
   },
   "phase_pending_fixtures": {
-    "J_MINUS_1": 1,
-    "H_MINUS_5": 1,
+    "J_MINUS_1": 3,
+    "H_MINUS_5": 2,
     "H_MINUS_1": 0
   },
   "leagues": {
@@ -30,7 +30,7 @@
     "La Liga": {
       "sport_key": "soccer_spain_la_liga",
       "events": 19,
-      "fixtures_due": 0
+      "fixtures_due": 2
     },
     "Bundesliga": {
       "sport_key": "soccer_germany_bundesliga",
@@ -40,7 +40,7 @@
     "Serie A": {
       "sport_key": "soccer_italy_serie_a",
       "events": 19,
-      "fixtures_due": 1
+      "fixtures_due": 0
     },
     "Ligue 1": {
       "sport_key": "soccer_france_ligue_one",
@@ -50,25 +50,25 @@
     "Süper Lig": {
       "sport_key": "soccer_turkey_super_league",
       "events": 12,
-      "fixtures_due": 1
+      "fixtures_due": 3
     }
   },
   "fixtures_seen": 104,
-  "fixtures_due": 2,
-  "captures_saved": 2,
-  "odds_rows_saved": 6,
-  "already_captured": 1,
+  "fixtures_due": 5,
+  "captures_saved": 5,
+  "odds_rows_saved": 15,
+  "already_captured": 2,
   "capture_retry_skipped_cooldown": 0,
-  "incomplete_markets": 2,
+  "incomplete_markets": 5,
   "capture_diagnostics": [
     {
-      "fixture_id": -597953085641493388,
-      "provider_event_id": "e13b3fcbc90c658c72551d15ac24dbff",
-      "league": "Serie A",
-      "home_team": "Lazio",
-      "away_team": "AS Roma",
-      "phase": "J_MINUS_1",
-      "captured_at": "2026-12-12T06:00:53+00:00",
+      "fixture_id": -1111890027730718523,
+      "provider_event_id": "1f5686124b17d6802d5f8ed5cbbfa1b1",
+      "league": "La Liga",
+      "home_team": "Levante",
+      "away_team": "Alavés",
+      "phase": "H_MINUS_5",
+      "captured_at": "2026-12-12T07:43:36+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -100,13 +100,127 @@
       }
     },
     {
-      "fixture_id": -675904292839706589,
-      "provider_event_id": "3d638be17e2915d1d80ad916bd21aaf3",
+      "fixture_id": -670712881197353748,
+      "provider_event_id": "6bcb14fbbc5d27f1c5554eacb02fb46e",
+      "league": "La Liga",
+      "home_team": "Atlético Madrid",
+      "away_team": "Valencia",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-12T07:43:37+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -1117543277978381976,
+      "provider_event_id": "1ecd00743f9c036a5618d96b3a362bb8",
       "league": "Süper Lig",
-      "home_team": "Erzurum BB",
-      "away_team": "Kasimpasa SK",
+      "home_team": "Alanyaspor",
+      "away_team": "Samsunspor",
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-12T06:00:54+00:00",
+      "captured_at": "2026-12-12T07:43:38+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -486666378138732881,
+      "provider_event_id": "105017f62df20b24ece1e98dd16f65dc",
+      "league": "Süper Lig",
+      "home_team": "Çaykur Rizespor",
+      "away_team": "Basaksehir",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-12T07:43:39+00:00",
+      "market_fallback": {
+        "requested_markets": [
+          "btts"
+        ],
+        "returned_markets": [],
+        "attempted": true
+      },
+      "bookmakers_returned": [
+        "betclic_fr"
+      ],
+      "market_keys_returned": {
+        "betclic_fr": [
+          "h2h"
+        ]
+      },
+      "parsed_outcomes": {
+        "1X2": [
+          "1",
+          "2",
+          "X"
+        ]
+      },
+      "missing_outcomes": {
+        "1X2": [],
+        "BTTS": [
+          "NO",
+          "YES"
+        ]
+      }
+    },
+    {
+      "fixture_id": -313534760862381978,
+      "provider_event_id": "99d848d898eb91d58263d1667d614bf0",
+      "league": "Süper Lig",
+      "home_team": "Goztepe",
+      "away_team": "Torku Konyaspor",
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-12T07:43:39+00:00",
       "market_fallback": {
         "requested_markets": [
           "btts"
@@ -138,30 +252,33 @@
       }
     }
   ],
-  "market_fallbacks_attempted": 2,
+  "market_fallbacks_attempted": 5,
   "market_fallbacks_completed": 0,
   "market_fallbacks_skipped_cooldown": 0,
   "market_fallback_errors": [],
   "force_score_sync": false,
-  "score_events_received": 0,
-  "score_completed_received": 0,
-  "score_results_saved": 0,
-  "score_events_unmatched": 0,
+  "score_events_received": 110,
+  "score_completed_received": 6,
+  "score_results_saved": 5,
+  "score_events_unmatched": 1,
   "score_completed_without_valid_score": 0,
   "warnings": [
-    "Serie A Lazio - AS Roma: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
-    "Süper Lig Erzurum BB - Kasimpasa SK: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
+    "La Liga Levante - Alavés: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "La Liga Atlético Madrid - Valencia: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Süper Lig Alanyaspor - Samsunspor: capture H_MINUS_5 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Süper Lig Çaykur Rizespor - Basaksehir: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage.",
+    "Süper Lig Goztepe - Torku Konyaspor: capture J_MINUS_1 partielle; marchés cumulés insuffisants, nouvelle tentative au prochain passage."
   ],
-  "scores_sync_state": "NOT_DUE",
-  "scores_sync_attempted_leagues": 0,
+  "scores_sync_state": "COMPLETED",
+  "scores_sync_attempted_leagues": 6,
   "scores_sync_failed_leagues": [],
   "scores_sync_missing_results": [],
   "scores_sync_missing_leagues": [],
   "scores_sync_pending_leagues": [],
   "scores_sync_complete": true,
-  "api_calls": 11,
-  "credits_remaining": 57,
-  "credits_used_month": 443,
-  "last_call_cost": 0,
+  "api_calls": 23,
+  "credits_remaining": 40,
+  "credits_used_month": 460,
+  "last_call_cost": 2,
   "status": "PARTIAL"
 }
