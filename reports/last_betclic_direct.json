@@ -9,16 +9,24 @@
   "captures_complete": 3,
   "captures_partial": 1,
   "rows_saved": 17,
-  "already_complete": 2,
+  "already_complete": 3,
   "retry_skipped": 0,
-  "match_not_found": 4,
+  "match_not_found": 3,
   "errors": [],
   "diagnostics": [
     {
-      "match_id": 1294253593485320,
-      "match_name": "Fulham - Brentford",
-      "competition": "Angl. Premier League",
-      "match_date": "2026-12-12T15:00:00.0000000Z",
+      "fixture_id": -219794007299996575,
+      "phase": "H_MINUS_5",
+      "home_team": "Paris Saint Germain",
+      "away_team": "Paris FC",
+      "kickoff_utc": "2026-12-12T16:15:00Z",
+      "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "match_id": 1294234754781184,
+      "match_name": "Lecce - Sassuolo",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-12T17:00:00.0000000Z",
       "markets_seen": [
         "Résultat du match (t. rég)",
         "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
@@ -29,8 +37,8 @@
         "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
         "Double chance buteur (t. rég)",
         "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Fulham",
-        "Total de buts (t. rég) - Brentford",
+        "Total de buts (t. rég) - Lecce",
+        "Total de buts (t. rég) - Sassuolo",
         "Écart de buts (t. rég)",
         "Résultat",
         "Score exact (t. rég)",
@@ -42,9 +50,9 @@
           "suspended": false,
           "selection_count": 3,
           "selection_labels": [
-            "Fulham",
+            "Lecce",
             "Nul",
-            "Brentford"
+            "Sassuolo"
           ]
         },
         {
@@ -52,8 +60,8 @@
           "suspended": false,
           "selection_count": 2,
           "selection_labels": [
-            "Fulham",
-            "Brentford"
+            "Lecce",
+            "Sassuolo"
           ]
         },
         {
@@ -61,12 +69,12 @@
           "suspended": true,
           "selection_count": 6,
           "selection_labels": [
-            "Fulham",
+            "Lecce",
             "Nul",
-            "Brentford",
-            "Fulham",
+            "Sassuolo",
+            "Lecce",
             "Nul",
-            "Brentford"
+            "Sassuolo"
           ]
         }
       ],
@@ -75,147 +83,9 @@
         "Les 2 équipes marquent (t. rég)"
       ],
       "complete": true,
-      "fixture_id": -1119096320104931278,
+      "fixture_id": -126943901686840381,
       "phase": "H_MINUS_5",
-      "captured_at": "2026-12-12T10:30:26+00:00",
-      "rows_inserted": 5
-    },
-    {
-      "fixture_id": -734662212906165907,
-      "phase": "H_MINUS_5",
-      "home_team": "Ipswich Town",
-      "away_team": "Newcastle United",
-      "kickoff_utc": "2026-12-12T15:00:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "fixture_id": -566812079011368547,
-      "phase": "H_MINUS_5",
-      "home_team": "Liverpool",
-      "away_team": "Leeds United",
-      "kickoff_utc": "2026-12-12T15:00:00Z",
-      "status": "MATCH_NOT_FOUND"
-    },
-    {
-      "match_id": 1294192982650880,
-      "match_name": "Villarreal - Rayo Vallecano",
-      "competition": "Espagne LaLiga",
-      "match_date": "2026-12-12T15:15:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Villarreal",
-        "Total de buts (t. rég) - Rayo Vallecano",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Villarreal",
-            "Nul",
-            "Rayo Vallecano"
-          ]
-        },
-        {
-          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
-          "suspended": false,
-          "selection_count": 2,
-          "selection_labels": [
-            "Villarreal",
-            "Rayo Vallecano"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Villarreal",
-            "Nul",
-            "Rayo Vallecano",
-            "Villarreal",
-            "Nul",
-            "Rayo Vallecano"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -595008319393591048,
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-12T10:30:57+00:00",
-      "rows_inserted": 5
-    },
-    {
-      "match_id": 1299055115259904,
-      "match_name": "Eyupspor - Galatasaray",
-      "competition": "Turquie Super Lig",
-      "match_date": "2026-12-12T16:00:00.0000000Z",
-      "markets_seen": [
-        "Résultat du match (t. rég)",
-        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
-        "Double chance (t. rég)",
-        "Nombre total de buts (t. rég)",
-        "Les 2 équipes marquent (t. rég)",
-        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
-        "Double chance buteur (t. rég)",
-        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
-        "Total de buts (t. rég) - Eyupspor",
-        "Total de buts (t. rég) - Galatasaray",
-        "Écart de buts (t. rég)",
-        "Résultat",
-        "Score exact (t. rég)",
-        "Équipe qui marque (t. rég)"
-      ],
-      "market_selection_diagnostics": [
-        {
-          "name": "Résultat du match (t. rég)",
-          "suspended": false,
-          "selection_count": 3,
-          "selection_labels": [
-            "Eyupspor",
-            "Nul",
-            "Galatasaray"
-          ]
-        },
-        {
-          "name": "Résultat",
-          "suspended": true,
-          "selection_count": 6,
-          "selection_labels": [
-            "Eyupspor",
-            "Nul",
-            "Galatasaray",
-            "Eyupspor",
-            "Nul",
-            "Galatasaray"
-          ]
-        }
-      ],
-      "markets_selected": [
-        "Résultat du match (t. rég)",
-        "Les 2 équipes marquent (t. rég)"
-      ],
-      "complete": true,
-      "fixture_id": -589512129701257441,
-      "phase": "H_MINUS_5",
-      "captured_at": "2026-12-12T10:31:04+00:00",
+      "captured_at": "2026-12-12T11:40:35+00:00",
       "rows_inserted": 5
     },
     {
@@ -279,7 +149,7 @@
       "complete": false,
       "fixture_id": -670712881197353748,
       "phase": "J_MINUS_1",
-      "captured_at": "2026-12-12T10:31:07+00:00",
+      "captured_at": "2026-12-12T11:40:41+00:00",
       "rows_inserted": 2
     },
     {
@@ -297,6 +167,140 @@
       "away_team": "Torku Konyaspor",
       "kickoff_utc": "2026-12-13T13:00:00Z",
       "status": "MATCH_NOT_FOUND"
+    },
+    {
+      "match_id": 1294256198148097,
+      "match_name": "Arsenal - Bournemouth",
+      "competition": "Angl. Premier League",
+      "match_date": "2026-12-13T14:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+        "Résultat & les 2 équipes marquent",
+        "Nombre total de buts (t. rég)",
+        "Double chance (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Arsenal",
+        "Total de buts (t. rég) - Bournemouth",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Arsenal",
+            "Nul",
+            "Bournemouth"
+          ]
+        },
+        {
+          "name": "Résultat du match (t. rég) – Extra gains à chaque but d’écart",
+          "suspended": false,
+          "selection_count": 2,
+          "selection_labels": [
+            "Arsenal",
+            "Bournemouth"
+          ]
+        },
+        {
+          "name": "Résultat & les 2 équipes marquent",
+          "suspended": false,
+          "selection_count": 4,
+          "selection_labels": [
+            "M. Ødegaard ou E. Eze passeur décisif",
+            "V. Gyökeres buteur et victoire d'Arsenal",
+            "Victoire d'Arsenal et les 2 équipes marquent",
+            "E. Kroupi Jr décisif et Bournemouth ne perd pas"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Arsenal",
+            "Nul",
+            "Bournemouth",
+            "Arsenal",
+            "Nul",
+            "Bournemouth"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -1079330182959313894,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-12T11:41:17+00:00",
+      "rows_inserted": 5
+    },
+    {
+      "match_id": 1294235179442176,
+      "match_name": "Inter Milan - Torino",
+      "competition": "Italie Serie A",
+      "match_date": "2026-12-13T14:00:00.0000000Z",
+      "markets_seen": [
+        "Résultat du match (t. rég)",
+        "L'équipe possède 2 buts d'avance ou gagne (t. rég)",
+        "Double chance (t. rég)",
+        "Nombre total de buts (t. rég)",
+        "Les 2 équipes marquent (t. rég)",
+        "Les 2 équipes marquent ou + de 2,5 buts dans le match (t. rég)",
+        "Double chance buteur (t. rég)",
+        "Double chance décisif (Buteur ou passeur décisif dans le t. rég)",
+        "Total de buts (t. rég) - Inter Milan",
+        "Total de buts (t. rég) - Torino",
+        "Écart de buts (t. rég)",
+        "Résultat",
+        "Score exact (t. rég)",
+        "Équipe qui marque (t. rég)"
+      ],
+      "market_selection_diagnostics": [
+        {
+          "name": "Résultat du match (t. rég)",
+          "suspended": false,
+          "selection_count": 3,
+          "selection_labels": [
+            "Inter Milan",
+            "Nul",
+            "Torino"
+          ]
+        },
+        {
+          "name": "Résultat",
+          "suspended": true,
+          "selection_count": 6,
+          "selection_labels": [
+            "Inter Milan",
+            "Nul",
+            "Torino",
+            "Inter Milan",
+            "Nul",
+            "Torino"
+          ]
+        }
+      ],
+      "markets_selected": [
+        "Résultat du match (t. rég)",
+        "Les 2 équipes marquent (t. rég)"
+      ],
+      "complete": true,
+      "fixture_id": -721883188872766525,
+      "phase": "J_MINUS_1",
+      "captured_at": "2026-12-12T11:41:30+00:00",
+      "rows_inserted": 5
     }
   ]
 }
